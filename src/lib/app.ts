@@ -28,9 +28,8 @@ export const SUPPORT_EMAIL = 'inigo@tosstheworld.org';
  * new id and its own lines, so people always see what changed. A fresh install never shows it.
  */
 export const WHATS_NEW = {
-  id: '2026-11-28-report-a-problem',
+  id: '2026-11-30-1.8.4',
   items: [
-    'About has Report a problem. It opens an email to Inigo with the app version, the phone model and recent errors (never your prompts), and nothing is sent until you tap Send',
-    'Removing your profile photo without a connection no longer brings it back the next time the app syncs',
+    'Prompt Heart is built on the newest versions of the parts it runs on, with their small fixes',
   ],
 };

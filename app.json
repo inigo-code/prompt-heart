@@ -3,7 +3,7 @@
     "name": "Prompt Heart",
     "slug": "prompt-notes",
     "owner": "inigojo",
-    "version": "1.8.3",
+    "version": "1.8.4",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -12,7 +12,7 @@
       "bundleIdentifier": "com.inigocode.promptheart"
     },
     "android": {
-      "versionCode": 25,
+      "versionCode": 26,
       "package": "com.inigocode.promptheart",
       "adaptiveIcon": {
         "backgroundColor": "#121110",
