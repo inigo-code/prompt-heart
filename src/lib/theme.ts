@@ -24,6 +24,11 @@ const light = {
   toast: '#1C1A17',
   toastText: '#FFFFFF',
   overlay: 'rgba(0,0,0,0.35)',
+  // Premium (planned, not shown yet): a champagne gold of its own, paler than the amber accent, so it reads the
+  // same whichever accent someone picks. premiumInk is text on premium; premiumSoft is a card wash.
+  premium: '#C9A24A',
+  premiumInk: '#1A1206',
+  premiumSoft: '#F4EAD0',
 };
 
 const dark: typeof light = {
@@ -45,6 +50,9 @@ const dark: typeof light = {
   toast: '#F2EFEA',
   toastText: '#121110',
   overlay: 'rgba(0,0,0,0.55)',
+  premium: '#E9C97C',
+  premiumInk: '#1A1206',
+  premiumSoft: '#2A2213',
 };
 
 export type Theme = typeof light;

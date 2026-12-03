@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ComponentRef } from 'react';
+import type { ComponentProps, ComponentRef, ReactNode } from 'react';
 import { ActivityIndicator, Keyboard, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -20,7 +20,7 @@ import { applyFormat, formatStamp } from '@/lib/format';
 import type { FormatKind, Selection } from '@/lib/format';
 import { deleteLocalImage, imagesSupported, pickImages } from '@/lib/images';
 import { estimateTokens, extractVariables } from '@/lib/templates';
-import { font, useTheme } from '@/lib/theme';
+import { font, shadow, useTheme, visibleOn } from '@/lib/theme';
 import { createUndo, textChange } from '@/lib/undo';
 import type { UndoKind } from '@/lib/undo';
 import { useEnabledAiApps, useLaunchApp, useVisibleFolders } from '@/lib/useAiApps';
@@ -346,12 +346,6 @@ function PromptEditor() {
           </Text>
         )}
 
-        {!editing && folder && (
-          <View style={styles.row}>
-            <Ionicons name="folder-outline" size={16} color={theme.textMuted} />
-            <Text style={[styles.folderName, { color: theme.textMuted }]}>{folder.name}</Text>
-          </View>
-        )}
         {editing && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={[styles.row, styles.bleedContent]}>
             <Chip label="No category" theme={theme} active={draft.folderId === null} onPress={() => change({ folderId: null })} />
@@ -390,8 +384,14 @@ function PromptEditor() {
           </Pressable>
         )}
 
-        {(editing || draft.tags.length > 0) && (
+        {(editing || draft.tags.length > 0 || folder) && (
           <View style={[styles.row, styles.wrap]}>
+            {!editing && folder && (
+              <View style={[styles.tag, styles.category, { backgroundColor: theme.card, borderColor: theme.border }]}>
+                <View style={[styles.categoryDot, { backgroundColor: visibleOn(folder.color, theme.card) }]} />
+                <Text style={[styles.folderName, { color: theme.text }]}>{folder.name}</Text>
+              </View>
+            )}
             {draft.tags.map((t) => (
               <Pressable
                 key={t}
@@ -401,7 +401,7 @@ function PromptEditor() {
                 hitSlop={{ top: 10, bottom: 10 }}
                 style={[styles.tag, { backgroundColor: theme.chip }]}
               >
-                <Text style={{ color: theme.text, fontSize: font.footnote }}>#{t}</Text>
+                <Text style={{ color: theme.textMuted, fontSize: font.footnote, fontWeight: '600' }}>#{t}</Text>
                 {editing && <Ionicons name="close" size={13} color={theme.textMuted} />}
               </Pressable>
             ))}
@@ -467,34 +467,71 @@ function PromptEditor() {
             scrollEnabled={false}
           />
         ) : draft.body ? (
-          <PromptText body={draft.body} theme={theme} />
+          <View style={[styles.sheet, { backgroundColor: theme.card, borderColor: theme.border, boxShadow: shadow.subtle }]}>
+            <PromptText body={draft.body} theme={theme} />
+          </View>
         ) : (
           <Text style={[styles.emptyBody, { color: theme.textMuted }]}>No text yet. Tap Edit to write this prompt.</Text>
         )}
 
-        {variables.length > 0 && (
-          <View style={[styles.row, styles.wrap]}>
-            <Ionicons name="code-slash" size={14} color={theme.textMuted} />
-            <Text style={{ color: theme.textMuted, fontSize: font.footnote }}>Filled in when you copy:</Text>
-            {variables.map((v) => (
-              <View key={v} style={[styles.tag, { backgroundColor: theme.chip }]}>
-                <Text style={{ color: theme.text, fontSize: font.footnote }}>{v}</Text>
-              </View>
-            ))}
+        {prompt && !editing ? (
+          // The facts about a prompt sit together in one grouped card, like an info panel, instead of loose lines.
+          <View style={[styles.details, { backgroundColor: theme.card, borderColor: theme.border }]}>
+            {variables.length > 0 && (
+              <DetailRow theme={theme} icon="code-slash" label="Blanks">
+                <View style={[styles.row, styles.wrap, styles.detailPills]}>
+                  {variables.map((v) => (
+                    <View key={v} style={[styles.blank, { backgroundColor: theme.accentSoft }]}>
+                      <Text style={[styles.blankText, { color: theme.accentInk }]}>{v}</Text>
+                    </View>
+                  ))}
+                </View>
+              </DetailRow>
+            )}
+            <DetailRow
+              theme={theme}
+              icon="reader-outline"
+              label="Length"
+              value={`${words} words · ${draft.body.length} chars`}
+            />
+            {settings.showTokens && !!draft.body && (
+              <DetailRow theme={theme} icon="cube-outline" label="Tokens" value={`About ${estimateTokens(draft.body)}`} />
+            )}
+            {prompt.copyCount > 0 && (
+              <DetailRow theme={theme} icon="copy-outline" label="Copied" value={prompt.copyCount === 1 ? 'Once' : `${prompt.copyCount} times`} />
+            )}
+            <DetailRow theme={theme} icon="time-outline" label="Created" value={formatStamp(prompt.createdAt)} last={prompt.updatedAt === prompt.createdAt} />
+            {prompt.updatedAt !== prompt.createdAt && (
+              <DetailRow theme={theme} icon="create-outline" label="Edited" value={formatStamp(prompt.updatedAt)} last />
+            )}
           </View>
-        )}
+        ) : (
+          <>
+          {variables.length > 0 && (
+            <View style={[styles.row, styles.wrap]}>
+              <Ionicons name="code-slash" size={14} color={theme.textMuted} />
+              <Text style={{ color: theme.textMuted, fontSize: font.footnote }}>Filled in when you copy:</Text>
+              {variables.map((v) => (
+                <View key={v} style={[styles.tag, { backgroundColor: theme.chip }]}>
+                  <Text style={{ color: theme.text, fontSize: font.footnote }}>{v}</Text>
+                </View>
+              ))}
+            </View>
+          )}
 
-        {prompt && (
+          {prompt && (
+            <Text style={[styles.footer, { color: theme.textMuted }]}>
+              Created {formatStamp(prompt.createdAt)}
+              {prompt.updatedAt !== prompt.createdAt ? ` · Edited ${formatStamp(prompt.updatedAt)}` : ''}
+            </Text>
+          )}
           <Text style={[styles.footer, { color: theme.textMuted }]}>
-            Created {formatStamp(prompt.createdAt)}
-            {prompt.updatedAt !== prompt.createdAt ? ` · Edited ${formatStamp(prompt.updatedAt)}` : ''}
+            {words} words · {draft.body.length} chars
+            {settings.showTokens && draft.body ? ` · ~${estimateTokens(draft.body)} tokens` : ''}
+            {prompt && prompt.copyCount > 0 ? ` · copied ${prompt.copyCount}×` : ''}
           </Text>
+          </>
         )}
-        <Text style={[styles.footer, { color: theme.textMuted }]}>
-          {words} words · {draft.body.length} chars
-          {settings.showTokens && draft.body ? ` · ~${estimateTokens(draft.body)} tokens` : ''}
-          {prompt && prompt.copyCount > 0 ? ` · copied ${prompt.copyCount}×` : ''}
-        </Text>
       </ScrollView>
 
       {/* Copying is what a prompt is for, so it waits under the thumb rather than as a small icon up top. */}
@@ -575,6 +612,37 @@ function PromptEditor() {
   );
 }
 
+function DetailRow({
+  theme,
+  icon,
+  label,
+  value,
+  last = false,
+  children,
+}: {
+  theme: ReturnType<typeof useTheme>;
+  icon: ComponentProps<typeof Ionicons>['name'];
+  label: string;
+  value?: string;
+  last?: boolean;
+  children?: ReactNode;
+}) {
+  return (
+    <View style={[styles.detailRow, !last && { borderBottomColor: theme.border, borderBottomWidth: StyleSheet.hairlineWidth }]}>
+      <View style={styles.detailHead}>
+        <Ionicons name={icon} size={17} color={theme.textMuted} />
+        <Text style={[styles.detailLabel, { color: theme.textMuted }]}>{label}</Text>
+        {value !== undefined && (
+          <Text style={[styles.detailValue, { color: theme.text }]} numberOfLines={2}>
+            {value}
+          </Text>
+        )}
+      </View>
+      {children}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   missing: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 4 },
@@ -609,5 +677,16 @@ const styles = StyleSheet.create({
   body: { fontSize: font.headline, lineHeight: 24, minHeight: 280, paddingVertical: 8 },
   emptyBody: { fontSize: font.body, paddingVertical: 8, minHeight: 120 },
   folderName: { fontSize: font.footnote, fontWeight: '600' },
+  category: { borderWidth: StyleSheet.hairlineWidth, gap: 7 },
+  categoryDot: { width: 8, height: 8, borderRadius: 4 },
+  sheet: { borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 18, paddingVertical: 10, marginTop: 4 },
+  details: { borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, marginTop: 8 },
+  detailRow: { paddingVertical: 13, gap: 10 },
+  detailHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  detailLabel: { fontSize: font.body, fontWeight: '500' },
+  detailValue: { flex: 1, fontSize: font.body, fontWeight: '600', textAlign: 'right' },
+  detailPills: { paddingLeft: 27 },
+  blank: { paddingHorizontal: 10, height: 28, borderRadius: 8, justifyContent: 'center' },
+  blankText: { fontSize: font.footnote, fontWeight: '700' },
   footer: { fontSize: font.caption, textAlign: 'right' },
 });

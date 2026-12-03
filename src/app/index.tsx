@@ -11,6 +11,7 @@ import { AppBadge } from '@/components/AppBadge';
 import { Avatar } from '@/components/Avatar';
 import { BrandTitle } from '@/components/BrandTitle';
 import { Chip } from '@/components/Chip';
+import { PinnedCard } from '@/components/PinnedCard';
 import { PromptCard } from '@/components/PromptCard';
 import { TagSheet } from '@/components/TagSheet';
 import { Tap } from '@/components/Tap';
@@ -135,6 +136,14 @@ export default function HomeScreen() {
       return b.updatedAt - a.updatedAt;
     });
   }, [prompts, folders, query, filter, settings.sort]);
+
+  // With no search or filter on, pinned prompts ride on their own shelf above the list, as bigger cards. Selecting
+  // puts them back in the list so every prompt can be ticked.
+  const shelf = useMemo(
+    () => (filter.kind === 'all' && !query.trim() && !selecting ? visible.filter((p) => p.pinned) : []),
+    [visible, filter.kind, query, selecting],
+  );
+  const listed = useMemo(() => (shelf.length ? visible.filter((p) => !p.pinned) : visible), [visible, shelf.length]);
 
   // Prompts that a search or filter hides drop out of the selection, so Move, Tag, Pin and Delete
   // only ever act on prompts you can see.
@@ -333,7 +342,7 @@ export default function HomeScreen() {
 
       <FlatList
         key={settings.layout}
-        data={visible}
+        data={listed}
         numColumns={grid ? 2 : 1}
         keyExtractor={(p) => p.id}
         initialNumToRender={8}
@@ -434,6 +443,34 @@ export default function HomeScreen() {
                 </TipCard>
               ) : undefined}
             </View>
+
+            {shelf.length > 0 && (
+              <View style={styles.shelf}>
+                <Text accessibilityRole="header" style={[styles.sectionLabel, { color: theme.text }]}>Pinned</Text>
+                {shelf.length === 1 ? (
+                  <View style={styles.shelfOne}>
+                    <PinnedCard wide prompt={shelf[0]} folder={visibleFolder(shelf[0].folderId)} theme={theme} onOpen={openPrompt} onCopy={copy} onLongPress={setMenuFor} />
+                  </View>
+                ) : (
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.shelfRow}>
+                    {shelf.map((p) => (
+                      <PinnedCard
+                        key={p.id}
+                        prompt={p}
+                        folder={visibleFolder(p.folderId)}
+                        theme={theme}
+                        onOpen={openPrompt}
+                        onCopy={copy}
+                        onLongPress={setMenuFor}
+                      />
+                    ))}
+                  </ScrollView>
+                )}
+                {listed.length > 0 && (
+                  <Text accessibilityRole="header" style={[styles.sectionLabel, styles.sectionNext, { color: theme.text }]}>All prompts</Text>
+                )}
+              </View>
+            )}
           </View>
         }
         renderItem={({ item }) => (
@@ -453,7 +490,7 @@ export default function HomeScreen() {
           />
         )}
         ListEmptyComponent={
-          ready ? (
+          ready && visible.length === 0 ? (
             <View style={styles.empty}>
               <Text style={[styles.emptyTitle, { color: theme.text }]}>
                 {query || filter.kind !== 'all' ? 'Nothing matches' : 'No prompts yet'}
@@ -702,6 +739,11 @@ const styles = StyleSheet.create({
   // The list's padding is for the cards; the bars in its header run edge to edge like the filters above them.
   listTop: { marginHorizontal: -16, gap: 4 },
   listTip: { paddingHorizontal: 16 },
+  shelf: { gap: 10, paddingBottom: 2 },
+  shelfRow: { gap: 12, paddingHorizontal: 16 },
+  shelfOne: { paddingHorizontal: 16 },
+  sectionLabel: { fontSize: font.title, fontWeight: '800', letterSpacing: -0.4, paddingHorizontal: 16 },
+  sectionNext: { marginTop: 14 },
   gridRow: { gap: 12 },
   empty: { alignItems: 'center', gap: 6, paddingTop: 64, paddingHorizontal: 32 },
   emptyTitle: { fontSize: font.headline, fontWeight: '700' },

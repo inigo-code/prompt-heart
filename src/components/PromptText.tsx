@@ -50,7 +50,16 @@ function inline(text: string, theme: Theme): ReactNode[] {
     const key = out.length;
     if (part.startsWith('**')) out.push(<Text key={key} style={styles.bold}>{part.slice(2, -2)}</Text>);
     else if (part.startsWith('`')) out.push(<Text key={key} style={styles.mono}>{part.slice(1, -1)}</Text>);
-    else if (part.startsWith('{{')) out.push(<Text key={key} style={[styles.variable, { color: theme.accentInk }]}>{part}</Text>);
+    else if (part.startsWith('{{')) {
+      // A blank reads as a highlighted word, the way a form shows a field: "tone" or "tone: friendly".
+      const [name, def] = part.slice(2, -2).split('|');
+      const label = def ? `${name.trim()}: ${def.trim()}` : name.trim();
+      out.push(
+        <Text key={key} accessibilityLabel={`Blank: ${label}`} style={[styles.variable, { color: theme.accentInk, backgroundColor: theme.accentSoft }]}>
+          {`\u00A0${label}\u00A0`}
+        </Text>,
+      );
+    }
     else out.push(<Text key={key} style={styles.italic}>{part.slice(1, -1)}</Text>);
     last = at + part.length;
   }
