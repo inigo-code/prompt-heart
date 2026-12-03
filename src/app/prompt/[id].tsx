@@ -290,9 +290,6 @@ function PromptEditor() {
         options={{
           headerRight: () => (
             <View style={styles.headerActions}>
-              <Pressable style={styles.headerBtn} accessibilityLabel="Copy prompt" disabled={!prompt} onPress={() => prompt && copy(prompt)}>
-                <Ionicons name="copy-outline" size={22} color={prompt ? theme.text : theme.textMuted} />
-              </Pressable>
               <Pressable style={styles.headerBtn} accessibilityLabel={draft.pinned ? 'Unpin' : 'Pin'} onPress={() => change({ pinned: !draft.pinned })}>
                 <Ionicons name={draft.pinned ? 'pin' : 'pin-outline'} size={22} color={draft.pinned ? theme.accentInk : theme.text} />
               </Pressable>
@@ -327,7 +324,7 @@ function PromptEditor() {
 
       <ScrollView
         ref={scrollRef}
-        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}
+        contentContainerStyle={[styles.content, { paddingBottom: prompt && !editing ? 24 : insets.bottom + 24 }]}
         keyboardShouldPersistTaps="handled"
         onContentSizeChange={followCaret}
       >
@@ -500,6 +497,21 @@ function PromptEditor() {
         </Text>
       </ScrollView>
 
+      {/* Copying is what a prompt is for, so it waits under the thumb rather than as a small icon up top. */}
+      {prompt && !editing && (
+        <View style={[styles.dock, { paddingBottom: insets.bottom + 12, backgroundColor: theme.bg, borderTopColor: theme.border }]}>
+          <Pressable
+            onPress={() => copy(prompt)}
+            accessibilityRole="button"
+            accessibilityLabel="Copy prompt"
+            style={({ pressed }) => [styles.copyBtn, { backgroundColor: theme.accent, transform: [{ scale: pressed ? 0.98 : 1 }] }]}
+          >
+            <Ionicons name="copy-outline" size={20} color={theme.accentText} />
+            <Text style={[styles.copyText, { color: theme.accentText }]}>Copy prompt</Text>
+          </Pressable>
+        </View>
+      )}
+
       <ImageViewer imageId={viewing} onClose={() => setViewing(null)} onRemove={editing ? setRemovingImage : undefined} />
 
       <ActionSheet
@@ -567,6 +579,9 @@ const styles = StyleSheet.create({
   missing: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   headerBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  dock: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
+  copyBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, height: 52, borderRadius: 26 },
+  copyText: { fontSize: font.headline, fontWeight: '700' },
   editBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 36, paddingHorizontal: 14, borderRadius: 18, marginLeft: 4 },
   editText: { fontSize: font.body, fontWeight: '700' },
   content: { paddingHorizontal: 20, paddingTop: 4, gap: 12 },

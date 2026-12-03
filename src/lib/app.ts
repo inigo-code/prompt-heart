@@ -28,8 +28,10 @@ export const SUPPORT_EMAIL = 'inigo@tosstheworld.org';
  * new id and its own lines, so people always see what changed. A fresh install never shows it.
  */
 export const WHATS_NEW = {
-  id: '2026-11-30-1.8.4',
+  id: '2026-12-03-copy-at-hand',
   items: [
-    'Prompt Heart is built on the newest versions of the parts it runs on, with their small fixes',
+    'Copy prompt now waits at the bottom of every prompt, right under your thumb',
+    'The Open bar and the sort and select buttons scroll away with your prompts, so you see more of them',
+    'The prompt library is calmer: one quiet Copy button per prompt instead of a row of gold ones',
   ],
 };

@@ -304,26 +304,6 @@ export default function HomeScreen() {
         </View>
       )}
 
-      {settings.showAiBar && aiApps.length > 0 && (
-        <View>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.aiBar}>
-          <Text style={[styles.aiBarLabel, { color: theme.textMuted }]}>Open</Text>
-          {aiApps.map((app) => (
-            <Pressable
-              key={app.key}
-              onPress={() => openAiApp(app).catch(() => toast(`Couldn't open ${app.label}`))}
-              accessibilityLabel={`Open ${app.label}`}
-              hitSlop={{ top: 7, bottom: 7 }}
-              style={({ pressed }) => [styles.aiPill, { backgroundColor: theme.card, borderColor: theme.border, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
-            >
-              <AppBadge app={app} size={22} />
-              <Text style={[styles.aiPillText, { color: theme.text }]}>{app.label}</Text>
-            </Pressable>
-          ))}
-          </ScrollView>
-        </View>
-      )}
-
       <View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
           <Chip
@@ -351,42 +331,6 @@ export default function HomeScreen() {
         </ScrollView>
       </View>
 
-      {/* One style for every button in the row, with even gaps, so the sort label never runs into Select. */}
-      <View style={styles.toolbar}>
-        <ToolButton
-          theme={theme}
-          icon="swap-vertical"
-          label={filter.kind === 'copied' ? 'Last copied' : SORTS[settings.sort].label}
-          accessibilityLabel="Change sort order"
-          disabled={filter.kind === 'copied'}
-          shrink
-          onPress={() => update({ sort: SORTS[settings.sort].next })}
-        />
-        <View style={styles.toolbarRight}>
-          <ToolButton
-            theme={theme}
-            icon={selecting ? 'checkmark-done' : 'checkbox-outline'}
-            label={selecting ? 'Done' : 'Select'}
-            accessibilityLabel={selecting ? 'Done selecting' : 'Select prompts'}
-            active={selecting}
-            onPress={() => (selecting ? exitSelect() : setSelected([]))}
-          />
-          <ToolButton
-            theme={theme}
-            icon="folder-open-outline"
-            label="Categories"
-            accessibilityLabel="Manage categories"
-            onPress={() => router.push('/categories')}
-          />
-          <ToolButton
-            theme={theme}
-            icon={grid ? 'list-outline' : 'grid-outline'}
-            accessibilityLabel={grid ? 'Show as list' : 'Show as grid'}
-            onPress={() => update({ layout: grid ? 'list' : 'grid' })}
-          />
-        </View>
-      </View>
-
       <FlatList
         key={settings.layout}
         data={visible}
@@ -408,27 +352,89 @@ export default function HomeScreen() {
             progressBackgroundColor={theme.card}
           />
         }
+        // The Open bar and the list's own buttons ride at the top of the list and scroll away with it, so the
+        // prompts start higher; the name, search and filters stay put.
         ListHeaderComponent={
-          // Tips wait while a search or filter is on, so "Nothing matches" isn't pushed down under one.
-          query || filter.kind !== 'all' ? undefined : aiApps.length > 0 && !settings.dismissedTips.includes('ai-launch') ? (
-            <TipCard
-              theme={theme}
-              title="Open prompts in your AI apps"
-              onDismiss={() => update({ dismissedTips: [...settings.dismissedTips, 'ai-launch'] })}
-              action={{ label: 'Choose apps', onPress: () => router.push('/settings') }}
-            >
-              Tap an app in the Open bar to jump straight to it.
-            </TipCard>
-          ) : !settings.dismissedTips.includes('library') ? (
-            <TipCard
-              theme={theme}
-              title="Need ideas? Try the prompt library"
-              onDismiss={() => update({ dismissedTips: [...settings.dismissedTips, 'library'] })}
-              action={{ label: 'Browse prompts', onPress: () => router.push('/library') }}
-            >
-              {LIBRARY_PROMPTS.length} ready-made prompts to copy or save.
-            </TipCard>
-          ) : undefined
+          <View style={styles.listTop}>
+            {settings.showAiBar && aiApps.length > 0 && (
+              <View>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.aiBar}>
+                <Text style={[styles.aiBarLabel, { color: theme.textMuted }]}>Open</Text>
+                {aiApps.map((app) => (
+                  <Pressable
+                    key={app.key}
+                    onPress={() => openAiApp(app).catch(() => toast(`Couldn't open ${app.label}`))}
+                    accessibilityLabel={`Open ${app.label}`}
+                    hitSlop={{ top: 7, bottom: 7 }}
+                    style={({ pressed }) => [styles.aiPill, { backgroundColor: theme.card, borderColor: theme.border, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+                  >
+                    <AppBadge app={app} size={22} />
+                    <Text style={[styles.aiPillText, { color: theme.text }]}>{app.label}</Text>
+                  </Pressable>
+                ))}
+                </ScrollView>
+              </View>
+            )}
+
+            {/* One style for every button in the row, with even gaps, so the sort label never runs into Select. */}
+            <View style={styles.toolbar}>
+              <ToolButton
+                theme={theme}
+                icon="swap-vertical"
+                label={filter.kind === 'copied' ? 'Last copied' : SORTS[settings.sort].label}
+                accessibilityLabel="Change sort order"
+                disabled={filter.kind === 'copied'}
+                shrink
+                onPress={() => update({ sort: SORTS[settings.sort].next })}
+              />
+              <View style={styles.toolbarRight}>
+                <ToolButton
+                  theme={theme}
+                  icon={selecting ? 'checkmark-done' : 'checkbox-outline'}
+                  label={selecting ? 'Done' : 'Select'}
+                  accessibilityLabel={selecting ? 'Done selecting' : 'Select prompts'}
+                  active={selecting}
+                  onPress={() => (selecting ? exitSelect() : setSelected([]))}
+                />
+                <ToolButton
+                  theme={theme}
+                  icon="folder-open-outline"
+                  label="Categories"
+                  accessibilityLabel="Manage categories"
+                  onPress={() => router.push('/categories')}
+                />
+                <ToolButton
+                  theme={theme}
+                  icon={grid ? 'list-outline' : 'grid-outline'}
+                  accessibilityLabel={grid ? 'Show as list' : 'Show as grid'}
+                  onPress={() => update({ layout: grid ? 'list' : 'grid' })}
+                />
+              </View>
+            </View>
+
+            {/* Tips wait while a search or filter is on, so "Nothing matches" isn't pushed down under one. */}
+            <View style={styles.listTip}>
+              {query || filter.kind !== 'all' ? undefined : aiApps.length > 0 && !settings.dismissedTips.includes('ai-launch') ? (
+                <TipCard
+                  theme={theme}
+                  title="Open prompts in your AI apps"
+                  onDismiss={() => update({ dismissedTips: [...settings.dismissedTips, 'ai-launch'] })}
+                  action={{ label: 'Choose apps', onPress: () => router.push('/settings') }}
+                >
+                  Tap an app in the Open bar to jump straight to it.
+                </TipCard>
+              ) : !settings.dismissedTips.includes('library') ? (
+                <TipCard
+                  theme={theme}
+                  title="Need ideas? Try the prompt library"
+                  onDismiss={() => update({ dismissedTips: [...settings.dismissedTips, 'library'] })}
+                  action={{ label: 'Browse prompts', onPress: () => router.push('/library') }}
+                >
+                  {LIBRARY_PROMPTS.length} ready-made prompts to copy or save.
+                </TipCard>
+              ) : undefined}
+            </View>
+          </View>
         }
         renderItem={({ item }) => (
           <PromptCard
@@ -693,6 +699,9 @@ const styles = StyleSheet.create({
   aiBarLabel: { fontSize: font.footnote, fontWeight: '600', marginRight: 2 },
   toolbarText: { fontSize: font.footnote, fontWeight: '600', flexShrink: 1 },
   list: { paddingHorizontal: 16, gap: 12, paddingTop: 4 },
+  // The list's padding is for the cards; the bars in its header run edge to edge like the filters above them.
+  listTop: { marginHorizontal: -16, gap: 4 },
+  listTip: { paddingHorizontal: 16 },
   gridRow: { gap: 12 },
   empty: { alignItems: 'center', gap: 6, paddingTop: 64, paddingHorizontal: 32 },
   emptyTitle: { fontSize: font.headline, fontWeight: '700' },

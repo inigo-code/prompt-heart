@@ -185,10 +185,11 @@ const LibraryCard = memo(function LibraryCard({
           accessibilityRole="button"
           accessibilityLabel={`Copy ${item.title}`}
           hitSlop={{ top: 4, bottom: 4 }}
-          style={({ pressed }) => [styles.btn, { backgroundColor: theme.accent, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+          // Tonal, not gold: a hundred gold buttons down the page would shout over the prompts themselves.
+          style={({ pressed }) => [styles.btn, { backgroundColor: theme.chip, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
         >
-          <Ionicons name="copy-outline" size={15} color={theme.accentText} />
-          <Text style={[styles.btnText, { color: theme.accentText }]}>Copy</Text>
+          <Ionicons name="copy-outline" size={15} color={theme.text} />
+          <Text style={[styles.btnText, { color: theme.text }]}>Copy</Text>
         </Pressable>
         <Pressable
           onPress={() => onSave(item)}
