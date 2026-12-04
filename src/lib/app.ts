@@ -28,10 +28,8 @@ export const SUPPORT_EMAIL = 'inigo@tosstheworld.org';
  * new id and its own lines, so people always see what changed. A fresh install never shows it.
  */
 export const WHATS_NEW = {
-  id: '2026-12-03-pinned-shelf',
+  id: '2026-12-04-mint-logo',
   items: [
-    'Pinned prompts have their own shelf at the top of your list, as bigger cards',
-    'A prompt now reads like a page, with its blanks highlighted in the text',
-    'Blanks, length, copies and dates sit together in one tidy card under each prompt',
+    'Prompt Heart has a new logo: a mint-green note on ink, so it’s easy to tell apart from Watch Heart on your phone',
   ],
 };

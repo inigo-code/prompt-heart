@@ -15,7 +15,7 @@
       "versionCode": 26,
       "package": "com.inigocode.promptheart",
       "adaptiveIcon": {
-        "backgroundColor": "#121110",
+        "backgroundColor": "#111418",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
