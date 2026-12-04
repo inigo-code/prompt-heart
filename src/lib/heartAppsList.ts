@@ -6,7 +6,7 @@ export type HeartApp = { name: string; tagline: string; ta?: string; url: string
 /** The other Heart Apps, for the About card, in the same order as the website. */
 export const OTHER_HEART_APPS: HeartApp[] = [
   { name: 'Watch Heart', tagline: 'A diary for films, series and anime', ta: 'திரைப்படங்களுக்கும் தொடர்களுக்கும் ஒரு நாட்குறிப்பு', url: 'https://heartapps.github.io/watch-heart/', icon: require('../../assets/brand/watch-heart.png') as number },
-  { name: 'Kural Heart', tagline: 'A private journal with Thiruvalluvar', url: 'https://heartapps.github.io/kural-heart/', icon: require('../../assets/brand/kural-heart.png') as number },
+  { name: 'Kural Heart', tagline: 'A private journal with Thiruvalluvar', url: 'https://kuralheart.inigo.co.in/', icon: require('../../assets/brand/kural-heart.png') as number },
 ];
 
 export const HEART_APPS_HOME = 'https://heartapps.github.io/';
