@@ -31,10 +31,8 @@ export default function AboutScreen() {
   const theme = useTheme();
   const toast = useToast();
   const insets = useSafeAreaInsets();
-  // The Heart Apps chip is gold in both looks; on light paper its text is a deeper gold so it stays readable (5.6:1).
-  const gold = theme.dark
-    ? { border: '#F2B84B', fill: 'rgba(242, 184, 75, 0.14)', text: '#F2B84B' }
-    : { border: '#D99A1E', fill: 'rgba(242, 184, 75, 0.14)', text: '#7A4F00' };
+  // The Heart Apps chip takes the accent (mint unless another is picked); on light paper its text is the deeper accent ink so it stays readable.
+  const chip = { border: theme.accent, fill: theme.accentSoft, text: theme.accentInk };
 
   return (
     <ScrollView style={{ backgroundColor: theme.bg }} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 32 }]}>
@@ -49,9 +47,9 @@ export default function AboutScreen() {
           accessibilityRole="link"
           accessibilityLabel="A Heart App. Open the Heart Apps website"
           hitSlop={9}
-          style={({ pressed }) => [styles.family, { borderColor: gold.border, backgroundColor: gold.fill, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+          style={({ pressed }) => [styles.family, { borderColor: chip.border, backgroundColor: chip.fill, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
         >
-          <Text style={[styles.familyText, { color: gold.text }]}>A HEART APP</Text>
+          <Text style={[styles.familyText, { color: chip.text }]}>A HEART APP</Text>
         </Pressable>
       </View>
 
