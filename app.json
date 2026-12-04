@@ -12,7 +12,7 @@
       "bundleIdentifier": "com.inigocode.promptheart"
     },
     "android": {
-      "versionCode": 26,
+      "versionCode": 28,
       "package": "com.inigocode.promptheart",
       "adaptiveIcon": {
         "backgroundColor": "#111418",
