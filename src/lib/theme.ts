@@ -12,11 +12,11 @@ const light = {
   // Secondary text, 4.5:1 or better on bg, card and chip (WCAG AA).
   textMuted: '#6B655F',
   border: '#E5E0D7',
-  accent: '#D99A1E',
+  accent: '#3DB48A',
   /** The accent as text or a small icon; readable on cards and backgrounds. */
-  accentInk: '#8F5E00',
+  accentInk: '#18714F',
   accentText: '#1C1A17',
-  accentSoft: '#F7E7C4',
+  accentSoft: '#D9F1E6',
   chip: '#ECE8E0',
   chipActive: '#1C1A17',
   chipActiveText: '#FFFFFF',
@@ -24,7 +24,7 @@ const light = {
   toast: '#1C1A17',
   toastText: '#FFFFFF',
   overlay: 'rgba(0,0,0,0.35)',
-  // Premium (planned, not shown yet): a champagne gold of its own, paler than the amber accent, so it reads the
+  // Premium (planned, not shown yet): a champagne gold of its own, apart from every accent, so it reads the
   // same whichever accent someone picks. premiumInk is text on premium; premiumSoft is a card wash.
   premium: '#C9A24A',
   premiumInk: '#1A1206',
@@ -39,10 +39,10 @@ const dark: typeof light = {
   text: '#F2EFEA',
   textMuted: '#9C968E',
   border: '#2D2A26',
-  accent: '#F2B84B',
-  accentInk: '#F2B84B',
-  accentText: '#121110',
-  accentSoft: '#3A2F17',
+  accent: '#7FD8B4',
+  accentInk: '#7FD8B4',
+  accentText: '#111418',
+  accentSoft: '#2A3D34',
   chip: '#272522',
   chipActive: '#F2EFEA',
   chipActiveText: '#121110',
@@ -101,7 +101,9 @@ export const shadow = {
 type AccentSpec = { label: string; light: [string, string, string]; dark: [string, string, string] };
 
 // [accent, text on accent, soft tint] for each scheme.
+// Mint is the logo's colour (the card on the app icon) and the default.
 export const ACCENTS: Record<AccentKey, AccentSpec> = {
+  mint: { label: 'Mint', light: ['#3DB48A', '#1C1A17', '#D9F1E6'], dark: ['#7FD8B4', '#111418', '#2A3D34'] },
   amber: { label: 'Amber', light: ['#D99A1E', '#1C1A17', '#F7E7C4'], dark: ['#F2B84B', '#121110', '#3A2F17'] },
   blue: { label: 'Blue', light: ['#3467D6', '#FFFFFF', '#DCE6FA'], dark: ['#7AA2FF', '#0E1424', '#1B2640'] },
   green: { label: 'Green', light: ['#1F7F52', '#FFFFFF', '#D5EFE2'], dark: ['#52C98F', '#0C1A13', '#163327'] },
@@ -109,9 +111,9 @@ export const ACCENTS: Record<AccentKey, AccentSpec> = {
   violet: { label: 'Violet', light: ['#6E52D9', '#FFFFFF', '#E5DFFA'], dark: ['#A693FF', '#16112B', '#29224A'] },
 };
 
-// The light-theme accents as text, each 4.5:1 or better on the light backgrounds. Amber, green and rose are too
+// The light-theme accents as text, each 4.5:1 or better on the light backgrounds. Mint, amber, green and rose are too
 // pale on the cream ground at their fill colour.
-const INK_ON_LIGHT: Record<AccentKey, string> = { amber: '#8F5E00', blue: '#3467D6', green: '#1E7A50', rose: '#BF3768', violet: '#6E52D9' };
+const INK_ON_LIGHT: Record<AccentKey, string> = { mint: '#18714F', amber: '#8F5E00', blue: '#3467D6', green: '#1E7A50', rose: '#BF3768', violet: '#6E52D9' };
 
 export function buildTheme(isDark: boolean, accent: AccentKey): Theme {
   const base = isDark ? dark : light;

@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { extractVariables } from '@/lib/templates';
 import { PROMPTS_STORAGE_KEY, SETTINGS_STORAGE_KEY } from '@/lib/storageKeys';
+import { withMintAccent } from '@/settings/SettingsProvider';
 import type { Settings } from '@/settings/SettingsProvider';
 import { migrate } from '@/store/merge';
 import type { Folder, Prompt } from '@/store/types';
@@ -52,7 +53,7 @@ export function widgetPrompts(prompts: Prompt[], folders: Folder[]): WidgetPromp
 }
 
 type WidgetSettings = Pick<Settings, 'appLock' | 'widgetWhileLocked' | 'themeMode' | 'accent'>;
-const WIDGET_DEFAULTS: WidgetSettings = { appLock: false, widgetWhileLocked: false, themeMode: 'system', accent: 'amber' };
+const WIDGET_DEFAULTS: WidgetSettings = { appLock: false, widgetWhileLocked: false, themeMode: 'system', accent: 'mint' };
 
 export function widgetData(prompts: Prompt[], folders: Folder[], settings: WidgetSettings): WidgetData {
   return { appLock: settings.appLock && !settings.widgetWhileLocked, themeMode: settings.themeMode, accent: settings.accent, prompts: widgetPrompts(prompts, folders) };
@@ -66,7 +67,7 @@ export async function readWidgetData(): Promise<WidgetData> {
   ]);
   let settings = WIDGET_DEFAULTS;
   try {
-    if (rawSettings) settings = { ...WIDGET_DEFAULTS, ...JSON.parse(rawSettings) };
+    if (rawSettings) settings = { ...WIDGET_DEFAULTS, ...withMintAccent(JSON.parse(rawSettings)) };
   } catch {}
   try {
     const store = rawStore ? migrate(JSON.parse(rawStore)) : null;

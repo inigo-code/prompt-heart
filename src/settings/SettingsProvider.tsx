@@ -9,7 +9,7 @@ import { SETTINGS_STORAGE_KEY } from '@/lib/storageKeys';
 const STORAGE_KEY = SETTINGS_STORAGE_KEY;
 
 export type ThemeMode = 'system' | 'light' | 'dark';
-export type AccentKey = 'amber' | 'blue' | 'green' | 'rose' | 'violet';
+export type AccentKey = 'mint' | 'amber' | 'blue' | 'green' | 'rose' | 'violet';
 export type SortKey = 'recent' | 'most-used' | 'title';
 
 export type Settings = {
@@ -36,11 +36,16 @@ export type Settings = {
   onboarded: boolean;
   /** With App lock on, the home-screen widget still shows prompts. */
   widgetWhileLocked: boolean;
+  /**
+   * 2 once the accent default moved from amber to mint (the mint logo, 1.8.5). Settings saved before that
+   * have no value here, and an amber accent in them was almost always the old default, so it becomes mint once.
+   */
+  accentVersion: number;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
   themeMode: 'system',
-  accent: 'amber',
+  accent: 'mint',
   layout: 'list',
   sort: 'recent',
   previewLines: 4,
@@ -54,7 +59,14 @@ export const DEFAULT_SETTINGS: Settings = {
   seenUpdate: null,
   onboarded: false,
   widgetWhileLocked: false,
+  accentVersion: 2,
 };
+
+/** Moves an accent saved under the old amber default to mint, once. Amber picked after that stays amber. */
+export function withMintAccent<T extends Partial<Pick<Settings, 'accent' | 'accentVersion'>>>(saved: T): T {
+  if ((saved.accentVersion ?? 1) >= 2) return saved;
+  return { ...saved, accent: saved.accent === 'amber' || !saved.accent ? 'mint' : saved.accent, accentVersion: 2 };
+}
 
 type SettingsContext = {
   settings: Settings;
@@ -88,7 +100,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           setFirstRun(true);
         } else {
           try {
-            const saved = JSON.parse(raw) as Partial<Settings>;
+            const saved = withMintAccent(JSON.parse(raw) as Partial<Settings>);
             // Merge per app so apps added in later versions get their default.
             // Anyone with saved settings from before the welcome existed has already started; don't show it to them.
             setSettings({ ...DEFAULT_SETTINGS, onboarded: true, ...saved, aiApps: { ...DEFAULT_SETTINGS.aiApps, ...saved.aiApps } });
