@@ -1,0 +1,3676 @@
+{
+ "gathered": 390,
+ "note": "Dribbble: 260 shots seen in 11 searches and tag pages; the 152 of a prompt, notes, writing or AI-helper app are listed (the rest were food, fitness and shop apps from the free-app tag, or logos). Google Play: 31 apps, read without signing in. Uizze: 12 screens. Mobbin was not connected. Images are kept out of git: they are other designers' work, for reference only.",
+ "board": [
+  {
+   "n": 1,
+   "group": "Paper and ink",
+   "w": 1400,
+   "h": 1050,
+   "title": "Shosho — Edit Mode",
+   "by": "Eugen Eşanu",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/14093098",
+   "full": "full/01.png",
+   "onBoard": true
+  },
+  {
+   "n": 2,
+   "group": "Paper and ink",
+   "w": 1400,
+   "h": 1050,
+   "title": "Text editor",
+   "by": "Eugen Eşanu",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/19582408",
+   "full": "full/02.png",
+   "onBoard": true
+  },
+  {
+   "n": 3,
+   "group": "Paper and ink",
+   "w": 1400,
+   "h": 1050,
+   "title": "Book profile — Untitled UI",
+   "by": "Jordan Hughes",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/25828599",
+   "full": "full/03.jpg",
+   "onBoard": true
+  },
+  {
+   "n": 4,
+   "group": "Paper and ink",
+   "w": 787,
+   "h": 1400,
+   "title": "Sudowrite - AI Novel Writing",
+   "by": "screenshot 2",
+   "src": "Google Play",
+   "url": "https://play.google.com/store/apps/details?id=com.humanplusplus.sudowrite",
+   "full": "full/04.png",
+   "onBoard": true
+  },
+  {
+   "n": 5,
+   "group": "Paper and ink",
+   "w": 621,
+   "h": 1104,
+   "title": "Claude by Anthropic",
+   "by": "screenshot 2",
+   "src": "Google Play",
+   "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+   "full": "full/05.png",
+   "onBoard": true
+  },
+  {
+   "n": 6,
+   "group": "Paper and ink",
+   "w": 787,
+   "h": 1400,
+   "title": "PromptDeck: AI Prompt Manager",
+   "by": "screenshot 2",
+   "src": "Google Play",
+   "url": "https://play.google.com/store/apps/details?id=com.claritycreek.promptdeck",
+   "full": "full/06.png",
+   "onBoard": true
+  },
+  {
+   "n": 7,
+   "group": "Paper and ink",
+   "w": 1400,
+   "h": 1050,
+   "title": "strangespecimens: Biotech Illustration Library App - Category UI",
+   "by": "strangehelix",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27542825",
+   "full": "full/07.png",
+   "onBoard": true
+  },
+  {
+   "n": 8,
+   "group": "Paper and ink",
+   "w": 647,
+   "h": 1400,
+   "title": "Granola, meeting notes",
+   "by": "",
+   "src": "Uizze",
+   "url": "https://uizze.com/packs/9828aab2-4e76-4567-a600-f89238144708",
+   "full": "full/08.webp",
+   "onBoard": true
+  },
+  {
+   "n": 9,
+   "group": "Paper and ink",
+   "w": 1400,
+   "h": 1050,
+   "title": "Mobile App Design | AI Voice Notes App | Smart Notes + AI App",
+   "by": "Anna (asol_design)",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27676321",
+   "full": "full/09.jpg",
+   "onBoard": true
+  },
+  {
+   "n": 10,
+   "group": "Dark and moody",
+   "w": 1400,
+   "h": 1037,
+   "title": "Hubo - AI Assistant App",
+   "by": "Awsmd",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27740312",
+   "full": "full/10.png",
+   "onBoard": true
+  },
+  {
+   "n": 11,
+   "group": "Dark and moody",
+   "w": 1400,
+   "h": 1050,
+   "title": "Text editor — Untitled UI",
+   "by": "Jordan Hughes",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/25828684",
+   "full": "full/11.jpg",
+   "onBoard": true
+  },
+  {
+   "n": 12,
+   "group": "Dark and moody",
+   "w": 1400,
+   "h": 1051,
+   "title": "Pinotes - Collaboration Notes App",
+   "by": "Pickolab Studio",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/22057672",
+   "full": "full/12.png",
+   "onBoard": true
+  },
+  {
+   "n": 13,
+   "group": "Dark and moody",
+   "w": 1400,
+   "h": 1058,
+   "title": "Note Taking App UI | AI Notes & Productivity Mobile App",
+   "by": "Zawad Shahriar",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27639314",
+   "full": "full/13.png",
+   "onBoard": true
+  },
+  {
+   "n": 14,
+   "group": "Dark and moody",
+   "w": 1400,
+   "h": 1050,
+   "title": "Mobile AI App",
+   "by": "Awsmd",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/26356695",
+   "full": "full/14.jpg",
+   "onBoard": true
+  },
+  {
+   "n": 15,
+   "group": "Dark and moody",
+   "w": 1400,
+   "h": 1050,
+   "title": "Journal App",
+   "by": "Orenji Studio",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/25226168",
+   "full": "full/15.png",
+   "onBoard": true
+  },
+  {
+   "n": 16,
+   "group": "Dark and moody",
+   "w": 1400,
+   "h": 1050,
+   "title": "Spin Notes – vinyl companion app concept",
+   "by": "Lay – UX/UI and branding",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27240774",
+   "full": "full/16.png",
+   "onBoard": true
+  },
+  {
+   "n": 17,
+   "group": "Dark and moody",
+   "w": 1400,
+   "h": 788,
+   "title": "EDTR.md, Markdown editor",
+   "by": "",
+   "src": "Uizze",
+   "url": "https://uizze.com/packs/81237b37-3d23-4785-98a9-a63e2a37236f",
+   "full": "full/17.webp",
+   "onBoard": true
+  },
+  {
+   "n": 18,
+   "group": "Dark and moody",
+   "w": 1400,
+   "h": 1050,
+   "title": "AI Assistant App Design",
+   "by": "Sk Raju Hossin",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27672511",
+   "full": "full/18.png",
+   "onBoard": true
+  },
+  {
+   "n": 19,
+   "group": "Colour blocks",
+   "w": 1400,
+   "h": 1050,
+   "title": "Notes & Productivity Mobile App",
+   "by": "Blend wrk",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27185842",
+   "full": "full/19.png",
+   "onBoard": true
+  },
+  {
+   "n": 20,
+   "group": "Colour blocks",
+   "w": 1400,
+   "h": 1050,
+   "title": "Minimal Note Taking App",
+   "by": "Paperpillar",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/26752071",
+   "full": "full/20.png",
+   "onBoard": true
+  },
+  {
+   "n": 21,
+   "group": "Colour blocks",
+   "w": 1400,
+   "h": 1050,
+   "title": "Mobile Note-Taking App",
+   "by": "Ronas IT | UI/UX Team",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/25640565",
+   "full": "full/21.png",
+   "onBoard": true
+  },
+  {
+   "n": 22,
+   "group": "Colour blocks",
+   "w": 1400,
+   "h": 1050,
+   "title": "Journal App",
+   "by": "Arjun",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/21025615",
+   "full": "full/22.png",
+   "onBoard": true
+  },
+  {
+   "n": 23,
+   "group": "Colour blocks",
+   "w": 1400,
+   "h": 1050,
+   "title": "AI Assistant App UI – Chat and Daily Planner",
+   "by": "Musemind",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27539054",
+   "full": "full/23.png",
+   "onBoard": true
+  },
+  {
+   "n": 24,
+   "group": "Colour blocks",
+   "w": 1400,
+   "h": 1050,
+   "title": "Note App UXUI Design",
+   "by": "Orizon",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/24116561",
+   "full": "full/24.jpg",
+   "onBoard": true
+  },
+  {
+   "n": 25,
+   "group": "Colour blocks",
+   "w": 1400,
+   "h": 1050,
+   "title": "Mobile Note-Taking App",
+   "by": "Ronas IT | UI/UX Team",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/25118444",
+   "full": "full/25.png",
+   "onBoard": true
+  },
+  {
+   "n": 26,
+   "group": "Colour blocks",
+   "w": 1400,
+   "h": 1050,
+   "title": "Freud UI Kit: AI Mental Health App",
+   "by": "UI8",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/23666361",
+   "full": "full/26.jpg",
+   "onBoard": true
+  },
+  {
+   "n": 27,
+   "group": "Colour blocks",
+   "w": 644,
+   "h": 1400,
+   "title": "Snippeta - copy, manage, paste",
+   "by": "screenshot 2",
+   "src": "Google Play",
+   "url": "https://play.google.com/store/apps/details?id=com.wavelinkllc.snippeta",
+   "full": "full/27.png",
+   "onBoard": true
+  },
+  {
+   "n": 28,
+   "group": "Playful and friendly",
+   "w": 1400,
+   "h": 1050,
+   "title": "NoteFlow: Creative Notes App UI Design",
+   "by": "NICKELFOX",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27817439",
+   "full": "full/28.png",
+   "onBoard": true
+  },
+  {
+   "n": 29,
+   "group": "Playful and friendly",
+   "w": 1400,
+   "h": 1050,
+   "title": "AI Personal Assistant App",
+   "by": "UIX Maruf Hossen",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27742956",
+   "full": "full/29.png",
+   "onBoard": true
+  },
+  {
+   "n": 30,
+   "group": "Playful and friendly",
+   "w": 1400,
+   "h": 1017,
+   "title": "Note-taking App",
+   "by": "Sarah Mint",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/25299108",
+   "full": "full/30.png",
+   "onBoard": true
+  },
+  {
+   "n": 31,
+   "group": "Playful and friendly",
+   "w": 1400,
+   "h": 1050,
+   "title": "AI Coach for Social Confidence — iOS Mobile App",
+   "by": "Igor Savelev",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/26815556",
+   "full": "full/31.png",
+   "onBoard": true
+  },
+  {
+   "n": 32,
+   "group": "Playful and friendly",
+   "w": 1400,
+   "h": 1050,
+   "title": "Note App UI",
+   "by": "Ofspace UX/UI",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/23265022",
+   "full": "full/32.png",
+   "onBoard": true
+  },
+  {
+   "n": 33,
+   "group": "Playful and friendly",
+   "w": 1400,
+   "h": 1050,
+   "title": "AI Education App UI — Smart Quiz & Notes Generator",
+   "by": "Nixtio",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27406300",
+   "full": "full/33.png",
+   "onBoard": true
+  },
+  {
+   "n": 34,
+   "group": "Playful and friendly",
+   "w": 1400,
+   "h": 1050,
+   "title": "AI Notes, Transcription & Productivity Mobile App Design",
+   "by": "Imran Jakir",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27341210",
+   "full": "full/34.png",
+   "onBoard": true
+  },
+  {
+   "n": 35,
+   "group": "Playful and friendly",
+   "w": 1400,
+   "h": 1089,
+   "title": "AI Prompt Illu",
+   "by": "Andrew Rosek",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/26814782",
+   "full": "full/35.png",
+   "onBoard": true
+  },
+  {
+   "n": 36,
+   "group": "Playful and friendly",
+   "w": 1400,
+   "h": 1050,
+   "title": "AI App Builder Mobile App UI – Prompt to App",
+   "by": "Tonmoy Das",
+   "src": "Dribbble",
+   "url": "https://dribbble.com/shots/27854369",
+   "full": "full/36.png",
+   "onBoard": true
+  }
+ ],
+ "refs": [
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "AI Prompt Library App",
+   "by": "Muzna Designer",
+   "likes": "1",
+   "url": "https://dribbble.com/shots/27658166",
+   "image": "https://cdn.dribbble.com/userupload/48751583/file/ffc37506db363af32f2f34cf8fdcb95b.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "Oripio - AI App Builder Dashboard",
+   "by": "Oripio",
+   "likes": "91",
+   "url": "https://dribbble.com/shots/27746600",
+   "image": "https://cdn.dribbble.com/userupload/49079485/file/still-966f611f5ac5dab7931d066cd4bbabc6.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "Oripio - AI App Builder Dashboard",
+   "by": "Sujon Hossain",
+   "likes": "96",
+   "url": "https://dribbble.com/shots/27670684",
+   "image": "https://cdn.dribbble.com/userupload/48797839/file/still-aa95117dd5954005e30d312551e39366.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "Ponder: AI Chat Assistant App",
+   "by": "Migambi Global",
+   "likes": "1",
+   "url": "https://dribbble.com/shots/27879122",
+   "image": "https://cdn.dribbble.com/userupload/49583602/file/8f1fcafd3c146d3384d0b2aff8ae18f0.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "Oripio - AI App Builder Dashboard",
+   "by": "Sujon Hossain",
+   "likes": "72",
+   "url": "https://dribbble.com/shots/27660565",
+   "image": "https://cdn.dribbble.com/userupload/48761130/file/9d6e4ec6bfd60c3f190dc50d1d79f362.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "AI Keyboard & Smart Writing Assistant Mobile App UI Design",
+   "by": "Imran Jakir",
+   "likes": "110",
+   "url": "https://dribbble.com/shots/27904164",
+   "image": "https://cdn.dribbble.com/userupload/49675190/file/still-e606300f58fd7e3f523fec82fb221c72.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "Intellica AI — AI Assistant App | Chat, Create & Analyze",
+   "by": "LYQX Solutions",
+   "likes": "4",
+   "url": "https://dribbble.com/shots/27789179",
+   "image": "https://cdn.dribbble.com/userupload/49239967/file/95c81017f46630c39330a7b13dd1463a.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "AI Assistant App — Smart Chat, Image & Text Generation",
+   "by": "LYQX Solutions",
+   "likes": "2",
+   "url": "https://dribbble.com/shots/27767783",
+   "image": "https://cdn.dribbble.com/userupload/49159252/file/3b45bdc255b219a9ac59282ca70f8300.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "AI Design System - Smart Components for Modern Products",
+   "by": "Fulcrum Rocks",
+   "likes": "182",
+   "url": "https://dribbble.com/shots/27330636",
+   "image": "https://cdn.dribbble.com/userupload/47566630/file/still-e53c928c2915c6a476a442fe4329d385.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "AI Coach for Social Confidence — iOS Mobile App",
+   "by": "Igor Savelev",
+   "likes": "222",
+   "url": "https://dribbble.com/shots/26815556",
+   "image": "https://cdn.dribbble.com/userupload/45838000/file/63f31cd85bbf9319cddc9aeed61d5003.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "sandow v3: AI Fitness & Nutrition App | Workout Library UIUX",
+   "by": "strangehelix",
+   "likes": "174",
+   "url": "https://dribbble.com/shots/25678435",
+   "image": "https://cdn.dribbble.com/userupload/36533425/file/original-67d11ca651a7a94e1776f2451ed46220.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "AI Image Generator App & Dashboard responsive Design",
+   "by": "Sadekur Rahman (AI Design Engineer)",
+   "likes": "44",
+   "url": "https://dribbble.com/shots/27677578",
+   "image": "https://cdn.dribbble.com/userupload/48822923/file/f418a56b753c160b72f90775227330f6.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "Nixio - Mobile AI - Homepage",
+   "by": "Repo Studio",
+   "likes": "10",
+   "url": "https://dribbble.com/shots/27902048",
+   "image": "https://cdn.dribbble.com/userupload/49667575/file/393c592a15f773ad4270e2854ff1a8e5.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "App Store Screenshots · Lovable AI: Prompt Optimizer",
+   "by": "ScreensLab | Nikita Prokofyev",
+   "likes": "38",
+   "url": "https://dribbble.com/shots/27437548",
+   "image": "https://cdn.dribbble.com/userupload/47945536/file/80386b47ef7b53667235821b6e8b9568.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "AI App Builder Mobile App UI – Prompt to App",
+   "by": "Tonmoy Das",
+   "likes": "48",
+   "url": "https://dribbble.com/shots/27854369",
+   "image": "https://cdn.dribbble.com/userupload/49487572/file/f540a9942b074a1a82399325234451c1.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "Roam: Travel 3D Icon Set",
+   "by": "Tran Mau Tri Tam",
+   "likes": "397",
+   "url": "https://dribbble.com/shots/26389574",
+   "image": "https://cdn.dribbble.com/userupload/44465591/file/a8fffcb9622143d2e3215ad65f7876c5.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "MuseAI – AI Chat, Image Generator & Coding Assistant Mobile App",
+   "by": "Black Bulls",
+   "likes": "22",
+   "url": "https://dribbble.com/shots/27951120",
+   "image": "https://cdn.dribbble.com/userupload/49846591/file/2016df2d0f31be6be623892dcaaf47b2.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "PicGen SaaS - Image Generator Dashboard",
+   "by": "RonDesignLab",
+   "likes": "912",
+   "url": "https://dribbble.com/shots/26824576",
+   "image": "https://cdn.dribbble.com/userupload/45866976/file/ad087d9c736bffed10a4f89a86309f41.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt library app",
+   "title": "strangespecimens: Biotech Illustration Library App - Category UI",
+   "by": "strangehelix",
+   "likes": "175",
+   "url": "https://dribbble.com/shots/27542825",
+   "image": "https://cdn.dribbble.com/userupload/48326200/file/45d0bd56105c8ecd59f6e2e77689303c.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "My Notes App – Smart AI Assistant",
+   "by": "RonDesignLab",
+   "likes": "289",
+   "url": "https://dribbble.com/shots/26849383",
+   "image": "https://cdn.dribbble.com/userupload/45951360/file/119de8f5a0e6cdb40197090217cdd135.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "My Notes App – Smart AI Assistant",
+   "by": "RonDesignLab",
+   "likes": "293",
+   "url": "https://dribbble.com/shots/26804972",
+   "image": "https://cdn.dribbble.com/userupload/45804202/file/c3c2de777ae01af3f933b63d9ac7b643.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "My Notes App – Smart AI Assistant",
+   "by": "RonDesignLab",
+   "likes": "2",
+   "url": "https://dribbble.com/shots/26956908",
+   "image": "https://cdn.dribbble.com/userupload/46297480/file/8988beb2b462e45fb19a753382016546.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "My Notes App – Smart AI Assistant",
+   "by": "RonDesignLab",
+   "likes": "175",
+   "url": "https://dribbble.com/shots/27393205",
+   "image": "https://cdn.dribbble.com/userupload/47789502/file/still-68168eb18b8311c44bd0051e69e7047a.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "My Notes App – Smart AI Assistant",
+   "by": "RonDesignLab",
+   "likes": "237",
+   "url": "https://dribbble.com/shots/27049533",
+   "image": "https://cdn.dribbble.com/userupload/46610246/file/08aa5907da048c1bc90f1e3d430fb352.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "NoteFlow: Creative Notes App UI Design",
+   "by": "NICKELFOX",
+   "likes": "25",
+   "url": "https://dribbble.com/shots/27817439",
+   "image": "https://cdn.dribbble.com/userupload/49346694/file/still-48e5e86372ae545a1fcdd7bc08182e2b.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "AI Study Notes Mobile App",
+   "by": "Nixtio",
+   "likes": "216",
+   "url": "https://dribbble.com/shots/27621778",
+   "image": "https://cdn.dribbble.com/userupload/48616993/file/fcda3aa6bc11699ddfdf4b9571d8d410.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "Mobile App Design | AI Voice Notes App | Smart Notes + AI App",
+   "by": "Anna (asol_design)",
+   "likes": "152",
+   "url": "https://dribbble.com/shots/27676321",
+   "image": "https://cdn.dribbble.com/userupload/48818836/file/ff4621a8f0c1c726c72091a5cbb06931.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "AI Education App UI — Smart Quiz & Notes Generator",
+   "by": "Nixtio",
+   "likes": "333",
+   "url": "https://dribbble.com/shots/27406300",
+   "image": "https://cdn.dribbble.com/userupload/47835542/file/de11223c814f56f91735926f17314244.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "Spin Notes – vinyl companion app concept",
+   "by": "Lay – UX/UI and branding",
+   "likes": "68",
+   "url": "https://dribbble.com/shots/27240774",
+   "image": "https://cdn.dribbble.com/userupload/47254948/file/58267b53ee9eb2673a5f5054eeb4aa8e.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "Notes & Productivity Mobile App",
+   "by": "Blend wrk",
+   "likes": "74",
+   "url": "https://dribbble.com/shots/27185842",
+   "image": "https://cdn.dribbble.com/userupload/47070051/file/1d1fe8a4e6da801cd5335f44abb2c337.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "Append to Daily Notes App Icon",
+   "by": "Matthew Skiles",
+   "likes": "32",
+   "url": "https://dribbble.com/shots/27215114",
+   "image": "https://cdn.dribbble.com/userupload/47169158/file/ebc542e5c5b13da43e80b9342a1ef802.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "AI Notes, Transcription & Productivity Mobile App Design",
+   "by": "Imran Jakir",
+   "likes": "161",
+   "url": "https://dribbble.com/shots/27341210",
+   "image": "https://cdn.dribbble.com/userupload/47604941/file/047209460910b2ec395b51c2bd013e01.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "Minimal Glassmorphism Notes & Productivity App",
+   "by": "Taras Oliinyk",
+   "likes": "6",
+   "url": "https://dribbble.com/shots/27333047",
+   "image": "https://cdn.dribbble.com/userupload/47574941/file/26f23585c7129b9a749de19115badb17.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "AI Meeting Assistant App UI/UX Design – Notes Tasks & Voice AI",
+   "by": "Asib Iquebal",
+   "likes": "88",
+   "url": "https://dribbble.com/shots/27725953",
+   "image": "https://cdn.dribbble.com/userupload/49002138/file/11a3e65f96c3de07b096a3772ef75089.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "Creative Notes & Document Management Mobile App",
+   "by": "Blend wrk",
+   "likes": "35",
+   "url": "https://dribbble.com/shots/27951895",
+   "image": "https://cdn.dribbble.com/userupload/49849680/file/9127c7e0d6d0f86e883237d4d0a69fad.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes app",
+   "title": "AI Meeting Notes App with Smart Conversation Intelligence SaaS",
+   "by": "DIGIMARIX",
+   "likes": "81",
+   "url": "https://dribbble.com/shots/27597972",
+   "image": "https://cdn.dribbble.com/userupload/48527065/file/f884ff23fba19d67123f8e3ea66ae388.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Minimal Note Taking App",
+   "by": "Paperpillar",
+   "likes": "207",
+   "url": "https://dribbble.com/shots/26752071",
+   "image": "https://cdn.dribbble.com/userupload/45638296/file/2559586c6e54d96e0baec68014c737de.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Mobile Note-Taking App",
+   "by": "Ronas IT | UI/UX Team",
+   "likes": "428",
+   "url": "https://dribbble.com/shots/25640565",
+   "image": "https://cdn.dribbble.com/userupload/30035048/file/original-58e644fac863cffec137971cffe16b08.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Note-Taking Mobile App UI",
+   "by": "Ofspace UX/UI",
+   "likes": "111",
+   "url": "https://dribbble.com/shots/27274128",
+   "image": "https://cdn.dribbble.com/userupload/47371585/file/fd2faf03fe219791eda37c96852a1e53.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Mobile Note-Taking App",
+   "by": "Ronas IT | UI/UX Team",
+   "likes": "400",
+   "url": "https://dribbble.com/shots/25118444",
+   "image": "https://cdn.dribbble.com/userupload/17352244/file/original-3b540f13533baef5cfdb79df475a2dab.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Note-taking App",
+   "by": "Sarah Mint",
+   "likes": "131",
+   "url": "https://dribbble.com/shots/25299108",
+   "image": "https://cdn.dribbble.com/userupload/17903549/file/original-9c9ec7045543c357248e2aaa74c78118.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Note-Taking App Landing Page - StackNote",
+   "by": "Heloxone Design Studio",
+   "likes": "27",
+   "url": "https://dribbble.com/shots/27724551",
+   "image": "https://cdn.dribbble.com/userupload/48996558/file/81813d9a4ccb4f0d2cf94bf6c1c931a2.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Minimal Note-Taking app",
+   "by": "Soroush",
+   "likes": "5",
+   "url": "https://dribbble.com/shots/26014624",
+   "image": "https://cdn.dribbble.com/userupload/43282338/file/original-9717c2899c2a59af0b3b9159721a91c5.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Noter AI — AI-Powered Note Taking App",
+   "by": "Anas Alam Khan",
+   "likes": "0",
+   "url": "https://dribbble.com/shots/27844384",
+   "image": "https://cdn.dribbble.com/userupload/49450953/file/ebbeff0698fab0137e01aafffff4f9ef.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Notes AI — Smart Note-Taking App UI",
+   "by": "Anas Alam Khan",
+   "likes": "0",
+   "url": "https://dribbble.com/shots/27846294",
+   "image": "https://cdn.dribbble.com/userupload/49457406/file/6c0bf99f446bb52d94d7b01b956ade79.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Mentora: AI-Powered Note-Taking App UI Kit",
+   "by": "Astrolab",
+   "likes": "25",
+   "url": "https://dribbble.com/shots/26896787",
+   "image": "https://cdn.dribbble.com/userupload/46101851/file/b89f7bd42bea954e32ad02d64e2cc8a1.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Note Taking App UI | AI Notes & Productivity Mobile App",
+   "by": "Zawad Shahriar",
+   "likes": "2",
+   "url": "https://dribbble.com/shots/27639314",
+   "image": "https://cdn.dribbble.com/userupload/48682158/file/eded2f113f95eaec7b51757a066ad6b0.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Note taking app hero design.",
+   "by": "KIBERU YAHYA",
+   "likes": "0",
+   "url": "https://dribbble.com/shots/27560691",
+   "image": "https://cdn.dribbble.com/userupload/48391728/file/9727dd032e4ff155ead6953182883f4c.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note taking app",
+   "title": "Quivnote Social Note-Taking App",
+   "by": "Joseph Jones",
+   "likes": "1",
+   "url": "https://dribbble.com/shots/27136339",
+   "image": "https://cdn.dribbble.com/userupload/46905091/file/0d07f54f6754c7fc5807346b167da090.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai assistant app",
+   "title": "AI Assistant App UI Animation",
+   "by": "Nixtio",
+   "likes": "378",
+   "url": "https://dribbble.com/shots/27251601",
+   "image": "https://cdn.dribbble.com/userupload/47292452/file/still-2a589ecbea1b08e054dd0ba2f7c66a37.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai assistant app",
+   "title": "AI Meeting Assistant Mobile App",
+   "by": "Zajno",
+   "likes": "141",
+   "url": "https://dribbble.com/shots/27830837",
+   "image": "https://cdn.dribbble.com/userupload/49399335/file/still-c64f6fcb0f97083e5335865e315b6607.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai assistant app",
+   "title": "AI Meeting Assistant App",
+   "by": "Nixtio",
+   "likes": "162",
+   "url": "https://dribbble.com/shots/27909856",
+   "image": "https://cdn.dribbble.com/userupload/49695705/file/994598a737aaf1322cde481950501349.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai assistant app",
+   "title": "AI Conversation Assistant App",
+   "by": "Outcrowd",
+   "likes": "111",
+   "url": "https://dribbble.com/shots/27373704",
+   "image": "https://cdn.dribbble.com/userupload/47720123/file/still-c0dbc25cbb42e60eb960f3c754df5f95.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai assistant app",
+   "title": "AI Assistant App Design",
+   "by": "Sk Raju Hossin",
+   "likes": "111",
+   "url": "https://dribbble.com/shots/27672511",
+   "image": "https://cdn.dribbble.com/userupload/48805143/file/a0c5ecd7ec2ea04e8e332e879678b8c0.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai assistant app",
+   "title": "Hubo - AI Assistant App",
+   "by": "Awsmd",
+   "likes": "164",
+   "url": "https://dribbble.com/shots/27740312",
+   "image": "https://cdn.dribbble.com/userupload/49055633/file/7a317229866988085c2b4280103d2670.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai assistant app",
+   "title": "AI Assistant App – Analyzing Car Data by AmazingUI",
+   "by": "AmazingUI",
+   "likes": "1",
+   "url": "https://dribbble.com/shots/27612691",
+   "image": "https://cdn.dribbble.com/userupload/48581200/file/still-8cf4f9743c32cc32404ad026cfd9b018.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai assistant app",
+   "title": "Tourist App with AI Assistant - TravelMate",
+   "by": "Phenomenon Studio",
+   "likes": "2",
+   "url": "https://dribbble.com/shots/26247228",
+   "image": "https://cdn.dribbble.com/userupload/44014111/file/original-e532699ed3ca9279565e3c0045f37d4e.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai assistant app",
+   "title": "Leap: Crypto Trading App with AI Assistant",
+   "by": "rh.design",
+   "likes": "1",
+   "url": "https://dribbble.com/shots/27782966",
+   "image": "https://cdn.dribbble.com/userupload/49216551/file/fb6468828631a071c18c998e3b5464a5.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai assistant app",
+   "title": "AI Assistant App UI – Chat and Daily Planner",
+   "by": "Musemind",
+   "likes": "56",
+   "url": "https://dribbble.com/shots/27539054",
+   "image": "https://cdn.dribbble.com/userupload/48312609/file/ae06d0b6ad56a97577731ee26846bdec.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "freud v2: AI Mental Health Companion - Journal & Diary",
+   "by": "strangehelix",
+   "likes": "212",
+   "url": "https://dribbble.com/shots/25514838",
+   "image": "https://cdn.dribbble.com/userupload/18821924/file/original-3200bacf8fa9308eb37fec402b4fbd77.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "WROTH.AI — AI Writing Assistant Mobile App",
+   "by": "Vektora",
+   "likes": "83",
+   "url": "https://dribbble.com/shots/27520459",
+   "image": "https://cdn.dribbble.com/userupload/48244487/file/27a8126357c603bc61b1be396c889e75.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "Wordo App - AI Writing Assistant Mobile App",
+   "by": "Vektora",
+   "likes": "133",
+   "url": "https://dribbble.com/shots/22863900",
+   "image": "https://cdn.dribbble.com/userupload/10878935/file/original-be5d09ad1d6714cfc656e4bc6b18c8f9.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "NovaMind – AI Chat Assistant App",
+   "by": "UIX Maruf Hossen",
+   "likes": "93",
+   "url": "https://dribbble.com/shots/27583216",
+   "image": "https://cdn.dribbble.com/userupload/48472657/file/c4db6602c4cdf549fbf260712a9ff023.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "AI Copy Writing Dashboard",
+   "by": "M. Rahman",
+   "likes": "173",
+   "url": "https://dribbble.com/shots/19387209",
+   "image": "https://cdn.dribbble.com/userupload/3581540/file/original-54829a0ae1fa02d26c099f97b2323ba2.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "Meta App - Editor",
+   "by": "Patryk Ilnicki",
+   "likes": "605",
+   "url": "https://dribbble.com/shots/14268185",
+   "image": "https://cdn.dribbble.com/userupload/28873950/file/original-a5f3db12c6b83f73d2eec1206d127492.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "Copy.ai Homepage Exploration",
+   "by": "Alex Banaga",
+   "likes": "247",
+   "url": "https://dribbble.com/shots/14714238",
+   "image": "https://cdn.dribbble.com/userupload/29827143/file/original-33493281c2c7363d1a5c8889aab16b5a.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "ZeroEssay - AI Writing Dashboard",
+   "by": "Wavespace",
+   "likes": "43",
+   "url": "https://dribbble.com/shots/26613527",
+   "image": "https://cdn.dribbble.com/userupload/45191775/file/1443ea1cb7dcb69f66b3fb9301987574.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "Shosho — Edit Mode",
+   "by": "Eugen Eşanu",
+   "likes": "385",
+   "url": "https://dribbble.com/shots/14093098",
+   "image": "https://cdn.dribbble.com/userupload/28466114/file/original-f4735aac3a70a96ccdcb82e6cc74a3e4.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "Shosho — Story Notes",
+   "by": "Eugen Eşanu",
+   "likes": "328",
+   "url": "https://dribbble.com/shots/14093172",
+   "image": "https://cdn.dribbble.com/userupload/28466255/file/original-6e4c1f193104bd1a0bb395908b3dcf23.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "Shosho — Write Mode",
+   "by": "Eugen Eşanu",
+   "likes": "143",
+   "url": "https://dribbble.com/shots/14093070",
+   "image": "https://cdn.dribbble.com/userupload/28466086/file/original-49b60bd81cc21eb48b0b62c6b4e813e2.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "Shosho — Writing Stats",
+   "by": "Eugen Eşanu",
+   "likes": "121",
+   "url": "https://dribbble.com/shots/14093084",
+   "image": "https://cdn.dribbble.com/userupload/28466057/file/original-7a4d1d1d28073cf40c3d6afc42d448ad.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "Shosho — UI Elements",
+   "by": "Eugen Eşanu",
+   "likes": "103",
+   "url": "https://dribbble.com/shots/14093234",
+   "image": "https://cdn.dribbble.com/userupload/28466383/file/original-08cc67bc8abbe39bf0271bce1da5da78.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "writing-app",
+   "title": "Shosho — UI Elements 2",
+   "by": "Eugen Eşanu",
+   "likes": "83",
+   "url": "https://dribbble.com/shots/14093244",
+   "image": "https://cdn.dribbble.com/userupload/28466408/file/original-fa6f8fff7dd775fb7ae86ba96af22eca.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes-app",
+   "title": "MemoAI - Smart Components",
+   "by": "Dipa Inhouse",
+   "likes": "248",
+   "url": "https://dribbble.com/shots/25289284",
+   "image": "https://cdn.dribbble.com/userupload/17873806/file/still-895e8c474fd19919c24373d3e221003a.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes-app",
+   "title": "Refleq — Note & Task Management Mobile App",
+   "by": "Panze",
+   "likes": "274",
+   "url": "https://dribbble.com/shots/27004017",
+   "image": "https://cdn.dribbble.com/userupload/46456648/file/f14ce3d7b58a4afb2929b4e84d40103f.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes-app",
+   "title": "Yartu – Notes Management",
+   "by": "Fikri Studio",
+   "likes": "122",
+   "url": "https://dribbble.com/shots/25992724",
+   "image": "https://cdn.dribbble.com/userupload/43213194/file/original-7579622efd1f74c84db877caf5519a31.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes-app",
+   "title": "Refleq — Audio Note & Search",
+   "by": "Aftabul Islam Samudro",
+   "likes": "180",
+   "url": "https://dribbble.com/shots/27015632",
+   "image": "https://cdn.dribbble.com/userupload/46494426/file/9eba4c3d5c5a1f2e5ec090602e0fa73e.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes-app",
+   "title": "Journal App",
+   "by": "Orenji Studio",
+   "likes": "220",
+   "url": "https://dribbble.com/shots/25226168",
+   "image": "https://cdn.dribbble.com/userupload/17683458/file/original-2669bed4e9b4f37638c8d497fdd138ff.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes-app",
+   "title": "Pinotes - Collaboration Notes App",
+   "by": "Pickolab Studio",
+   "likes": "299",
+   "url": "https://dribbble.com/shots/22057672",
+   "image": "https://cdn.dribbble.com/userupload/8731360/file/original-7b01c52aaec873100dce3d4cdc299db8.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "notes-app",
+   "title": "Journal App",
+   "by": "Arjun",
+   "likes": "363",
+   "url": "https://dribbble.com/shots/21025615",
+   "image": "https://cdn.dribbble.com/userupload/5774260/file/original-2c1ef4617255101749adc9d76ac3d1a9.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "Prompt Input – Brainwave 2.0",
+   "by": "UI8",
+   "likes": "352",
+   "url": "https://dribbble.com/shots/26135485",
+   "image": "https://cdn.dribbble.com/userupload/43661661/file/still-7715b208eee3dc9ae23ad0abb7c5cb2e.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "Mobile AI App",
+   "by": "Awsmd",
+   "likes": "417",
+   "url": "https://dribbble.com/shots/26356695",
+   "image": "https://cdn.dribbble.com/userupload/44359530/file/6b6edc62469ce942d2c3d54d61265ee1.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "Zerolayer - AI UI Builder",
+   "by": "Zerolayer",
+   "likes": "257",
+   "url": "https://dribbble.com/shots/27362060",
+   "image": "https://cdn.dribbble.com/userupload/47678970/file/22f0a35180c9f7f68553454eeab87d85.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "Multi AI Agents App",
+   "by": "Michael Wang",
+   "likes": "126",
+   "url": "https://dribbble.com/shots/26412277",
+   "image": "https://cdn.dribbble.com/userupload/44542703/file/af5911381131a36066d3ce0da9308ffb.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "Sales co-pilot and message generation",
+   "by": "Gregory Muryn-Mukha",
+   "likes": "286",
+   "url": "https://dribbble.com/shots/25122086",
+   "image": "https://cdn.dribbble.com/userupload/17364138/file/still-9fa31737a80c3c1bc135fe3f0bc47a3d.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "AI Prompt Illu",
+   "by": "Andrew Rosek",
+   "likes": "102",
+   "url": "https://dribbble.com/shots/26814782",
+   "image": "https://cdn.dribbble.com/userupload/45834935/file/4f1d528b3dab74bfe6002fad1aaa15b1.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "Persana AI - Custom prompt for AI email",
+   "by": "Wavespace",
+   "likes": "287",
+   "url": "https://dribbble.com/shots/25639360",
+   "image": "https://cdn.dribbble.com/userupload/29917742/file/original-eefa8e071dd4aeecbb159307406dd2dd.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "Generate on Canvas",
+   "by": "Danilo Tanic",
+   "likes": "87",
+   "url": "https://dribbble.com/shots/25986502",
+   "image": "https://cdn.dribbble.com/userupload/43193134/file/original-14d55459153d08d77d2868a8237fb583.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "Form instructions",
+   "by": "FineTune",
+   "likes": "127",
+   "url": "https://dribbble.com/shots/24440697",
+   "image": "https://cdn.dribbble.com/userupload/15361920/file/original-f26ca1ef979640cb0952b2a80c8b6c48.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "DreamInk AI - Generating AI app",
+   "by": "Adinda Slavina",
+   "likes": "263",
+   "url": "https://dribbble.com/shots/26051940",
+   "image": "https://cdn.dribbble.com/userupload/43400264/file/original-17fc486bd7d3cbb34714a4b99cab938c.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "Imagica AI apps designer",
+   "by": "Gleb Kuznetsov",
+   "likes": "991",
+   "url": "https://dribbble.com/shots/21101865",
+   "image": "https://cdn.dribbble.com/userupload/5985357/file/still-8d9d2b67b4357bf19948a2832f0d6bc3.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "Chat artifact panel",
+   "by": "Akkio",
+   "likes": "187",
+   "url": "https://dribbble.com/shots/25709717",
+   "image": "https://cdn.dribbble.com/userupload/37450873/file/original-741d100654db268a9ef4fedaa73463aa.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "Minimal AI Chatbot Chat Mobile Interface",
+   "by": "Mylo Labs",
+   "likes": "154",
+   "url": "https://dribbble.com/shots/25822858",
+   "image": "https://cdn.dribbble.com/userupload/42663420/file/46385cb7b3dbec03d0904476f8d82d02.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "AI Chat Bot Website",
+   "by": "OnPoint Studio",
+   "likes": "132",
+   "url": "https://dribbble.com/shots/26613121",
+   "image": "https://cdn.dribbble.com/userupload/45190613/file/864cbf7f607b6cbd74b54c54c648d9fb.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "AI interpretation",
+   "by": "Akkio",
+   "likes": "169",
+   "url": "https://dribbble.com/shots/25709271",
+   "image": "https://cdn.dribbble.com/userupload/37449577/file/original-bdc1044a1e5edf938cfae6a1e920f8e3.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "ChatGPT Prompt Assistant Promo Website",
+   "by": "Conceptzilla",
+   "likes": "442",
+   "url": "https://dribbble.com/shots/21051189",
+   "image": "https://cdn.dribbble.com/userupload/5840141/file/original-4f5c5a165d2fd70381bdee21fc757a42.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "prompt",
+   "title": "Yayuc - Mobile AI cross platforms",
+   "by": "Keitoto",
+   "likes": "277",
+   "url": "https://dribbble.com/shots/21091098",
+   "image": "https://cdn.dribbble.com/userupload/5948206/file/original-6509f4c231781bc504e22f0c4581c1fb.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "Note AI - Recruitment Landing Page",
+   "by": "Pixelate Studio",
+   "likes": "250",
+   "url": "https://dribbble.com/shots/24685690",
+   "image": "https://cdn.dribbble.com/userupload/16074596/file/still-e0f7e393bbaa1871cb0ee850e4f6b972.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "Notra – Minimal Note Mobile App with AI",
+   "by": "LAIN",
+   "likes": "108",
+   "url": "https://dribbble.com/shots/26312591",
+   "image": "https://cdn.dribbble.com/userupload/44220949/file/original-826d2f86440560f7ca42cec18181925e.jpeg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "Note App UI",
+   "by": "Ofspace UX/UI",
+   "likes": "400",
+   "url": "https://dribbble.com/shots/23265022",
+   "image": "https://cdn.dribbble.com/userupload/11980794/file/original-025ccb1a7618bf44062876daa3a42c3b.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "Note App UXUI Design",
+   "by": "Orizon",
+   "likes": "248",
+   "url": "https://dribbble.com/shots/24116561",
+   "image": "https://cdn.dribbble.com/userupload/14416616/file/original-4defb8a7555f46b9b3435dc6a52b07cb.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "Task App UX/UI",
+   "by": "Orizon",
+   "likes": "269",
+   "url": "https://dribbble.com/shots/22319015",
+   "image": "https://cdn.dribbble.com/userupload/9420742/file/original-8814a60e3c532ab3986a6384822350ed.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "Sinote - Note Mobile App",
+   "by": "Odama",
+   "likes": "565",
+   "url": "https://dribbble.com/shots/20524534",
+   "image": "https://cdn.dribbble.com/userupload/4450623/file/original-ac9030d9ab2633d3cd7814d2db1fd215.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "Refleq - Note & Task Management",
+   "by": "Panze",
+   "likes": "137",
+   "url": "https://dribbble.com/shots/26996637",
+   "image": "https://cdn.dribbble.com/userupload/46431650/file/78c089a65e7c7432469fe238de34a4a4.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "AI Companion mobile app design",
+   "by": "Omotive",
+   "likes": "68",
+   "url": "https://dribbble.com/shots/26777084",
+   "image": "https://cdn.dribbble.com/userupload/45718387/file/still-57835afd63080b05b543032bf58b7482.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "AstroNote - Note-Taking Tools AI",
+   "by": "Ofspace UX/UI",
+   "likes": "83",
+   "url": "https://dribbble.com/shots/25547020",
+   "image": "https://cdn.dribbble.com/userupload/19528816/file/original-48eaf16697f52470761b93872719da57.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "NoteSharing - Collaborate Note Mobile App",
+   "by": "Orenji Studio",
+   "likes": "210",
+   "url": "https://dribbble.com/shots/21950769",
+   "image": "https://cdn.dribbble.com/userupload/8425838/file/still-719f9109bdff849d520a44333d85b80e.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "Letme.AI - AI Meeting Note",
+   "by": "Vektora",
+   "likes": "161",
+   "url": "https://dribbble.com/shots/21248955",
+   "image": "https://cdn.dribbble.com/userupload/6399490/file/original-453f40163c2abff3b43433ba201e96c9.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "Note AI - Landing Page",
+   "by": "Pixelate Studio",
+   "likes": "137",
+   "url": "https://dribbble.com/shots/24678612",
+   "image": "https://cdn.dribbble.com/userupload/16054494/file/original-016db997d923115290633da4a057f8b7.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "note-app",
+   "title": "Notes Mobile App",
+   "by": "UIGO",
+   "likes": "280",
+   "url": "https://dribbble.com/shots/19388611",
+   "image": "https://cdn.dribbble.com/userupload/3582306/file/original-2a3b971d746d4ee7ddcf997b95c0d18e.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "journal-app",
+   "title": "walden: Private Mental Health App UI",
+   "by": "Samuel Oktavianus",
+   "likes": "202",
+   "url": "https://dribbble.com/shots/27467837",
+   "image": "https://cdn.dribbble.com/userupload/48051294/file/88585e8c5e538bca6049d1ccbe14dded.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "journal-app",
+   "title": "walden: Privacy-First App Landing",
+   "by": "Samuel Oktavianus",
+   "likes": "186",
+   "url": "https://dribbble.com/shots/27467866",
+   "image": "https://cdn.dribbble.com/userupload/48051474/file/a9e8a49e2baffd430fdf7adc42b3a204.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "journal-app",
+   "title": "walden: Open-source App Landing",
+   "by": "Samuel Oktavianus",
+   "likes": "171",
+   "url": "https://dribbble.com/shots/27467862",
+   "image": "https://cdn.dribbble.com/userupload/48051426/file/22d18d2bcc0f0e7111348617bd91b6be.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "journal-app",
+   "title": "Freud UI Kit: AI Mental Health App",
+   "by": "UI8",
+   "likes": "528",
+   "url": "https://dribbble.com/shots/23666361",
+   "image": "https://cdn.dribbble.com/userupload/13122796/file/original-c2a7a545ba66113178d30b2879d4ef75.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "journal-app",
+   "title": "Freud UI Kit: Mindfulness Metrics",
+   "by": "UI8",
+   "likes": "464",
+   "url": "https://dribbble.com/shots/23883887",
+   "image": "https://cdn.dribbble.com/userupload/13744837/file/original-9c89d4bbc29999e347c326a4a595f68d.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "journal-app",
+   "title": "freud v2: Journal Diary Stats",
+   "by": "strangehelix",
+   "likes": "137",
+   "url": "https://dribbble.com/shots/25513229",
+   "image": "https://cdn.dribbble.com/userupload/18811284/file/original-048ebf484a55f9f276cf5072b38a3665.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Text editor",
+   "by": "UI8",
+   "likes": "585",
+   "url": "https://dribbble.com/shots/24698168",
+   "image": "https://cdn.dribbble.com/userupload/16110040/file/still-e1ef8e03cfa2c7a01d579df7598294c0.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Book profile — Untitled UI",
+   "by": "Jordan Hughes",
+   "likes": "220",
+   "url": "https://dribbble.com/shots/25828599",
+   "image": "https://cdn.dribbble.com/userupload/42680901/file/original-ffb0ffc4741b8c7f2abbd928b032c540.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "CMS edit page — Untitled UI",
+   "by": "Jordan Hughes",
+   "likes": "142",
+   "url": "https://dribbble.com/shots/25960711",
+   "image": "https://cdn.dribbble.com/userupload/43111288/file/original-a31e43fdf79e637a46e5fc1a03e26cc1.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "CMS edit — Untitled UI",
+   "by": "Jordan Hughes",
+   "likes": "171",
+   "url": "https://dribbble.com/shots/26333078",
+   "image": "https://cdn.dribbble.com/userupload/44285553/file/4cd7d3548242370db08f125b8054c95d.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Text editor — Untitled UI",
+   "by": "Jordan Hughes",
+   "likes": "174",
+   "url": "https://dribbble.com/shots/25828684",
+   "image": "https://cdn.dribbble.com/userupload/42681197/file/original-cc9aef5da93ea9f2233169eef48b1fa4.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Widgets for Template Creator App",
+   "by": "Slick",
+   "likes": "701",
+   "url": "https://dribbble.com/shots/22272293",
+   "image": "https://cdn.dribbble.com/userupload/9294813/file/original-7209e2df12771aabe4634596f39bc4f5.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Text editor 2 — Untitled UI",
+   "by": "Jordan Hughes",
+   "likes": "103",
+   "url": "https://dribbble.com/shots/26333082",
+   "image": "https://cdn.dribbble.com/userupload/44285570/file/bb780510bd206efbfca53249d9a2728b.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Featured excerpt — Untitled UI",
+   "by": "Jordan Hughes",
+   "likes": "98",
+   "url": "https://dribbble.com/shots/26592906",
+   "image": "https://cdn.dribbble.com/userupload/45121517/file/c4336e4a6d678da9827152f1ae1803cd.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "New message — Untitled UI",
+   "by": "Jordan Hughes",
+   "likes": "176",
+   "url": "https://dribbble.com/shots/24839414",
+   "image": "https://cdn.dribbble.com/userupload/16522764/file/original-75850b06ad420ba2167b7867facbf14c.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Rich text editor — Untitled UI",
+   "by": "Jordan Hughes",
+   "likes": "100",
+   "url": "https://dribbble.com/shots/25960719",
+   "image": "https://cdn.dribbble.com/userupload/43111310/file/original-26099a1cb8c08a4022e8d7c43261ce10.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Text Editor - Font panel and Generative AI",
+   "by": "Yasir Ekinci",
+   "likes": "135",
+   "url": "https://dribbble.com/shots/24365925",
+   "image": "https://cdn.dribbble.com/userupload/15140716/file/original-4102af3b9bd8a00932f9852955550082.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "AI Script Writer - SaaS Web Design",
+   "by": "Halal Lab",
+   "likes": "193",
+   "url": "https://dribbble.com/shots/23917963",
+   "image": "https://cdn.dribbble.com/userupload/13843259/file/original-43f3eb0f157461261cd5e34f0d11b050.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Resume Builder",
+   "by": "Dstudio",
+   "likes": "702",
+   "url": "https://dribbble.com/shots/20728028",
+   "image": "https://cdn.dribbble.com/userupload/4857509/file/original-9186b7656e2f89ed2ed4d65661d5f6a2.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Text Editing Components",
+   "by": "Orix Creative",
+   "likes": "430",
+   "url": "https://dribbble.com/shots/22094817",
+   "image": "https://cdn.dribbble.com/userupload/8828108/file/original-07807cfb4c63d0b2e6d9cb35efd72098.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "freud: Self Journaling Reflection",
+   "by": "strangehelix",
+   "likes": "279",
+   "url": "https://dribbble.com/shots/24681243",
+   "image": "https://cdn.dribbble.com/userupload/16061748/file/original-e8ac76823d445e838d6e50b00349a05e.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Text Editor",
+   "by": "Riotters",
+   "likes": "217",
+   "url": "https://dribbble.com/shots/21316581",
+   "image": "https://cdn.dribbble.com/userupload/6596024/file/original-66b65a6b18d1c076e0bfba41ca616875.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Text editor panel UI design",
+   "by": "Mohd Matloob",
+   "likes": "115",
+   "url": "https://dribbble.com/shots/24744361",
+   "image": "https://cdn.dribbble.com/userupload/16246187/file/original-1833853138c3aea601c6f01c2d4a40d5.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Text editor - Add Button",
+   "by": "Eugen Eşanu",
+   "likes": "163",
+   "url": "https://dribbble.com/shots/20425140",
+   "image": "https://cdn.dribbble.com/userupload/4307809/file/original-c237086ed3c4043d234e0ee4f038b456.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "XStudio - Code Editor App",
+   "by": "Keitoto",
+   "likes": "1",
+   "url": "https://dribbble.com/shots/19042936",
+   "image": "https://cdn.dribbble.com/userupload/38949172/file/original-1ac04378027b1307b61c4d715c89fd53.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "AI Assist",
+   "by": "Sahil Vhora",
+   "likes": "50",
+   "url": "https://dribbble.com/shots/23184111",
+   "image": "https://cdn.dribbble.com/userupload/11759538/file/original-c23787daba924b340c14cef5beec67d5.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Text Editor",
+   "by": "Pawel Ludwiczak",
+   "likes": "351",
+   "url": "https://dribbble.com/shots/17863617",
+   "image": "https://cdn.dribbble.com/userupload/36259513/file/original-d5bb20973f3fa4c4fc91cc6bc62b1403.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Wordo - AI Writing Assistant",
+   "by": "Nuha Maulana Ahsan",
+   "likes": "54",
+   "url": "https://dribbble.com/shots/22892398",
+   "image": "https://cdn.dribbble.com/userupload/10955127/file/original-00c4d1dcaa37af6abf5d223b4d9b9d26.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Onboarding (2)",
+   "by": "Eugen Eşanu",
+   "likes": "112",
+   "url": "https://dribbble.com/shots/20105485",
+   "image": "https://cdn.dribbble.com/userupload/4110630/file/original-481610880703682f07f433655e5d0328.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "AI-powered Contract Editor",
+   "by": "Emon",
+   "likes": "86",
+   "url": "https://dribbble.com/shots/27339814",
+   "image": "https://cdn.dribbble.com/userupload/47600342/file/659352b8875aae772f24a5d362fcfcc6.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Post-writing Experience",
+   "by": "Sahil Vhora",
+   "likes": "1",
+   "url": "https://dribbble.com/shots/21647397",
+   "image": "https://cdn.dribbble.com/userupload/7565651/file/original-200425c2b803db61ca242d630c3bfc35.jpg"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "Text editor",
+   "by": "Eugen Eşanu",
+   "likes": "69",
+   "url": "https://dribbble.com/shots/19582408",
+   "image": "https://cdn.dribbble.com/userupload/3741259/file/original-3e120bdb0bc7f6aa735e2d472a3cc12e.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "text-editor",
+   "title": "slothUI - WYSIWYG Text Editor",
+   "by": "Samuel Oktavianus",
+   "likes": "57",
+   "url": "https://dribbble.com/shots/24365930",
+   "image": "https://cdn.dribbble.com/userupload/15140762/file/original-f814db5f471d6e62d40067b577dbce87.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai-chat-app",
+   "title": "CleverBot – AI Landing Page Hero",
+   "by": "Tran Mau Tri Tam",
+   "likes": "1.4k",
+   "url": "https://dribbble.com/shots/21479843",
+   "image": "https://cdn.dribbble.com/userupload/7064267/file/original-b1dd3af0145ddeed62522b8cb822766c.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai-chat-app",
+   "title": "Brainwave – AI UI Kit – Mobile",
+   "by": "UI8",
+   "likes": "745",
+   "url": "https://dribbble.com/shots/20938660",
+   "image": "https://cdn.dribbble.com/userupload/5413564/file/original-c39e0f889c03fd29a09299ff3e42f1b6.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai-chat-app",
+   "title": "Brainwave AI UI Kit – Components",
+   "by": "UI8",
+   "likes": "453",
+   "url": "https://dribbble.com/shots/21669072",
+   "image": "https://cdn.dribbble.com/userupload/7623513/file/original-b88b56297f29298d0669b9a8dcb1d5bc.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai-chat-app",
+   "title": "AI Chat Mobile App UI Design",
+   "by": "Musemind",
+   "likes": "554",
+   "url": "https://dribbble.com/shots/22009795",
+   "image": "https://cdn.dribbble.com/userupload/8606859/file/still-d91973af46252e3edaf72ca815d48780.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai-chat-app",
+   "title": "AI Chatbot App",
+   "by": "Design Monks",
+   "likes": "113",
+   "url": "https://dribbble.com/shots/27043557",
+   "image": "https://cdn.dribbble.com/userupload/46590463/file/a4b67b736e1c0c784f1afb479b96f7de.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai-chat-app",
+   "title": "Synapse - AI UI Kit",
+   "by": "Tran Mau Tri Tam",
+   "likes": "345",
+   "url": "https://dribbble.com/shots/21858988",
+   "image": "https://cdn.dribbble.com/userupload/8152728/file/original-5ce006f6528e60f323b2f036eebe1632.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai-chat-app",
+   "title": "AI Productivity Assistant App - Zyniq",
+   "by": "Suhayel Ahmed Nasim",
+   "likes": "133",
+   "url": "https://dribbble.com/shots/27617973",
+   "image": "https://cdn.dribbble.com/userupload/48602871/file/bfa3d8ba6f3410a90025a852bb5fe893.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai-chat-app",
+   "title": "AI Study Companion App",
+   "by": "Panze",
+   "likes": "144",
+   "url": "https://dribbble.com/shots/27083883",
+   "image": "https://cdn.dribbble.com/userupload/46726955/file/651e64e8859907c63d8bb8fff353e812.png"
+  },
+  {
+   "source": "Dribbble",
+   "search": "ai-chat-app",
+   "title": "AI Personal Assistant App",
+   "by": "UIX Maruf Hossen",
+   "likes": "122",
+   "url": "https://dribbble.com/shots/27742956",
+   "image": "https://cdn.dribbble.com/userupload/49065229/file/8ae960abdb8797e7b1059a6afab67abb.png"
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptLab: AI Prompts",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.northstudio.promptlab",
+   "image": "https://play-lh.googleusercontent.com/JLfUvpin8XptPAGNxcBGfIsO8YO66Aak3HTLhtmlwfjNl48biNcYHlq_iWdWu9uFeepIVT0RRjxr6echLsc_cg=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptLab: AI Prompts",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.northstudio.promptlab",
+   "image": "https://play-lh.googleusercontent.com/nT_kM2uqGk8Sb5msFWGPfC2pMtCMDyQjjYKDGw9VPokXwQubdiOMrHwwBWRRxxv0ook7QcE_hUn9KuGbWlL6=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptLab: AI Prompts",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.northstudio.promptlab",
+   "image": "https://play-lh.googleusercontent.com/L3eU-w5oq0HXL_oYaMhhtpGYmtduSEB6H4xBR2FFWVj6DApazTfz9nbIhxBAzbt4t3fEcpDQMdknbjVB9fiZqH8=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptLab: AI Prompts",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.northstudio.promptlab",
+   "image": "https://play-lh.googleusercontent.com/UDuqYJpkFuW9TjpVtjGwUjboyJJXzTdvHEZAvmehv78VxCNmBT_TQfNnT-do5O4VuOYOC_n-yJ3i6OZIJqHO0g=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptLab: AI Prompts",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.northstudio.promptlab",
+   "image": "https://play-lh.googleusercontent.com/YZPZcsByyQ5FQMzYoG5-Zacr4sBJMp7EsCTgUTD9qcemYK4Lb1e55d23UP3ayudldHB1D8zJjMHWpTMbvh_tJNE=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptLab: AI Prompts",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.northstudio.promptlab",
+   "image": "https://play-lh.googleusercontent.com/rSACZvK8nPkt3XMDNq47bzC03706mHXAlga2js2SURmYdswx-OYBb9xy7hMx_VW3fciBEmAdDSvMlmz46EFE738=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptLab: AI Prompts",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.northstudio.promptlab",
+   "image": "https://play-lh.googleusercontent.com/1sxXJZLHVs6Y3gL7ZG5sT_Z8uqU1eZlo7AKMtbBX_Pn4WrVe4jSPgKZc1dtfVN2ypieOIQ99-tdgbV_jiYMozA=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptLab: AI Prompts",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.northstudio.promptlab",
+   "image": "https://play-lh.googleusercontent.com/hb_1O8C7MDTdCNHObCnHkgayxZRBfmq0UERUkYZnPFNl16HDnKpbisgjHNVt_dpVz_cB_807pLrGCBXaJ1L-=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Ai Prompts- Prompt Engineering",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=app.aipromptslibrary.com",
+   "image": "https://play-lh.googleusercontent.com/aVy95GgNZ0FlPaxZWEsV-_8_0aHvgvYpiq62IQCyGxuqcLjizVSMYBgylPg6jzUkdRQg3WZacqrq1Ew0dd4JjTY=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Ai Prompts- Prompt Engineering",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=app.aipromptslibrary.com",
+   "image": "https://play-lh.googleusercontent.com/HPQwy_kZNBD8-x8BbdnkBktkuhwOUUbR98eZ9pqZbTCMbMijqpt6dLB7hoqJJOhlNIefb-4EHMCJ3FIyVuWr=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Ai Prompts- Prompt Engineering",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=app.aipromptslibrary.com",
+   "image": "https://play-lh.googleusercontent.com/kKrmuHN784y-iV1e7AR0AVpsEVMvT5in0q8j4FWgah-_WLLYN0WF8Ud54KF4p5dEwLRk0eM6wpS65NlmxW_7Cw=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Ai Prompts- Prompt Engineering",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=app.aipromptslibrary.com",
+   "image": "https://play-lh.googleusercontent.com/4XfKl5N4Jg1I9wkksKNjonqIHHHhJ8m_TX9o6CZvU8xeGjFlYdgpBurnDSNnFYCVipyJf86YawyqMznQdXapkf0=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Ai Prompts- Prompt Engineering",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=app.aipromptslibrary.com",
+   "image": "https://play-lh.googleusercontent.com/OQ3O18Knoass28wfamGHIM4TZlzdUQXVeDUMBB5DJrqyCkgRF7jOYbe6i7qxKnp1_PdIxUvVG9MMBcpq7CxWUQ=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Ai Prompts- Prompt Engineering",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=app.aipromptslibrary.com",
+   "image": "https://play-lh.googleusercontent.com/Q4_HFBF99MkNMJDS4dQPT3X4ijEcM2DPz1zCXDboMuXCEeK3cdHEcS0rOjwwVQRK49lhrVwegtRlcp36ipWD9w=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Ai Prompts- Prompt Engineering",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=app.aipromptslibrary.com",
+   "image": "https://play-lh.googleusercontent.com/Srn57PXRLGNjG-7NSqJ6QOqpTveybezO0NlWWVPqqz_a77wzzjmAO1BNiya1nwc5sacBPS7dLySW-XUpOyMTBA=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Ai Prompts- Prompt Engineering",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=app.aipromptslibrary.com",
+   "image": "https://play-lh.googleusercontent.com/ez89nRNIaZl9oWUjTAZI5aaePHdX29LuoMKHpMeV_ToTFixKZK_dFi3Ir8nVAdxofM5hyvN5EgUNhPKGyGKb=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptfy: AI Prompts Community",
+   "downloads": "50K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptfyai",
+   "image": "https://play-lh.googleusercontent.com/eSHrj1txzYH-3OCLOJBmHEko-oZQFqqX75SUHd-yn74CiJnD5rlFdHkZKvRKUx-71qQCQsY1srE3qu576bTXPg=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptfy: AI Prompts Community",
+   "downloads": "50K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptfyai",
+   "image": "https://play-lh.googleusercontent.com/_Y9bW0QMErB2p3nP1PLy4APhPuOQOlUhb9QPSDtTowSAbt7JVA-_iikGDmBeIKEu4k6R6nyVqz3meXLPMELn=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptfy: AI Prompts Community",
+   "downloads": "50K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptfyai",
+   "image": "https://play-lh.googleusercontent.com/B2jZi-vuQ2Ql9TQ_dg61A3JKJO7WjS5nz6RzFGek6lVL50r2awFF5BE5Fh-UqjTCmpIwhKd_y-fs5iQ83FiuAg=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptfy: AI Prompts Community",
+   "downloads": "50K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptfyai",
+   "image": "https://play-lh.googleusercontent.com/UhBuxiCBAJFY1885X6c9JEI7WBXGwKKR4YK1HjWYjvd4a_ThVgP2r4QB-c0ktjRNdTXusZ8f2IvUgSkhSsavupo=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptfy: AI Prompts Community",
+   "downloads": "50K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptfyai",
+   "image": "https://play-lh.googleusercontent.com/kMQxmz1wQSYEhzkyCfPUhc01emHRjt-zvW1QCaebYjFVjl2KAgRKo4l98q0YcM3e0nkPCmdqdjUZxRh35ats=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptfy: AI Prompts Community",
+   "downloads": "50K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptfyai",
+   "image": "https://play-lh.googleusercontent.com/XawsEcyDA0kQZBsElLY2aGMF1X81u0IHCOhXbyPLptct5Xlw-5011n5wPV5p_i08ky3hRk4nZQr3S7Mh54dO=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptfy: AI Prompts Community",
+   "downloads": "50K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptfyai",
+   "image": "https://play-lh.googleusercontent.com/8QxV2a86Fr9hD3n7w2SidL_RnotDmzIE49HMMmZG9ux3ZB7etXbClcqQ5e7vmaOD99PSDh3fDf1BUPQePLLnbQ=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptfy: AI Prompts Community",
+   "downloads": "50K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptfyai",
+   "image": "https://play-lh.googleusercontent.com/91XUj-zKCPwfHLw5qLjrdBZ_B7luIIvK2qOOb0h9jwP8I32fxHkwugz7x5DRpNMoeN6A-U1Di2ycdR4gL5-5zg=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPlus: AI Image Prompts",
+   "downloads": "5K+",
+   "url": "https://play.google.com/store/apps/details?id=com.hellowebsolutions.promptplus",
+   "image": "https://play-lh.googleusercontent.com/YHG0cHp1Gkd1hKlVYYmO9XHqS2kNET6HPaOgdj0ILSJovF9dMWBf-569JZka01YA49XlKrZ3bpU1b65mnKs2=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPlus: AI Image Prompts",
+   "downloads": "5K+",
+   "url": "https://play.google.com/store/apps/details?id=com.hellowebsolutions.promptplus",
+   "image": "https://play-lh.googleusercontent.com/0l6NIqS_pXTW_WhzYt86XYnq7jtwWFwoHWDQt8758sjTEq2ampY2A5FFbFDjUSxouYkhN4XYnYFNXxe_O4_n2w=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPlus: AI Image Prompts",
+   "downloads": "5K+",
+   "url": "https://play.google.com/store/apps/details?id=com.hellowebsolutions.promptplus",
+   "image": "https://play-lh.googleusercontent.com/U1o5AC6YF0sdb7g3NEGXackSFnGPBj95gHJLgsR-T7l_yqdnuW_zTAw-43tKlyY7J2QWS4bApVD7buIJI3buReE=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPlus: AI Image Prompts",
+   "downloads": "5K+",
+   "url": "https://play.google.com/store/apps/details?id=com.hellowebsolutions.promptplus",
+   "image": "https://play-lh.googleusercontent.com/pp0Q8ES4IQI3w3mjBGDDJV879e1xkQ7qSdY_Iwln-vw8FQUjU2XarM0zpcwJ9D_nVzGuwIhcEzHyoTqyvf__=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPlus: AI Image Prompts",
+   "downloads": "5K+",
+   "url": "https://play.google.com/store/apps/details?id=com.hellowebsolutions.promptplus",
+   "image": "https://play-lh.googleusercontent.com/dNtX3Tq9L2FgRy8wkYVj3UBxakIl8dbaVyfSPlI_P_CPFt2IBYvs3wChxfGop0wSQWFZh1EC-d29d88VTTtn=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPlus: AI Image Prompts",
+   "downloads": "5K+",
+   "url": "https://play.google.com/store/apps/details?id=com.hellowebsolutions.promptplus",
+   "image": "https://play-lh.googleusercontent.com/ZORq-vynl7CqEoBJbUy80x5a2PIy9wDVNRIWpgL6d-7WStYDJo5LJEQajHsFgJ5Hbr44IabNri4Z0rTiBfoS4Q=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPlus: AI Image Prompts",
+   "downloads": "5K+",
+   "url": "https://play.google.com/store/apps/details?id=com.hellowebsolutions.promptplus",
+   "image": "https://play-lh.googleusercontent.com/svLdpwbShqL3BE3WfjtzCv2c2MP2PtP3ozr2X4q87gPwYYUtzXV8QnG1mcYMRI-BFNNii19GlFgTIMGb2CmH=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPlus: AI Image Prompts",
+   "downloads": "5K+",
+   "url": "https://play.google.com/store/apps/details?id=com.hellowebsolutions.promptplus",
+   "image": "https://play-lh.googleusercontent.com/rPqefqUHG47p8MZ4RPlHKRFi9e-oWyiO2mD_ayxRXA54_y8a7lEPrEmvvdRexjPaJjvf5qap5Cj0R0fY5v8gELY=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptiFex: Prompts Library",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.amdose.promptlib",
+   "image": "https://play-lh.googleusercontent.com/MHp-loEnek06khQdeoHbGNiCFIIz_bSOBBOmwP7Z84t_UPfxbPyIgK8_PNr4F9uLHLd9AeT3YZ5B9_8Dq41mfO8=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptiFex: Prompts Library",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.amdose.promptlib",
+   "image": "https://play-lh.googleusercontent.com/5tmCMJwJzU7y8Etj1_d_eGZ-Aog5OvSPxOEmMZ_echJVu5vr6j-_fSNutRXx2N5iYqJSlzJHp0suaoy_jdrTPA=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptiFex: Prompts Library",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.amdose.promptlib",
+   "image": "https://play-lh.googleusercontent.com/F-8M-LYZ7ahu5VRWySVEXrQRp0HxZit6gpBSyjwyzDclWJ26rNJ8jsQwsXIJkGxHDcYcg-SaItj4qnXUEFFL04A=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptiFex: Prompts Library",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.amdose.promptlib",
+   "image": "https://play-lh.googleusercontent.com/eOh7yrLaZLI9xgvPc8pA_h6q3Wx_-FqoMRgkc6d7OOs7JXyta84z5iaSFmLyZntdwu9L8ONUScHCzYlwe-bU=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptiFex: Prompts Library",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.amdose.promptlib",
+   "image": "https://play-lh.googleusercontent.com/Sy-VsCdDixHG7Rd4aEvJzBlmP-UPBTBI8qjuNpCiNpDO-f_naJpThuu6LrX3FoNLP4-I32bMvW2fe--zOzXoTA=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptiFex: Prompts Library",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.amdose.promptlib",
+   "image": "https://play-lh.googleusercontent.com/slXDdr4yvgbAaVuh0j-4k7EGAn7bi_ByyxV5n_NTRs8iDx2nsja67hgEvjWMsUAQ4SQxtqmRHl4e2OhsR7tHkg=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptiFex: Prompts Library",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.amdose.promptlib",
+   "image": "https://play-lh.googleusercontent.com/xjD3GbTbUOfxZzXRXKPsi_JWBo72z2hj14EWmnyQSH18aIqG1O6kEvfvjjiWAOf3YgMmZa4c30r-MkZzwgj1=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Gallery - AI Prompts",
+   "downloads": "100K+",
+   "url": "https://play.google.com/store/apps/details?id=com.appbees.promptgallery",
+   "image": "https://play-lh.googleusercontent.com/fN7O2F1b-sLazxYuLvy5aLWBiSxb-WeVQ0XCFO_RKSrfObbU4tbl2RP6Bsc4WrpUU9zzTDEBHH8w9QsaoPpk9Q=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Gallery - AI Prompts",
+   "downloads": "100K+",
+   "url": "https://play.google.com/store/apps/details?id=com.appbees.promptgallery",
+   "image": "https://play-lh.googleusercontent.com/TowMzyuVxRFVhpsAVmNF5APMJNFtp6WTcZ6oH7BczQiiJN1fDW9JPhmhAPxJnhpc4_XUq3Euv0ffeuNs9FA-2g=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Gallery - AI Prompts",
+   "downloads": "100K+",
+   "url": "https://play.google.com/store/apps/details?id=com.appbees.promptgallery",
+   "image": "https://play-lh.googleusercontent.com/T7vSk_mwTvxETUNpuCy3mLIDNc_KnZs1rEmDV7iA7DM9xRQ_QsdR2dMeEEnc-JdPZryF1fFxaUyWPAD3tT80tQ=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Gallery - AI Prompts",
+   "downloads": "100K+",
+   "url": "https://play.google.com/store/apps/details?id=com.appbees.promptgallery",
+   "image": "https://play-lh.googleusercontent.com/s8QGhEB5PB4vnFrlW30Cdg5tnmYqbDtrMs9xAnAQGfDjlR4GGUyzyOM1AisB4FVHsZCozepdrbULI488zjCgQA=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.akansh.promptvault",
+   "image": "https://play-lh.googleusercontent.com/33EDCYGYtWlZGEjFlRMgeQsPHEhKMUkSqXdiUlZCBEwEXUZ0Nua4CV_p8PzQOEnw6-njACmhnZCcj1sKVS_t=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.akansh.promptvault",
+   "image": "https://play-lh.googleusercontent.com/f8oXksIkyCPdyCmhg5R3cQsTKlHSmZypj3SrgW3B1KkLCxb2xwKgGqNPPktYNPr_gepa07Jo0G5Xx5pFqzS9sQ=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.akansh.promptvault",
+   "image": "https://play-lh.googleusercontent.com/hv46XASjx1T0SstydgPvIsr87Zly_8ONM9Lygm7sgAlV2HSNcPFnH0q2hY49xbaI9wOCU5V4T1zFH8a8WE1ZfA=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.akansh.promptvault",
+   "image": "https://play-lh.googleusercontent.com/Zul25l6ICWqQ45jQ6Y04SI4xawT_38sZDotX2hlwuwgKHCf-Qg7L4H-uN0_wP2nNZNVMOx2XHSKln464biOsiw=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.akansh.promptvault",
+   "image": "https://play-lh.googleusercontent.com/6d-EfeKHiSefHfDr-iuXJR2XwKqREUC3lRGTG2X3M3BSnJyKjtVd_lc_O2EwO8czkU_K0pe1DXZnsolweqm7L7g=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.akansh.promptvault",
+   "image": "https://play-lh.googleusercontent.com/aseYihYxauZpKfMdCMnSqeDs0Lxu7fwjCLOCEJRXmItb38_D6HYrI10L3qlpy7c5U9J5exHAlEJnQSKROcxW=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.akansh.promptvault",
+   "image": "https://play-lh.googleusercontent.com/NnKRhXWEl5Odp-2h1tkFjEvtAmzVk1vUAfkdiib-UqXlEDPsFw97pL6vnlKVFYNud4ogMOsR5j5ae9EVCj0NcQ=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.akansh.promptvault",
+   "image": "https://play-lh.googleusercontent.com/RAXcYrtNh_8inh8Ca8_hZXS7S2MQrl9OnQ4U5X8lbcw09gIPlzceCM5ccMhnrd184eRQbkJAhUELXGfh5ZXq=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault: AI Prompts & Art",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptvault",
+   "image": "https://play-lh.googleusercontent.com/QtB82IT6SqzIhFmO8Ob9Tg-i8Ezn-Y-JR-JRcnhZk-tpsuXDwiZU2nixFJGOezMo6HDWLkPVnZ-BLSgdvm7e-FY=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault: AI Prompts & Art",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptvault",
+   "image": "https://play-lh.googleusercontent.com/CvvObYep-E-Q-L5AQCSRRSmJyalL0A9Y7vmcQi8b6BVzkk_jE_cwGeW9u2GbkIBYqNYvdk7Mom62thu7k4-eug=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault: AI Prompts & Art",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptvault",
+   "image": "https://play-lh.googleusercontent.com/lwy2YRCzANrLi8gG5lad-cuq1sw7WDXqQDq-fXnE31S0wPBXwcWV3N-MEZtgr6OLl0AKfCZDtAseuYcXj5SvSrk=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault: AI Prompts & Art",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptvault",
+   "image": "https://play-lh.googleusercontent.com/FuvQo2_mfQ3TP2uNKOr0mlMYIJcXrj9LutlC4qLlGYSacgvTq3CmZiCj3k_5MRYVulXTWLjrvTiddJv8yruseg=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault: AI Prompts & Art",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptvault",
+   "image": "https://play-lh.googleusercontent.com/IcAWEJgT5gwaT48AqvhPWkiQjoPza2BZILe1ZQVO6TagKWBAvNO-2880Y60itOcJGC_TBuiqpZpPLis6aK9ugg=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault: AI Prompts & Art",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptvault",
+   "image": "https://play-lh.googleusercontent.com/RRkmY1psadv3HlIaJwrimYkwCl8lW2DCWJrnM-ltMaAhWOp1x0I5RAGLy-OaG6_1synYYFEXZj78k2m-TGE6=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault: AI Prompts & Art",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptvault",
+   "image": "https://play-lh.googleusercontent.com/BtVIT8SyK-LkRjMNOMMQyzipFyLdTmHtyJjZm8tNELmBuD5nsdBZ78_0fGujo_J8srp3wk_klPCigdujV2VHcbQ=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault: AI Prompts & Art",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.promptvault",
+   "image": "https://play-lh.googleusercontent.com/NVECIyeHik0Gh4zGoCJBMWeQ8Va39__ukDHgzsK_gHXwc6v5ombl8dlMY_7tiVZ198hsQbwanfGblZ11qD8b=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Hub: AI Prompt Library",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.genzapps.prompthub",
+   "image": "https://play-lh.googleusercontent.com/sfrgIP_EArRJRCO7gyA1RKKXRT5HSMtEauhcup0KRXel-vsEI6HGwZs3XCPIGjKJ-SwRPM-nvUUPsEcMDxlIFw=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Hub: AI Prompt Library",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.genzapps.prompthub",
+   "image": "https://play-lh.googleusercontent.com/HRH7da0R59jg6-J3C6qVh5IN5EoLtUmzNl6VX5uxSIO1AnPpvyIW7TaBX_aON112SSBmqMXKRHarU9tfHjzJoDk=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Hub: AI Prompt Library",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.genzapps.prompthub",
+   "image": "https://play-lh.googleusercontent.com/RTPfiaB_Nifj2CCCs1naAqNNcjLXbxp_Fl8EyeU6ES0HnYsGXFmPwJdQcysC9LTg9ooehDQ06pfPC-kWthxkyw=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Hub: AI Prompt Library",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.genzapps.prompthub",
+   "image": "https://play-lh.googleusercontent.com/NpADsg4ZJgLQRXZDgZQ6A--26zoKIx1z5U5aTiLKzmiIpebTKZpMZXXNJDC11rIWCRfoakM0PWU1IYLQqpA_Hg=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Hub: AI Prompt Library",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.genzapps.prompthub",
+   "image": "https://play-lh.googleusercontent.com/PyiaL58BaTBBot_k3RIe_j3Pj9v7rFlVC51zVjjukin4TktVhWOMYo47LbBa9BICPZJnyFv1PYTpeNf1IBbZAg=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Hub: AI Prompt Library",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.genzapps.prompthub",
+   "image": "https://play-lh.googleusercontent.com/LseAFid_xm737NMv_uQNs1LN0UQ2w82OWhfYAsW6az60fJAmhXJiW-D555Z8BsoiJG8M69oIurA3sdfOg4bZ=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Hub: AI Prompt Library",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.genzapps.prompthub",
+   "image": "https://play-lh.googleusercontent.com/MTgLxXM9sv7ZyTO-Behbg7JXR7WNw5DI_EoS5F7GVQW7CWj8X50WhkkmHm4jBVdSQu_XVEOJZHvBrA9ZUfLnlg=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Hub: AI Prompt Library",
+   "downloads": "10K+",
+   "url": "https://play.google.com/store/apps/details?id=com.genzapps.prompthub",
+   "image": "https://play-lh.googleusercontent.com/5PWouShc8cfkGVIf7Rwb9fk6aV2_5ruV4xhbVgmYwwoPgKGt_ECNNgDsfTOno6Pb3n-cnSoJciT8T1Cj6xeDTOs=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptDeck: AI Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.claritycreek.promptdeck",
+   "image": "https://play-lh.googleusercontent.com/jCc9WwNczf5jPeqQ2xTK7stD6h3wbC7aYDFq5Lk4ube1Dx6LQ9l_YQr5i-E-W8gf0_oCdmMLGwK-VhwCq4SN=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptDeck: AI Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.claritycreek.promptdeck",
+   "image": "https://play-lh.googleusercontent.com/nCOs0Qt4cXKwhcnSzJD9odYbJKUWXN0bsI3oDWFXMJX-XlZwG4HhCXojU_SXSAskfPiMXhmqcTR6QAwOAElPAw=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptDeck: AI Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.claritycreek.promptdeck",
+   "image": "https://play-lh.googleusercontent.com/A8bpwbP_ONfZ6AMuPOwQzMqrK7YuSKC5HyCghf6pw-svMz8XfOgZTXIgzP4TSMw6Hl8QlWcEOdwJBhDudh8FIQ=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptDeck: AI Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.claritycreek.promptdeck",
+   "image": "https://play-lh.googleusercontent.com/8u700QvBXQpnJ9qfRWMZfDfxM14Z0ViHvsyqtADIVujDUMqvaLNhmNhZQY_4Mvj2juqGeLEEY6IqEUDH8b6F3Q=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptDeck: AI Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.claritycreek.promptdeck",
+   "image": "https://play-lh.googleusercontent.com/g4RNHeeq5g1JjS4tqsnxote4Qok4tTJ26Fc-1bZCu-KVlGyiDAHyZO1Ih4jnizFf-4BNbkdSqen88rtWsjN8qXk=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptDeck: AI Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.claritycreek.promptdeck",
+   "image": "https://play-lh.googleusercontent.com/qUr1fj_Jc_dhhKkZVm-RpNpV36fKyfJz5WLwOYvxTkrq8lHrVJGFvZHtLV82lrYmMWImuNeWDkmwUu3xC1oePzU=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Manager for AI Chatbots",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.primapps.promptmanager",
+   "image": "https://play-lh.googleusercontent.com/RX6s73JTsC-xBCj1WiCJdS7L5xgZ6ZeHy5bFmsM520A8zIdcHPv7kf5kDWDxtvYYHlm5waiZ2B9h_ZBaNcEcNg=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Manager for AI Chatbots",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.primapps.promptmanager",
+   "image": "https://play-lh.googleusercontent.com/cwoucKBZPDMUzERR5G2dbyJFywW8o3CPFijWw8J1ZNROhu4dZF1eYE4Lr5lPATevOQ3xy1w7rVP7PkLtrWxn=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Manager for AI Chatbots",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.primapps.promptmanager",
+   "image": "https://play-lh.googleusercontent.com/RpEq5WCLw_fJPXtZGrIdhwrl0CZTKIX9U3gW6n04nYpz3dTr4m1U7fOV3DQrHOKsgaY7v4KVqIhkPW538sqwVw=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Manager for AI Chatbots",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.primapps.promptmanager",
+   "image": "https://play-lh.googleusercontent.com/KG3PqdNR21Y104IT9RnnjtedmYM49k5LJ-Tvm1wDJ8pE3bRorfjmUq4qTsOtk_uuhktKBJv4z5VobORCKLwv=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Manager for AI Chatbots",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.primapps.promptmanager",
+   "image": "https://play-lh.googleusercontent.com/6Akj50PvPlY4i16fX3Qn652IEZTelQsqCQhwISoIPvIbQhvRH1NAc2eMV6xF2HblmeMjGltN_7Xu_aGCWf87sg=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Prompt Manager for AI Chatbots",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.primapps.promptmanager",
+   "image": "https://play-lh.googleusercontent.com/nKJBcCJe5gATtIL1-69V7GTXWMuR8zudU-iAVuWdHY1PT01E4RG8Z2oWqUec6TlOm-6UnP8DZwfSAF_Bqat9TA=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.furkanhalici.promptpad",
+   "image": "https://play-lh.googleusercontent.com/fx7O_TD29guPW5FvSa_OSeIctxLt9PSiN7tx5lXPRFGPbqYb3AKQ3UeuxeOVN_2_K9d-xtMX75ZLPGeqG5xR=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.furkanhalici.promptpad",
+   "image": "https://play-lh.googleusercontent.com/2X6aXTpOlh9-109tdyDOlpdNFatyF2Jj8QzH9QSGHV6-6nt079DGoLu8rdbXHwUQBBNnofoCXOCJ3hY3T9CR=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.furkanhalici.promptpad",
+   "image": "https://play-lh.googleusercontent.com/OfkQO5BATzkx9di1GtobGRBYPBFfYDSTQJk0VAlxRSrGakLkREDdHQkQ2kJBsR4NqY_41A62k3APZ-LjgC2T=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.furkanhalici.promptpad",
+   "image": "https://play-lh.googleusercontent.com/IddiWSLTAbcnlom2fGREZ8Mv_z9pLronO4TujtwYQJJ3CiRJYLC_dR-36EJBLWbXofqiEkWydQrLrMwd9MZgzBY=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptVault AI Prompt Manager",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.furkanhalici.promptpad",
+   "image": "https://play-lh.googleusercontent.com/VyWt2muFgHMyvuBsfoMIrmJXub-fMNdxWA5LgjKmisfk87EHwEIzPVKdIFAT2lj8uxjVFkAOaX8XBjTNH3gCxw=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptClaw: Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.vifly.ai.prompt.manager",
+   "image": "https://play-lh.googleusercontent.com/gXhcmL1S8Od8ElBahB2I24jeIrEs7bENnuJukRU6WwHeScbpPF5ykgX4hNA_63rh6UILYEWyDCPEIPBvt-l0=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptClaw: Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.vifly.ai.prompt.manager",
+   "image": "https://play-lh.googleusercontent.com/5M5EDJzgCsY89Qcgn1uSh0EDBACNQg5DKRxSFrA_OkP6yytmbQ1ARtHkbqMaZL_To8sGJe1BSQrIdg4BqFUPcg=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptClaw: Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.vifly.ai.prompt.manager",
+   "image": "https://play-lh.googleusercontent.com/2L2vRldLsfcokWUCBaY67aS78a_A_RYApTI2qoi8CHilJo0MhoXGVsZsR3CN50gZp8E6_Dbap2udpo809LVSYg=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptClaw: Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.vifly.ai.prompt.manager",
+   "image": "https://play-lh.googleusercontent.com/-OlPbDgw5IDvvWpO0WWYYuAV9w1dYGIMDGuedE9LzSRBdPeqQ6tauwMuQd_98RbZtJ-RF6GrYO4tOYT7WFOLFFY=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptClaw: Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.vifly.ai.prompt.manager",
+   "image": "https://play-lh.googleusercontent.com/W26w9XIeSYNVnkBT0sp8tV3CmbqxGrj7iFEaneejTmPQykYFNW5h-k9ymbuTBVvBsOrh7vl5NRwgxdQNyWF3=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptClaw: Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.vifly.ai.prompt.manager",
+   "image": "https://play-lh.googleusercontent.com/RCITLb4v8-COfg1M_jjaEV-Dqb1TR6pL3c1gftOJqEBNraT-QHgGqTSX9Chw2sByfHtCudgV1i7EBpVrvVZszw=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptClaw: Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.vifly.ai.prompt.manager",
+   "image": "https://play-lh.googleusercontent.com/dfRjNEeb1bLcS9OrZ8p9h66GNZFJnhxupwJS0ElhG93ebFv3FqzhAjMNHIuRtfW3HgPNm96jFBrBqTSWUbQpTgE=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptClaw: Prompt Manager",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.vifly.ai.prompt.manager",
+   "image": "https://play-lh.googleusercontent.com/geBnaUexG-rw85iaftN98cWjoQ6KNM47thCpnUEVLNZzqW-YlTIuM8FfKtKs4TmhTGHwyTPw6GmY5XC3jqknKg=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPal - AI Prompt Manager",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.yp.promptpal",
+   "image": "https://play-lh.googleusercontent.com/6N_hFRglGGBK0McVdiLFsobBw0t3P6VAEFU2Z5lCMudTwbNkzDFTmeZc19DqrQPp6yUnMIu1G08ZoQPL9Wnw=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPal - AI Prompt Manager",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.yp.promptpal",
+   "image": "https://play-lh.googleusercontent.com/0j7BoLf2YNlynPHVt0RvNcKyeskyPWruDgFjw_6PA7MMQYO-f_wabAcEKKIv6XtNH2PI3qRyAMIlcxQ5I02U_g=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPal - AI Prompt Manager",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.yp.promptpal",
+   "image": "https://play-lh.googleusercontent.com/xl6CkyvI-T7d_tVqMvRPxTy9KTBgfBvPcfoTGxVzSx8N9-IW-xhy4E1jeBDrIvsD7p9RPieQrQc8WiNRwkS4ow=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPal - AI Prompt Manager",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.yp.promptpal",
+   "image": "https://play-lh.googleusercontent.com/FRNfoS9XzqvUHxV2n87Ch20UXh2t3rX6zCk9RUEunT4a9_swpBxhkIieV-Hjly-pi13l7Idhrrf1c7m4GmtzDg=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptPal - AI Prompt Manager",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.yp.promptpal",
+   "image": "https://play-lh.googleusercontent.com/3LopzCGN3_MpK03700dJSgBBsTyZNAPh3EnYRag1hknTHnJpIYK_aIsXalOAyqFqHTNxkD3qGEREgxgLVr6N_g=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptica: AI Prompt Library",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.dark.promptica",
+   "image": "https://play-lh.googleusercontent.com/29WRJIULoEb9tZPWm0P9CEGI_6oMdGdz6xV03TSBEpomiKyfEhqGNOJHaNWHxCHe0GWeGYauuzHyu8nDHNFOmeE=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptica: AI Prompt Library",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.dark.promptica",
+   "image": "https://play-lh.googleusercontent.com/W8B7z5LwN6ofstfA8P6Yv7JpKViLK_Pf7XSMG-tFau7MptGJH50KVIfrszy_BXz9i4q8L5xzfj3th6qYx6OOVw=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptica: AI Prompt Library",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.dark.promptica",
+   "image": "https://play-lh.googleusercontent.com/J0kKPVfQYTjPgGqOfoRDLZjKG-6_k-MzUvGmr3DEVqm4xuLn4GhiDSjFDlZavx9ftwaR392sD93uJZFRyi_zG_M=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptica: AI Prompt Library",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.dark.promptica",
+   "image": "https://play-lh.googleusercontent.com/fTualQtcwvMIs3hqsOD4VhHXGfPgR0NWYtgn0FHeq7Cxw9A5G2JLE1QG2QsSqClBE7M6FR6jfdYidQv1icEY39g=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptica: AI Prompt Library",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.dark.promptica",
+   "image": "https://play-lh.googleusercontent.com/2DVa9Ewqo64V_mLL1KNgegyg4I9bHhtSLIAzHwOxD0K_NFOv3XraikriuTyBlz5IwL5Cc14KeLnF3gQisk6Hhbo=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptica: AI Prompt Library",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.dark.promptica",
+   "image": "https://play-lh.googleusercontent.com/EtuthGu_jwo64gO277jEYML-jyLXTa5wgkw2DoUEdubWQI3_jBIOzbnAfrTQXhVwp_NgEcgNbgJNDsl66G9n=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptica: AI Prompt Library",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.dark.promptica",
+   "image": "https://play-lh.googleusercontent.com/FKdvLYFrF55kmb--1S71iuJ18w_XRKOwqIugYM7JrPy-cVfHYOk_RifCn6Rzu96Cf9HBLCepCk7FHkqwFvhuAgk=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Promptica: AI Prompt Library",
+   "downloads": "500+",
+   "url": "https://play.google.com/store/apps/details?id=com.dark.promptica",
+   "image": "https://play-lh.googleusercontent.com/_aMQZX4DlkvALfmchij5U-8B5Th6-WiKpvkxyggVrR03W4Y3H0DuYuby-u4eKi4huD7w8PNjX5Hsv1qwfzdf-A=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippeta - copy, manage, paste",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.wavelinkllc.snippeta",
+   "image": "https://play-lh.googleusercontent.com/doyCO578REW8lm22NHozV4BgcugUfpik93Z46QgYpvROJYjm-oEb6NkvqPeTDKoBk_VwAZhxLnYtS9CkrBru=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippeta - copy, manage, paste",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.wavelinkllc.snippeta",
+   "image": "https://play-lh.googleusercontent.com/Drw2DlbIq-30QKYOsiAmZuoEERudyf93ASCNZgXotrkNXV0wF_guJ9RSKWxR8OTBHbx3xn2YnGqA40gMaGcH=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippeta - copy, manage, paste",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.wavelinkllc.snippeta",
+   "image": "https://play-lh.googleusercontent.com/oIXYjZq7I1wE5c1z1WxIe8js63pwfGPC2JxZJIC1R5TgsbwrEMFbabNqnRapFj26MAHstyf6MRiZoGEIBiY5rao=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippeta - copy, manage, paste",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.wavelinkllc.snippeta",
+   "image": "https://play-lh.googleusercontent.com/RQv4VD8YHH7zMMx87nbsP766lzNLknYOE8rkfF6jt03TlgHpKG3otC0yACaZk9bkQnaAH0ePEDWtDgbVy1DLXA=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippeta - copy, manage, paste",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.wavelinkllc.snippeta",
+   "image": "https://play-lh.googleusercontent.com/jQYCS7tabkf7KRlvbe0mmghng9bAZ7aOPNsaomRzI58jVSH-pbF9j1f_hmwF-Tz6dvxTgGAI7VQ9K1qWOa42lO0=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippeta - copy, manage, paste",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.wavelinkllc.snippeta",
+   "image": "https://play-lh.googleusercontent.com/iGiyO_JghIbyEYOVgdgs7AjxNRJ2d3DavlFIQ1FeO4nu8-_nTP0INaxqehhKPVjL0DsBuaUuCl-u1ESBsH-wlg=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippeta - copy, manage, paste",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.wavelinkllc.snippeta",
+   "image": "https://play-lh.googleusercontent.com/lZnLDTZgyrJhsglqlUSRi7HKRziTtOLDhuVMC02FurkL3Noi99TlVl0FeI2cliUm0CczOSPH8kL8NViyDZFP_es=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippeta - copy, manage, paste",
+   "downloads": "1K+",
+   "url": "https://play.google.com/store/apps/details?id=com.wavelinkllc.snippeta",
+   "image": "https://play-lh.googleusercontent.com/cmmvtf44TwcSUtHUWt09N08yE0U6xXxRLLvX1uhKtmoCn11dSia53LK6w-t4sVwAXjFvWd5z_VBj-rWDv70AGA=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippets",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.kazoom.snippets",
+   "image": "https://play-lh.googleusercontent.com/A9om_ScjVzgZJ3oxSk0OO5PjJXlK-bBRSw13-8UPEn5Y-vE2l7MNPnbEvpLtR5cMTUj2-jW1HS0-OaJjBbafqDM=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippets",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.kazoom.snippets",
+   "image": "https://play-lh.googleusercontent.com/HmMM84D6CHHgjUZGWv-QBcrtb9unELQQrSMse7alcqhPAsFYGCGFLIemPnx7Bq9Am5WfZn5U6JTiVVh9aqDcwQ=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippets",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.kazoom.snippets",
+   "image": "https://play-lh.googleusercontent.com/oquJ180oDA8PTV7w0v96E54bW1lMrSkk_WbWqe5CfkpGTwWrUiwILQfwW3x_5w9m4o2lWZ2LjgT_JtJov34l1Q=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippets",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.kazoom.snippets",
+   "image": "https://play-lh.googleusercontent.com/sO5YkZNmKEZ3QghiBhzEg8KoPlujmsTVOSvLaOONTJWz5XF2PK4V1FkCWmiWkQ1NMnB1e3DAHbQDHTJ6v2r5KQ=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippets",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.kazoom.snippets",
+   "image": "https://play-lh.googleusercontent.com/B84SLVEKM3cG9UC3uiUtb3-DCVWiuPy205KZ0MUcHJrYMThPm88zEt-8nwxBN1qbEPO53DzFIsB0qx9HsL3PpA=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Snippets",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.kazoom.snippets",
+   "image": "https://play-lh.googleusercontent.com/mdrjI0x3WFDnx1l4gQBK74SFc2tCnvXclY0xGH9MZMnrdYnDlWC0DkTaJkAZ1OXw_WsnaN5j-U-vFN_Buii-tw=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Google Keep - Notes and lists",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.keep",
+   "image": "https://play-lh.googleusercontent.com/VMHfou8dsBV703TfOxuUoRd5UG_oZVnkTgrOcknwVlpTmWdmOy9AlgxujHiKN4krfiC58TlGFjuJuEYUaeHO=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Google Keep - Notes and lists",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.keep",
+   "image": "https://play-lh.googleusercontent.com/ClBIgAJn0H-QMyNrtSjl70E419GSUvZQlLwsvpIgdfdYqH7DFJhUAetrpcHrUhe1rZY-ZiaK5GwCqVollQgcunE=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Google Keep - Notes and lists",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.keep",
+   "image": "https://play-lh.googleusercontent.com/vOzXidM_-Ht5G_pdukRglrgZaAnd1C5dHowyK3L_HMd0Q0eMtyU7IJa-ac7n7FzdKFnl0hBRt1usCm-d87lJvdE=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Google Keep - Notes and lists",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.keep",
+   "image": "https://play-lh.googleusercontent.com/_-UhyC1z2hCvhzsGhgcp6qM9eeEaV8TJpsgDaTCscngteQ52j0Q5I3XfyDnctm-4S3a4GgQ8V5eHTsvWpvahrw=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Google Keep - Notes and lists",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.keep",
+   "image": "https://play-lh.googleusercontent.com/kjQ5dCxfKLD_zoRqux5WplwTcWgnCKkcMMnzDN7knl7fDcAkBiF3_nMxIhvfid_sDQZXnvFcPhtBUV6CLDt3hg=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Google Keep - Notes and lists",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.keep",
+   "image": "https://play-lh.googleusercontent.com/VzE_5YC8vDkvfNbBQFWL4-uTpB4IOxd-3PdkDHKwNnVgWrjTZZ_I-L6vmYoHyjzzsRIrvr7HMcOv9sgiwVATAhw=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Google Keep - Notes and lists",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.keep",
+   "image": "https://play-lh.googleusercontent.com/CvNZh4jLadK7nkeLBK41CTWc81qD3tmhFPm6A1m_xycv6PkawR2JJ0KMyVGVeec7hCKc1L6yXo7ZqWcM_0cBtA=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Google Keep - Notes and lists",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.keep",
+   "image": "https://play-lh.googleusercontent.com/Gi5-2dxCT-o2ghML2Tmmyq_FLoG0-o87sYyqtWMGngw7cx1rQG0CgjgyDJB7nLS18N7LgrAQFBbX0SkwyKjhjQ=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "ColorNote Notepad Notes",
+   "downloads": "100M+",
+   "url": "https://play.google.com/store/apps/details?id=com.socialnmobile.dictapps.notepad.color.note",
+   "image": "https://play-lh.googleusercontent.com/ZhdK4QX_svIT4Ds88CgovgsQzLW_gT114SVveynbbK1uLLsK0GeOgKuvfca2qbVyPWuHZqESihjY_VvRBuWt-Q=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "ColorNote Notepad Notes",
+   "downloads": "100M+",
+   "url": "https://play.google.com/store/apps/details?id=com.socialnmobile.dictapps.notepad.color.note",
+   "image": "https://play-lh.googleusercontent.com/7ldQ0E0mm8ukD0YTzi7x9uO3twbQoHqN10S0fjRJbjePI6kQUn7GRwR2-FXUQyUEOIdK0l-J9tdiA8ViBDt1=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "ColorNote Notepad Notes",
+   "downloads": "100M+",
+   "url": "https://play.google.com/store/apps/details?id=com.socialnmobile.dictapps.notepad.color.note",
+   "image": "https://play-lh.googleusercontent.com/vrN52Wak6LC4qFeZg4bdj3Mg2JFJQ7pyRJ4j63OP0ZzzF3QLdsr9N4WdqudqW_bPHbM5-v1qT7-CKFxwiqh0IQ=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "ColorNote Notepad Notes",
+   "downloads": "100M+",
+   "url": "https://play.google.com/store/apps/details?id=com.socialnmobile.dictapps.notepad.color.note",
+   "image": "https://play-lh.googleusercontent.com/YMIVwtFlcOHQykiIqM8weuMKPo30EG_0i0c2nnKBLqr1xGkBQxFoBVRWZuhYyX-xE2VOyqvzIK5T9_hFN69f8A=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "ColorNote Notepad Notes",
+   "downloads": "100M+",
+   "url": "https://play.google.com/store/apps/details?id=com.socialnmobile.dictapps.notepad.color.note",
+   "image": "https://play-lh.googleusercontent.com/DeFfs9S0P2dEpcmwGSvhCc9y-5-PFky1VBVljE1s3Alu1qm8yUjOHFgQhhm04vvkgKM653P_O0JB7E-GQeLOPhc=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "ColorNote Notepad Notes",
+   "downloads": "100M+",
+   "url": "https://play.google.com/store/apps/details?id=com.socialnmobile.dictapps.notepad.color.note",
+   "image": "https://play-lh.googleusercontent.com/py_mTU9guNI3oukpEE4I6igfx7r58G56wK3pWz23JW1oh8DZNTJ3Dmwp0IjSj-zkoPMm6xyyKekaVGa2_rRA1A=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "ColorNote Notepad Notes",
+   "downloads": "100M+",
+   "url": "https://play.google.com/store/apps/details?id=com.socialnmobile.dictapps.notepad.color.note",
+   "image": "https://play-lh.googleusercontent.com/_oAC2qrmmQk1kBmsiTJKanxXzQ8BOmD3JXhvOWnx8kk3S6lY6gIsPVqrjuR1twnZUDUgZSqKtX_yP6EIH8RlHA=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "ColorNote Notepad Notes",
+   "downloads": "100M+",
+   "url": "https://play.google.com/store/apps/details?id=com.socialnmobile.dictapps.notepad.color.note",
+   "image": "https://play-lh.googleusercontent.com/hk11RLN2inqeDC7pmZsTJN3_Y7U1ANnP38g__g_8POnaFOjZBWLrO85pZ766JsNiiRByokOWnBcNT25S6AvbOA=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Notion: AI Workspace",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=notion.id",
+   "image": "https://play-lh.googleusercontent.com/QQbZ9QrrnPrs9f46ZOPiywyyjL6PCcguWvce1ylQDbDd-NOcH8x7Jq-EoP2zg5uY4kMWYGAsSgbdWPELwE1FgxI=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Notion: AI Workspace",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=notion.id",
+   "image": "https://play-lh.googleusercontent.com/FdZEOd77OAn5mZypfiOcjMAjWt1WF6snjSk-Sx7vW8jJCTQ0aSoZPgy1ATWQynR5FRk7Ri37yqGrKfpFooGuxow=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Notion: AI Workspace",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=notion.id",
+   "image": "https://play-lh.googleusercontent.com/5RbMwTMy17f7aN1mGOLvJVJLQzMGGUfoA53PtUx8ngsnuZsgWFmBy7XkXt9ZwEwv26JyMttjKeENC9qV5HP1xfI=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Notion: AI Workspace",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=notion.id",
+   "image": "https://play-lh.googleusercontent.com/hgZ1jsI8tcBa752HNPZSY-0rYeOoF-nZY0hDbIT86tIgXG4gXxT7lwlUYP19JWkIjm5PAztizqB4mhpnwx_C=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Notion: AI Workspace",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=notion.id",
+   "image": "https://play-lh.googleusercontent.com/qCKDcrl9FqA9Iwzcr8SWKq-X7YTux8dFOPbtMum9KRqCv7ClD6PqWlL_7fHXyircvccTuCPjciAPk_8vu7f8zg=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Notion: AI Workspace",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=notion.id",
+   "image": "https://play-lh.googleusercontent.com/xlgSiKpM1i11ESyF_Tm6SkdgA5wCCXak-U3Z46nntu6K0zY_bT7gNUzvD6y7sx0dEvMCeXPn92MpVDBdlxo=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Notion: AI Workspace",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=notion.id",
+   "image": "https://play-lh.googleusercontent.com/C7MIwMyZlY0zMatdk7W8-BWxSpvjkWdJTE5jnHQKcr05KCZsZYHAZSvveYsH20UNoq5RbQw-JMALaClTAzUQsmo=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Notion: AI Workspace",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=notion.id",
+   "image": "https://play-lh.googleusercontent.com/f2MpokYYoVrEpgny8ZuQ3whxliGhn12ksDIhDWQM92wmpmKzNzgDrBLUcelf1wnmhbP8Ts2RbAceLtdu4mEf6w=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Notes - Simple notepad, memo",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=com.komorebi.memo",
+   "image": "https://play-lh.googleusercontent.com/DovJdFvwZf-_1P1s_tZdbbej-_dUvQkP5aVzEIxEndfp_mZ3_q8vKTJ_ZtHVJ9-aJ1PsFmySxLILtoPH3m9-_g=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Notes - Simple notepad, memo",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=com.komorebi.memo",
+   "image": "https://play-lh.googleusercontent.com/v--9sCwSF4dcdNDv_qRa7FvEEz1yKE1NGyZodkJkUPQXfY8Ml9PnnZFCU_q4FQAWuiH1dbLdwW99Tdn_5uax=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Notes - Simple notepad, memo",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=com.komorebi.memo",
+   "image": "https://play-lh.googleusercontent.com/ON1gCxjMPApoKW40IqsJhv0knJ5ebS_gXXNzZuCAKdeAobWbHxkDmhSaih6MxlVkFP8ldVSNPFTlgSN8MkZhbdg=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Notes - Simple notepad, memo",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=com.komorebi.memo",
+   "image": "https://play-lh.googleusercontent.com/lXIqRHNv4QDv9cmcZm5UoyNxABxwZjawylB1orHQpsaxPCXiBke2XKTS0BZQYjm59MMUIdiGN0KU0cO-h7P2sms=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Notes - Simple notepad, memo",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=com.komorebi.memo",
+   "image": "https://play-lh.googleusercontent.com/N1-SX7MjpkpqA2d7nYaIZuBQXugDpmiNpn-uzDYFANPdQokMASrZM53d3cM7ipMboJHn1riZmk54f_Ydg32ShsU=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Notes - Simple notepad, memo",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=com.komorebi.memo",
+   "image": "https://play-lh.googleusercontent.com/Rc3RO0-7PItkcS79eD_SCjfoXHpdcAXYcGI-DfGZC0BsEcesFJkIpmvIDp8q0DXuGWDfEEriXBgYTyiwYPSP6A=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Notes - Simple notepad, memo",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=com.komorebi.memo",
+   "image": "https://play-lh.googleusercontent.com/umpMm0djKT0jl-eyUhYTMM0qsYVNbF8oZz_BaKtIUBxAu47rvLeiWge63-cutyHwVofTZe6WEWEsD37whe8iYw=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Notes - Simple notepad, memo",
+   "downloads": "10M+",
+   "url": "https://play.google.com/store/apps/details?id=com.komorebi.memo",
+   "image": "https://play-lh.googleusercontent.com/QZ9OhFRouX9APHdnuWgCINsz0lnT_kpFunzkDAVpB-mudN769_gwoC7mbzSpV5VZL3-sGpwWZTgPyLlmmjck=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Gemini Notebook",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.labs.language.tailwind",
+   "image": "https://play-lh.googleusercontent.com/tH94kslfSi5mmdk_j4dCyU-CwDbEg_AU3HomP8WiCGGQUkrSf0IWotN2qhZWYofY8qAhGc7fZDqvO_HZRr6zuN4=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Gemini Notebook",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.labs.language.tailwind",
+   "image": "https://play-lh.googleusercontent.com/uLO8dYzKCwPkNb4SIhXKNFSFUr7jQo7MuTfeLXNhXnvIMi8Ke8Z6eDvSIEvPG6lgS2GY2rV8AEJeb3UedOLCHyc=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Gemini Notebook",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.labs.language.tailwind",
+   "image": "https://play-lh.googleusercontent.com/SsJFQrTCVXQTmwuQQ6H4W-xV3IKRS20KeQTFeaqnh0lVUxOwPoBMEzIwDjS89ci1peq8Jd6mtjgHHNTgW7uroQ=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Gemini Notebook",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.labs.language.tailwind",
+   "image": "https://play-lh.googleusercontent.com/yEVCMlaQjH22yhaQ6XA3ZeQrD43zSGLEo6aPpOHMhUjw_3UhrNGZWB_YnZWQGbGYq1TOwSVZJEciZl-_FoXADw=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Gemini Notebook",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.labs.language.tailwind",
+   "image": "https://play-lh.googleusercontent.com/XPZzhBaOnyIzN0NJhYQ5RhjLElpLlvuVP7KLwx568YNIqlEGD9uWT6Pixv_g7kT-H0cpg8g-WBu1Wrupq8z3=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Gemini Notebook",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.labs.language.tailwind",
+   "image": "https://play-lh.googleusercontent.com/_9bmgdvBDE04TNrvby0PqXUy5NXISjf8Uha-K_sZdVPuLryuuCba6PaQtwUoT7fzHDvBbIDU0aVWiIT3rnzG8w=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Gemini Notebook",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.labs.language.tailwind",
+   "image": "https://play-lh.googleusercontent.com/-BHW7hxnZLvyb6q_nH-Y3D2jz0zqSQ1NIH5wkHRSbm_ivSQkdK7bi5oDMjZuQf6QP9jmcXSa7gsLsQTyfmD6tg=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Gemini Notebook",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.labs.language.tailwind",
+   "image": "https://play-lh.googleusercontent.com/10MNkeuS3Sr_pkehMrotdodfOgTFaXpZpaL7Frx09fsEq94EbiQCp1QPrq1TbUy44hVLHkzBwRcGMjPFJc2RBg=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Quillbot: AI Writing Assistant",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=com.quillbot.mobile",
+   "image": "https://play-lh.googleusercontent.com/wSg9DI8LZdTp7HAvL0SpRQhaJ9b-aQvz8aj1rD6SrnRnPfNU-eJDjeS6szNYUN9OxLm7D5oW7igRhrYJI3-ix_c=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Quillbot: AI Writing Assistant",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=com.quillbot.mobile",
+   "image": "https://play-lh.googleusercontent.com/HaLXtmh1BQZzumP_NzFSM6PLZZE12l0ik27cBo5iumP6DxEynYitneNcGsL7cqlAmdNu4ebozEc3ZH5aBL3MQA=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Quillbot: AI Writing Assistant",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=com.quillbot.mobile",
+   "image": "https://play-lh.googleusercontent.com/Q23tX8bUTOT-pfH2Rxc2rnNJPqp8sTfAgWMFa187nTncsRqz2npkhmLix-ajd1jRK2xoan_KE-YsjpmU2WS0_Ls=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Quillbot: AI Writing Assistant",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=com.quillbot.mobile",
+   "image": "https://play-lh.googleusercontent.com/1_PPuj3WSlr-_RILLkkgvhcJ76cOMO6Urz8DF3T76xHkZ-HgdEyiXPM3VCKFUg9zy-X7HnEeFgWvJPHbpR7SWg=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Quillbot: AI Writing Assistant",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=com.quillbot.mobile",
+   "image": "https://play-lh.googleusercontent.com/tAlDCKaB6Y8nUvEPZsxE0ynu9szcd0ns-jiLCHNUX-ZRmvWn12TfgSeVVFc15ghZVTtSgw-XKe7fbp5X2jysPQ=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Quillbot: AI Writing Assistant",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=com.quillbot.mobile",
+   "image": "https://play-lh.googleusercontent.com/UZP7KfcrcOidk8gr79KQMXFPmZN33fnu3Ymlrqr-OS2ZQzqZhd2wf3iECdYr4IWxQEjQOUdeBhFbft3PgM6E=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Sudowrite - AI Novel Writing",
+   "downloads": "100K+",
+   "url": "https://play.google.com/store/apps/details?id=com.humanplusplus.sudowrite",
+   "image": "https://play-lh.googleusercontent.com/aZq2Qc0CSOSQGrk38q6y-KVMYXJw9QFLfU_0n03iOx4qI0VJ63nFceQT_pU2ANYsNJSzD-3pAR_EvJaiI0R2Jw=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Sudowrite - AI Novel Writing",
+   "downloads": "100K+",
+   "url": "https://play.google.com/store/apps/details?id=com.humanplusplus.sudowrite",
+   "image": "https://play-lh.googleusercontent.com/w2TxFVBR6znzC4I1AruAQEeQRLzZ5mzvOpAnpluWvSwONRC9yw6vJtjkSDS7Ty4e5RR1D9owuhdCKd-ak1gIvg=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Sudowrite - AI Novel Writing",
+   "downloads": "100K+",
+   "url": "https://play.google.com/store/apps/details?id=com.humanplusplus.sudowrite",
+   "image": "https://play-lh.googleusercontent.com/NMfXEcMfCFD4FQMTxJpxqSKMfT9AQE7AdLSJJft49Fdyxj0yNV6KaTpw_T1DdQfT7cQZgKRd1hut3wKXvVzizw=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Sudowrite - AI Novel Writing",
+   "downloads": "100K+",
+   "url": "https://play.google.com/store/apps/details?id=com.humanplusplus.sudowrite",
+   "image": "https://play-lh.googleusercontent.com/P89kt7FJdocwwKxmSiPP1De2WicfjuET0Dekh6hNpa1UhqHsGeh9OLbv7jSbyTKSToT1PYx5EqDO2Bced7J-=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Sudowrite - AI Novel Writing",
+   "downloads": "100K+",
+   "url": "https://play.google.com/store/apps/details?id=com.humanplusplus.sudowrite",
+   "image": "https://play-lh.googleusercontent.com/VsnjOs1zDxGCfmb7EPshZqV3EOGodmBepEGXRqFXyYBs4BrjuCqtLzGVONjxyKC5QVZKz8QF1fng44C3X7DWKA=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Sudowrite - AI Novel Writing",
+   "downloads": "100K+",
+   "url": "https://play.google.com/store/apps/details?id=com.humanplusplus.sudowrite",
+   "image": "https://play-lh.googleusercontent.com/OznYsGuNHGd5cuBKE-pXAdhkoQedBpkjNZOy8VSf0R3XI8JWAnyFTVXKnJic8rhDX9e0Kpgu9WMWV6_XRKfw1Q=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Sudowrite - AI Novel Writing",
+   "downloads": "100K+",
+   "url": "https://play.google.com/store/apps/details?id=com.humanplusplus.sudowrite",
+   "image": "https://play-lh.googleusercontent.com/J6Qspc4w3cL4_AaT09n3kOkdMClT0iK0zpG1GZynzPY466ks7mG2eL8pBmbPvQnkWWNbaN44oLrplgM6kXRJ=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Sudowrite - AI Novel Writing",
+   "downloads": "100K+",
+   "url": "https://play.google.com/store/apps/details?id=com.humanplusplus.sudowrite",
+   "image": "https://play-lh.googleusercontent.com/sprlC_dAkWT4CUhlo-RzMco9xGZX52oymwaCkhoiZ8rt-p9JmOwxGKhYSMsDy1U-fNOWSGeQON-8JlNt8_Oktw=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "ChatGPT",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+   "image": "https://play-lh.googleusercontent.com/29Ke3337zH310guLREGkQUo9x1h4pr3c8sZqRqqW8xmPlHI_TQK9EJWB_zzIICFk8LAMME6ewkPqtunHKTd9IQ=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "ChatGPT",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+   "image": "https://play-lh.googleusercontent.com/DBLDNl2Ma8Ag2qqh1gfyWGipGGBG5Yl3c38RCJBjfPOS2gkFsZXFgelpfk1WOLZ8h0a6GJOLYhDXAVRQ4uFFpg=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "ChatGPT",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+   "image": "https://play-lh.googleusercontent.com/AKwy7lW8SpiNSenVsOzjFQy1LOYzIrwgjyHAzu5G1yyxzQB6RE_8uWeI-lCZM9pBlUsBisQ0f9tg89J3Pref=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "ChatGPT",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+   "image": "https://play-lh.googleusercontent.com/DeAqmSok_qgxHSzPInPisyf4XTWbg3TtvWpdLx5w4-1yjQYVfkzgel74wA4Mrxho0S6uB4S7-0xCvTGlEudbvA=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "ChatGPT",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+   "image": "https://play-lh.googleusercontent.com/H6xRVwOo5d7DW5pVMHKNLwa5GPCM8pE7dIbvf6ic9W8NuHJJyUze6hGAXuOPyPC2Ilbx-f8SOqLfOvqvBnL2J1o=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "ChatGPT",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+   "image": "https://play-lh.googleusercontent.com/3F9x7SydFD_h3jfyuLtEwMhKeUSPw20M2k9aGhaQFVPOXo2WiioL-ZKsYT7cEK9JnPijwUNH_KEjcCTTkFAlvQ=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "ChatGPT",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+   "image": "https://play-lh.googleusercontent.com/I27zNEJGL_j2sxK_5QM-cS62uj2PX8FuC4vNzSiiOhDgjsB-gk0TxGoSj_bp3SwBOy28tFsDy_bPwHXZZZh0eA=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "ChatGPT",
+   "downloads": "1B+",
+   "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+   "image": "https://play-lh.googleusercontent.com/QBJJr4L64zuXzlxv-ByT7agtVUTf3Y9OnsTi6XJ2XYIXzQWIUAC-aQq8xYa_UUgyEi3RAaSe9RCfVyjHDgfWkt8=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Claude by Anthropic",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+   "image": "https://play-lh.googleusercontent.com/byqUyhqKBbyxIOn2pdTV48WLQ06wtd1hwZAR-I4UQWHdYrzBizm9zOqKPd3v4hKCVD8fc4084BPvOR5CGsZsDw=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Claude by Anthropic",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+   "image": "https://play-lh.googleusercontent.com/gqK_ZpnET56oIb3vaPxEyosVOKd9cwo4rPxlAS3GPma4jB5d1jAyZiK4Zn3ho1c79vMClGJRTIymNpbghN6R=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Claude by Anthropic",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+   "image": "https://play-lh.googleusercontent.com/BedGMvecHJXgl41oCTAX5T5bV_4klYK5ibe6WkaJYYx6iQaFtNFOnYUVHM5CNTG8GacHOPxLc-kWPiwPzoq4=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Claude by Anthropic",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+   "image": "https://play-lh.googleusercontent.com/2bi_K4Hl_nL8-ndiddJQ1arWGNq1vBuom0gDQOVHNuNyh0BGoRaeLAlrQkqS-BXpI1tNpqMy_KhO_0xl0IQFlw=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Claude by Anthropic",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+   "image": "https://play-lh.googleusercontent.com/VohC9GAQz5y9PxyKF0-hV-5goiFIpBkiAut4vVF2r7nKXwywosYJl6oJ-TftqCqNk9fEXgrhhWz4f37IZ9ys=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Claude by Anthropic",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+   "image": "https://play-lh.googleusercontent.com/YOReWSWfJDPm9BOkKD38U_53Dftc961wZD8kwQn31AoyplS4YnxtIXUrLgVWuZg16LHCWvVLbFcWJZnQU6hJsg=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Claude by Anthropic",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+   "image": "https://play-lh.googleusercontent.com/qoYbW0ns_g7oT4mfvxe1BZswHD7wYelI--Tw-4pP9IHgamhCuXznGn49junqDIs8NeA5CVStx331baOZMMzBKA=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Claude by Anthropic",
+   "downloads": "50M+",
+   "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+   "image": "https://play-lh.googleusercontent.com/2zrZ7kSKpp27hcUPsah_z_6Bqh3bV4ICoBMPB2KhgCNohfnCjTilDhINkssHIyzqPyLPS6NgGjwO4z2V5KQtnlA=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Obsidian",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=md.obsidian",
+   "image": "https://play-lh.googleusercontent.com/Clit1R4ds6j17elulTT2Ccy0UhRNTUQONDM-F8sFgHitZu0p9NGcpgA1TranKxto6ZDuFXlujdq2g8q6XXPe1LQ=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Obsidian",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=md.obsidian",
+   "image": "https://play-lh.googleusercontent.com/zBv0L2oSJ7kbHle8AhHlsWaGWO2Z3fQpVoVWnwYZHlsgJnAceFhADXFlguzYG775FRdWI9HymkNXrTYGyEU0Bg=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Obsidian",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=md.obsidian",
+   "image": "https://play-lh.googleusercontent.com/Y27-uuQXEI0Rmqy8OeR98OPFcsDOptmZcS2b4cgjFiZaf1sfhu8zE1Ff1Gku7MwYDv5aDtV-rzlBaDrLjtDG=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Obsidian",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=md.obsidian",
+   "image": "https://play-lh.googleusercontent.com/z_FCUTwNp_CQjXZzUSC9RFt0_fViaW6fJsfIS8RNCpG1iwowTLUnipTv-swRlPZvSISz_tm7zVD0JjChjUbo3w=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Obsidian",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=md.obsidian",
+   "image": "https://play-lh.googleusercontent.com/ZY3wyB4wON4ZkphslAXsTdZUCGGLanNhNL7KRzWhQh0fYye4s1Z6cHkBYlOEiF2Ie3ht4Oy4888EJ8qpFMrwjQ=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Obsidian",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=md.obsidian",
+   "image": "https://play-lh.googleusercontent.com/x15Fccr61nyPhKfw5qR6HMBr8G318aXGN6MCG6daxYhnu3YJaywksU7uTKNmFbx7gW2sL7spjvuCYF9tW_Bi=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Obsidian",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=md.obsidian",
+   "image": "https://play-lh.googleusercontent.com/9Y4Og02s77FD_GoGdBtlsHnOakGob78VJ6cESRVKakAnycMvpVWjPe1EK1gJjx_6c-ffqQYjaTxhMLqVUpEG7A=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Obsidian",
+   "downloads": "5M+",
+   "url": "https://play.google.com/store/apps/details?id=md.obsidian",
+   "image": "https://play-lh.googleusercontent.com/LwHiRDf5qKJn51PREq6fQ7dmV58ohOtavsGbgGh_I1WDq_NsbssNhVsPt3Y4cnj9hgBX-e3HJCSrCymnZOf4oA=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Joplin",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=net.cozic.joplin",
+   "image": "https://play-lh.googleusercontent.com/vuOGG-wV4UBIUutDfsE6t0Dof4VXG1ngbSkQ-VBZlkTo0Nh1EEpb2oYMq-0TrkVPv8HxkwjRt7Fe3Hk4NosQ=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Joplin",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=net.cozic.joplin",
+   "image": "https://play-lh.googleusercontent.com/ulh_6S6AJOf8WLhgzXvQOCN13bILGFQEoVwsM_JbFM-L4gttv6GAgAeucEVbul6FbZocO07igs3ZfWyPkK9hxw=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Joplin",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=net.cozic.joplin",
+   "image": "https://play-lh.googleusercontent.com/KVkgbO8xaP6M5yQxPzJfsa3YqXQeVipEQQYIZ4l93ruoEm4lQwzH_Ma6Swn_ipcdj0IZwN5CC_dEIQuZLod4zgk=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Joplin",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=net.cozic.joplin",
+   "image": "https://play-lh.googleusercontent.com/qj9G6xWAJVitC_F93JbLCQ1LHbHGOUzTD0HhdyPNDH89t1TD7srZnQrIINwO9UH8I-yLlZJ9XXal5YJb1O6mqJQ=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Joplin",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=net.cozic.joplin",
+   "image": "https://play-lh.googleusercontent.com/dIpHdIhguByqYLbGMXc2mLAb2cRbwqy34f9y8mrd3hsVUjHg3eZC2syzs3WfGqvNb3nYWJNlg7t5q1KVTtf4-pQ=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Joplin",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=net.cozic.joplin",
+   "image": "https://play-lh.googleusercontent.com/TUfF1-fk--Q3yyW9VUHMRNH_93OYYguiYS-LFWoXHuksgSepM3pPCuIC5FtCWbEA8zjpwftCfRumeFe9V-ymkQ=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Joplin",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=net.cozic.joplin",
+   "image": "https://play-lh.googleusercontent.com/cHbpIO64oqJfn6kMM1vE1Vpim7bXcI5CoFVz9btVMdVM0ZTtpgIHrU--8Dr_nkVxughcoqM-bBC96thF2tCz5A=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Joplin",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=net.cozic.joplin",
+   "image": "https://play-lh.googleusercontent.com/WRfAfz3vLRMtU5l_XgAFRY6bM6P_SBOxYV6WmH30YNLIfvqK65bJ5tnxGns9GdScmDTZwsVKTgwDYOjyrZ4w=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Simplenote",
+   "downloads": "1M+",
+   "url": "https://play.google.com/store/apps/details?id=com.automattic.simplenote",
+   "image": "https://play-lh.googleusercontent.com/aWmsONYOsJNX28m14leduSBy8jLSvqC2NJ1elrZR80DFx_cJ7FF7aHtNOU_K8W4Df9K3Y_rb8FsvTAXwOEm7_w=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Simplenote",
+   "downloads": "1M+",
+   "url": "https://play.google.com/store/apps/details?id=com.automattic.simplenote",
+   "image": "https://play-lh.googleusercontent.com/baC45KZoILLj7h3S8h8uiqQKYEkuSV0ITbmHxRPuNpUAplpOX2NTQwoePke7W2i5OT7b1X4B8NGFPtW9XKBJ=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Simplenote",
+   "downloads": "1M+",
+   "url": "https://play.google.com/store/apps/details?id=com.automattic.simplenote",
+   "image": "https://play-lh.googleusercontent.com/l2F6D45TqVTp1k9cOXKrt4yPxunjRzpCZZKa_A_0g6FwzegY5-MHW2f9bnrUkFEhbspEw4re8uXQAzwWkRScwA=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Simplenote",
+   "downloads": "1M+",
+   "url": "https://play.google.com/store/apps/details?id=com.automattic.simplenote",
+   "image": "https://play-lh.googleusercontent.com/qHHqwzHoPfB7Dkk38TYXM7ZBgD90X7ytWwbgTULb8Lqszalb3EdKe2qHE6zfZnC111iaM-HQSFKqxjlenIWCeg=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Simplenote",
+   "downloads": "1M+",
+   "url": "https://play.google.com/store/apps/details?id=com.automattic.simplenote",
+   "image": "https://play-lh.googleusercontent.com/uQojWLva9gZrZrf3XM8A3C_Xyh7Pt-WkutH8TDVw9csLaMzQsUPv3ylXlBGisSD21r67CowbtTWytFD6Xkc6yA=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "Simplenote",
+   "downloads": "1M+",
+   "url": "https://play.google.com/store/apps/details?id=com.automattic.simplenote",
+   "image": "https://play-lh.googleusercontent.com/yCR--WrqCZebaEQJRao22uIJKcvdUpDHlB3R6YHAPLrsr_1kg_dpcK98x9l-2veU2QVdgw9emqK-5kXi7RZ4=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "Simplenote",
+   "downloads": "1M+",
+   "url": "https://play.google.com/store/apps/details?id=com.automattic.simplenote",
+   "image": "https://play-lh.googleusercontent.com/6OUm0K-bu4C-s_q_nLxfR_jRd2nzWC41pAjpYTxQMwupzw3nqgiCtiLH-wwgehVMmh2dCON-q9QL01r5krgR=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "Simplenote",
+   "downloads": "1M+",
+   "url": "https://play.google.com/store/apps/details?id=com.automattic.simplenote",
+   "image": "https://play-lh.googleusercontent.com/GjRX5FOD1IWqKKfPM-9TD1iVdHvn8J3HOg-H9h-xSfaR3XAD_Xopdy8N6h5hRiwqtRzdXjiLDWK1beI2ijrxV08=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Google Play",
+   "title": "Standard Notes: Secure Notepad",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=com.standardnotes",
+   "image": "https://play-lh.googleusercontent.com/B6IQMD6JjRXu9bwjXKBZBTawgNWdLbesov1kCi-d6ICcFvyJ91fvR-id-YKt5dj1vNmHXi8gaDba9Dzv_6fOrA=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "Standard Notes: Secure Notepad",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=com.standardnotes",
+   "image": "https://play-lh.googleusercontent.com/rojxqkewJqmluHF-QVNlghqMlYrPLKofZkrXt1e_rSz3hsylKmB7My-xqfmegRxJQGgYIG7oVQzFz1ueDpjnXw=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "Standard Notes: Secure Notepad",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=com.standardnotes",
+   "image": "https://play-lh.googleusercontent.com/3653OlEJiU7B6eg0qCTFhcfFfyOVKqlqrTN_yuizps_nMKd4JfhlmvVKYpv1CDN927xH6ZOEvq32ddHGeWQioA4=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "Standard Notes: Secure Notepad",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=com.standardnotes",
+   "image": "https://play-lh.googleusercontent.com/6A9zyUmAsdgVnna73Ne4-BRoxi3RdiKgmObkYBDhg37zIBgXEDXGb6sPkiN1hwb5nBoNQWmm_SGFxKkv8o0X=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "Standard Notes: Secure Notepad",
+   "downloads": "500K+",
+   "url": "https://play.google.com/store/apps/details?id=com.standardnotes",
+   "image": "https://play-lh.googleusercontent.com/USLRdW8hPfgNcvZTN-mqyQ9AHTBNRmipRpKDSxIwhKs9K45O66FZZUa0KwOqXgsyhx5bj0OM4-G22E4KbXb_=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptSense - Smart AI Library",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.ntwind.promptsense",
+   "image": "https://play-lh.googleusercontent.com/iPHLb56M65nU5DLz3kcQF_wzvCbXAieXhV43Rd6QtpxLzvnIoPzGI7bHmAJMeLbldh0KI6CPro8BdGFZayIR=w1080",
+   "shot": 1
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptSense - Smart AI Library",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.ntwind.promptsense",
+   "image": "https://play-lh.googleusercontent.com/bc3jqT1tGcfjsuQpafy7qqKBZSsHiyYENbxGHlWr_6-V9Sgo5zzPVgHExrg_0YZO8nz01-mYw609QxMnoY7OFA=w1080",
+   "shot": 2
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptSense - Smart AI Library",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.ntwind.promptsense",
+   "image": "https://play-lh.googleusercontent.com/RlC2Kq09nULT3NLSk9pC4rpADk7DmzEjQrUsg3-Z-5nDE41I1kJiwoXC1C4SxGkI4u9XNx-6nCNg2ZkvNzKKjQ=w1080",
+   "shot": 3
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptSense - Smart AI Library",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.ntwind.promptsense",
+   "image": "https://play-lh.googleusercontent.com/xBFijLO544b0D0MGoJMydqOYhMdo2tvE6itXYxr4jBW_DQ1-4-i5B0JjdQ_qlVhBCC1z0WaAPrS8tiCby6JN=w1080",
+   "shot": 4
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptSense - Smart AI Library",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.ntwind.promptsense",
+   "image": "https://play-lh.googleusercontent.com/93kffcU8VtyW8Qjo-I9SAROWniMtKcByVWVlW9MhF4Gx4NOSMjjqtuishITl1UzQjKYZWfDVEcxCNgtalkiocg=w1080",
+   "shot": 5
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptSense - Smart AI Library",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.ntwind.promptsense",
+   "image": "https://play-lh.googleusercontent.com/Rp8yxQAcgz8RmXCLRhniNLmjST6ITci9Ez7VFS8syeKPq4o59ubtR77Bpxhn_Owlqnan74ZjMTj91KsIL7pHrjg=w1080",
+   "shot": 6
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptSense - Smart AI Library",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.ntwind.promptsense",
+   "image": "https://play-lh.googleusercontent.com/RB-IgNnTxt_TTwjf3fNBO7_lRDK5zcWZnhE53sbxfo7IVhbG0A88nRpHj08G8Br0hk8_6T7PFVkc_nW4QlrSrpY=w1080",
+   "shot": 7
+  },
+  {
+   "source": "Google Play",
+   "title": "PromptSense - Smart AI Library",
+   "downloads": "100+",
+   "url": "https://play.google.com/store/apps/details?id=com.ntwind.promptsense",
+   "image": "https://play-lh.googleusercontent.com/1GxxflVBIET-UnEy_WCU5BBZo3-uALuh60SKhE_If5_o2JAWLnuoiw6ji3ak4psHtR5uc0ESSq48IbTqbCmi7lE=w1080",
+   "shot": 8
+  },
+  {
+   "source": "Uizze",
+   "title": "JustWatch, episode list",
+   "url": "https://uizze.com/packs/d6127af3-8cfa-4fc4-b947-6ac77e0811b4"
+  },
+  {
+   "source": "Uizze",
+   "title": "Supernotes, hero",
+   "url": "https://uizze.com/packs/e98ea662-8f7a-4968-8de1-37ea512a56c8"
+  },
+  {
+   "source": "Uizze",
+   "title": "Supernotes, notecard",
+   "url": "https://uizze.com/packs/e98ea662-8f7a-4968-8de1-37ea512a56c8"
+  },
+  {
+   "source": "Uizze",
+   "title": "Kitchen Stories, editorial home",
+   "url": "https://uizze.com/packs/dee198d3-a5da-4c45-804a-b30082bbff85"
+  },
+  {
+   "source": "Uizze",
+   "title": "Luzia, AI chat",
+   "url": "https://uizze.com/packs/6a38a1e3-7fd1-4aba-9ee6-6360f2173fff"
+  },
+  {
+   "source": "Uizze",
+   "title": "Alice AI, chat",
+   "url": "https://uizze.com/packs/1dab9f7d-e04d-4184-9207-82d4782a8895"
+  },
+  {
+   "source": "Uizze",
+   "title": "Gemini Notebook, setup",
+   "url": "https://uizze.com/packs/1dca7102-d800-443c-b011-25416bb56872"
+  },
+  {
+   "source": "Uizze",
+   "title": "Denim, cover editor",
+   "url": "https://uizze.com/packs/1626baeb-0249-46c6-a0d0-525320d8af36"
+  },
+  {
+   "source": "Uizze",
+   "title": "EDTR.md, Markdown editor",
+   "url": "https://uizze.com/packs/81237b37-3d23-4785-98a9-a63e2a37236f"
+  },
+  {
+   "source": "Uizze",
+   "title": "Hashlite, Markdown editor",
+   "url": "https://uizze.com/packs/1e539530-45ce-48f7-8865-953201d7c1eb"
+  },
+  {
+   "source": "Uizze",
+   "title": "Reflect, notes with AI",
+   "url": "https://uizze.com/packs/b769e117-deab-4b09-a302-c83447b7a769"
+  },
+  {
+   "source": "Uizze",
+   "title": "Granola, mobile notes",
+   "url": "https://uizze.com/packs/9828aab2-4e76-4567-a600-f89238144708"
+  }
+ ]
+}
