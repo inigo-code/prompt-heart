@@ -34,5 +34,6 @@ export const WHATS_NEW = {
     'Pinned prompts sit in a little stack on Home. Swipe the top one away, or tap Shuffle, to see the next',
     'Fill the blanks now asks for one blank at a time and shows what you’ll copy as you type',
     'The library opens on a set of colourful categories, and your Profile shows your numbers in big, bright tiles',
+    '17 new prompts in the library for editing pictures: remove things, swap backgrounds, restore old photos, make stickers and more',
   ],
 };
