@@ -715,6 +715,109 @@ const MORE: LibraryPrompt[] = [
     title: "Follow my examples",
     body: "Here are examples of the output I want:\n\n<examples>\n{{examples}}\n</examples>\n\nFollow the same style, structure and length to write: {{what to write}}",
   },
+  // Editing and design prompts for image models that take a picture to edit (2026-12-11).
+  {
+    id: "img-remove-object",
+    category: "image",
+    title: "Remove something from a photo",
+    body: "In the attached photo, remove {{what to remove}} and fill the space so it looks like it was never there. Match the surrounding texture, light and perspective. Change nothing else.",
+  },
+  {
+    id: "img-swap-background",
+    category: "image",
+    title: "Swap the background",
+    body: "Replace the background of the attached photo with {{new background|a softly blurred home office at night}}. Keep the person or product exactly as they are, with natural edges, and match the light and colour of the new background so it looks like one photo.",
+  },
+  {
+    id: "img-recolour",
+    category: "image",
+    title: "Recolour one thing exactly",
+    body: "In the attached image, change the colour of {{object}} to {{colour|#D97757}}. Keep its texture, shine, folds and shadows exactly as they are. Nothing else in the image changes.",
+  },
+  {
+    id: "img-extend-frame",
+    category: "image",
+    title: "Extend a photo to a new shape",
+    body: "Turn the attached image into a {{aspect ratio|16:9}} image by extending the scene on the sides that need it. Continue the background naturally so nothing important gets cropped and the original part stays untouched.",
+  },
+  {
+    id: "img-thumbnail-text",
+    category: "image",
+    title: "Add a bold headline to an image",
+    body: "Add the words \"{{headline}}\" to the attached image, {{where|on the right side}}, in a thick, bold font: {{text colour|white}} with a dark outline so it reads at a glance, like a video thumbnail. Keep the rest of the image as it is.",
+  },
+  {
+    id: "img-mood-versions",
+    category: "image",
+    title: "Four moods of one image",
+    body: "Make 4 versions of the attached image: bright and clean, dark and moody, minimal, and loud and colourful. Keep the subject, layout and any text the same in all four.",
+  },
+  {
+    id: "img-product-scene",
+    category: "image",
+    title: "Put a product in a real scene",
+    body: "Place the product in the attached photo {{scene|on a wooden table by a window at golden hour}}. Keep the product exactly as it is, with its label sharp and readable, and give it shadows and reflections that match the new scene.",
+  },
+  {
+    id: "img-colourways",
+    category: "image",
+    title: "One product in several colours",
+    body: "Show the product from the attached photo in {{number|4}} colours side by side: {{colours|black, sunflower yellow, terracotta and sky blue}}. Same angle, light and size for each, on a plain background.",
+  },
+  {
+    id: "img-shop-cutout",
+    category: "image",
+    title: "Clean shop photo from a snapshot",
+    body: "Cut out the product in the attached photo and put it on a pure white background with a soft, natural shadow underneath. Clean edges, centred, evenly lit, ready for an online store.",
+  },
+  {
+    id: "img-sticker",
+    category: "image",
+    title: "Turn a photo into a sticker",
+    body: "Turn {{subject|the pet}} in the attached photo into a die-cut sticker: cut out cleanly, a thick white border around the shape, a {{style|glossy, slightly illustrated}} look, on a transparent background.",
+  },
+  {
+    id: "img-logo-clean",
+    category: "image",
+    title: "Clean up a logo",
+    body: "Recreate the logo in the attached image on a transparent background, in {{colours|its original colours}}, with crisp edges and no shadow, so it works as a sticker or on any background. Keep the shapes and lettering exactly the same.",
+  },
+  {
+    id: "img-logo-mockups",
+    category: "image",
+    title: "Logo mock-ups",
+    body: "Show the logo from the attached image on {{items|a white t-shirt, a tote bag and a coffee cup}}. Realistic photos, the logo printed at a sensible size and following each surface's folds and curves.",
+  },
+  {
+    id: "img-translate-text",
+    category: "image",
+    title: "Translate the words in an image",
+    body: "Translate every word in the attached image into {{language}}. Keep the same layout, font weight, colours and sizes, and leave prices, numbers and logos exactly as they are.",
+  },
+  {
+    id: "img-poster-to-story",
+    category: "image",
+    title: "Turn a poster into a story",
+    body: "Turn the attached poster into a {{aspect ratio|9:16}} version for stories. Rearrange the elements to fit the new shape so no text or product gets cut off, and keep the fonts, colours and style the same.",
+  },
+  {
+    id: "img-restore-photo",
+    category: "image",
+    title: "Restore an old photo",
+    body: "Restore the attached old photo: remove scratches, creases and dust, gently sharpen, and {{colour|keep the original colours}}. Keep every face exactly the same; don't invent new detail in them.",
+  },
+  {
+    id: "img-same-character",
+    category: "image",
+    title: "Same character, new scene",
+    body: "Keep the character from the attached image exactly the same: face, hair, build and {{outfit|outfit}}. Now show them {{new scene}}. Match the light to the new scene, but don't change who they are.",
+  },
+  {
+    id: "img-menu-board",
+    category: "image",
+    title: "Menu board",
+    body: "Design a menu board for a {{kind of place|chai cafe}}, in a {{style|hand-drawn chalkboard}} style, listing: {{items and prices}}. Clear headings, easy to read from across the room, with a few small drawings that fit the place.",
+  },
 ];
 
 const ORDER = new Map(LIBRARY_CATEGORIES.map((c, i) => [c.key, i]));
