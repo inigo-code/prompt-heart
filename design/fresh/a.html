@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prompt Heart · A · Playful colour blocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+<style>
+  :root{
+    --ink:#111418; --ink2:#1C2026; --ink3:#272C33; --paper:#F4F3EE; --white:#FFFFFF;
+    --mint:#7FD8B4; --mintDeep:#18714F; --mintSoft:#D9F1E6;
+    --butter:#F7D774; --coral:#F6A488; --sky:#9DC8F6; --lilac:#CDBDF5; --lime:#D5EB80; --rose:#F5B5C8;
+    --muted:#6B6F76; --mutedN:#9AA0A8;
+    --head:'Bricolage Grotesque',system-ui,sans-serif; --body:'Figtree',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--body);background:#E9E7E0;color:var(--ink);padding:48px 56px 64px}
+  ion-icon{display:inline-block;vertical-align:middle}
+  /* ---------- board header ---------- */
+  .top{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start;margin-bottom:44px}
+  .eyebrow{font:600 14px var(--body);letter-spacing:.02em;color:var(--mintDeep)}
+  h1{font:800 64px/1 var(--head);letter-spacing:-.03em;margin:8px 0 14px}
+  .lede{font-size:18px;line-height:1.5;max-width:640px}
+  .lede b{font-weight:700}
+  .swatches{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .sw{width:86px}
+  .sw i{display:block;height:58px;border-radius:16px;border:1px solid rgba(17,20,24,.08)}
+  .sw span{display:block;font-size:12px;margin-top:6px;color:#3a3e44}
+  .decisions{background:var(--white);border-radius:28px;padding:26px 28px;font-size:15px;line-height:1.45}
+  .decisions h3{font:800 20px var(--head);margin-bottom:10px}
+  .decisions ol{padding-left:20px;display:grid;gap:7px}
+  .decisions b{font-weight:700}
+  /* ---------- phones ---------- */
+  .row{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:46px}
+  .shot{width:360px}
+  .cap{margin-top:14px;font-size:14px;line-height:1.4;color:#33373d}
+  .cap b{display:block;font:800 17px var(--head);color:var(--ink);margin-bottom:2px}
+  .phone{width:360px;height:760px;border-radius:46px;border:9px solid #0B0D10;position:relative;overflow:hidden;background:var(--paper);box-shadow:0 30px 60px -30px rgba(17,20,24,.45)}
+  .phone.night{background:var(--ink);color:#F2F3F4}
+  .sb{height:34px;display:flex;justify-content:space-between;align-items:center;padding:6px 24px 0;font:600 13px var(--body)}
+  .sb .r{display:flex;gap:5px;font-size:13px}
+  .scr{padding:6px 20px 0}
+  .h-eyebrow{font:500 15px var(--body);color:var(--muted)}
+  .night .h-eyebrow{color:var(--mutedN)}
+  .big{font:800 36px/1.02 var(--head);letter-spacing:-.025em}
+  .hrow{display:flex;justify-content:space-between;align-items:flex-start}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--ink);display:grid;place-items:center;overflow:hidden}
+  .night .avatar{background:var(--ink3)}
+  .search{margin-top:14px;height:48px;border-radius:999px;background:var(--white);display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--muted);font-size:15px}
+  .night .search{background:var(--ink2);color:var(--mutedN)}
+  .search ion-icon{font-size:19px}
+  .search .fl{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--paper);display:grid;place-items:center;color:var(--ink)}
+  .night .search .fl{background:var(--ink3);color:#fff}
+  .label{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;font:700 15px var(--body)}
+  .label span{font:500 13px var(--body);color:var(--muted)}
+  .night .label span{color:var(--mutedN)}
+  /* fanned stack */
+  .stack{position:relative;height:206px;margin:0 4px 22px}
+  .stack .cbody{-webkit-line-clamp:2}
+  .card{border-radius:26px;padding:16px 18px;color:var(--ink)}
+  .stack .card{position:absolute;inset:0}
+  .stack .c3{transform:rotate(-7deg) translate(-6px,8px);background:var(--sky)}
+  .stack .c2{transform:rotate(4deg) translate(8px,2px);background:var(--coral)}
+  .stack .c1{background:var(--butter);box-shadow:0 10px 24px -14px rgba(17,20,24,.5)}
+  .ctitle{font:800 21px/1.08 var(--head);letter-spacing:-.015em}
+  .cbody{font-size:14px;line-height:1.45;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .cfoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font:600 12.5px var(--body)}
+  .cfoot .meta{opacity:.72}
+  .copy{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--mint);display:grid;place-items:center;font-size:19px}
+  .tag{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--body);background:rgba(255,255,255,.6);padding:4px 10px;border-radius:999px}
+  .tag i{width:8px;height:8px;border-radius:50%;background:var(--ink);display:inline-block}
+  /* marker blanks */
+  .blank{position:relative;font-weight:700;white-space:nowrap;padding:0 4px;margin:0 -1px;z-index:0}
+  .blank::before{content:"";position:absolute;inset:2px -1px 0 -1px;background:var(--hl,#fff);border-radius:6px 9px 5px 10px;transform:skew(-6deg) rotate(-1deg);z-index:-1;transform-origin:left;animation:swipe .5s cubic-bezier(.2,.8,.2,1) both}
+  .blank.empty{font-weight:600;opacity:.95}
+  .blank.empty::before{background:transparent;border:2px dashed rgba(17,20,24,.45)}
+  .mintblank{--hl:var(--mint)}
+  @keyframes swipe{from{transform:skew(-6deg) rotate(-1deg) scaleX(0)}to{transform:skew(-6deg) rotate(-1deg) scaleX(1)}}
+  /* apps row */
+  .apps{display:flex;gap:10px;align-items:center}
+  .app{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;font:800 13px var(--body);letter-spacing:-.3px}
+  .app.add{background:transparent;border:2px dashed #C9C7BF;color:var(--muted);font-size:20px}
+  .night .app.add{border-color:#3A4048;color:var(--mutedN)}
+  /* chips */
+  .chips{display:flex;gap:8px;margin:14px -20px 0 0;overflow:hidden;white-space:nowrap}
+  .chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;background:var(--white);font:600 14px var(--body);flex:none}
+  .chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .chip.on{background:var(--ink);color:#fff}
+  .night .chip{background:var(--ink2);color:#E8EAEC}
+  .night .chip.on{background:var(--mint);color:var(--ink)}
+  .list{display:grid;gap:10px;margin-top:12px}
+  .list .card{padding:15px 16px}
+  .list .ctitle{font-size:18px}
+  .fab{position:absolute;right:20px;bottom:26px;width:64px;height:64px;border-radius:22px;background:var(--ink);color:var(--mint);display:grid;place-items:center;font-size:32px;box-shadow:0 14px 26px -12px rgba(17,20,24,.6)}
+  .night .fab{background:var(--mint);color:var(--ink)}
+  .home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:9px;background:rgba(17,20,24,.85)}
+  .night .home-ind,.dark-ind{background:rgba(255,255,255,.8)}
+  /* detail */
+  .detail{background:var(--lime)}
+  .tb{display:flex;justify-content:space-between;padding:4px 18px 0}
+  .tb .g{display:flex;gap:10px}
+  .ib{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;font-size:21px;color:var(--ink)}
+  .d-title{font:800 40px/1 var(--head);letter-spacing:-.03em;margin:16px 0 10px}
+  .d-meta{display:flex;gap:8px;flex-wrap:wrap;font:600 13px var(--body)}
+  .d-meta span{background:rgba(255,255,255,.55);padding:6px 11px;border-radius:999px}
+  .d-body{font-size:18px;line-height:1.6;margin-top:18px}
+  .d-body p+p{margin-top:12px}
+  .bottom{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 26px;display:flex;gap:10px;align-items:center}
+  .pill{height:58px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;font:700 17px var(--body)}
+  .pill.ink{background:var(--ink);color:var(--mint);flex:1}
+  .pill.white{background:var(--white);color:var(--ink);width:58px}
+  .pill.ghost{background:transparent;color:var(--ink);padding:0 18px;border:2px solid rgba(17,20,24,.15)}
+  /* sheet */
+  .dim{position:absolute;inset:0;background:rgba(17,20,24,.42)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--white);border-radius:34px 34px 0 0;padding:12px 20px 26px}
+  .handle{width:44px;height:5px;border-radius:9px;background:#D7D5CE;margin:0 auto 14px}
+  .steps{display:flex;gap:6px;margin:8px 0 18px}
+  .steps i{height:6px;flex:1;border-radius:9px;background:#E7E5DE}
+  .steps i.d{background:var(--mint)} .steps i.c{background:var(--ink)}
+  .flabel{font:700 13px var(--body);color:var(--muted);display:flex;justify-content:space-between}
+  .field{margin-top:8px;height:62px;border-radius:20px;background:var(--paper);border:2.5px solid var(--ink);display:flex;align-items:center;padding:0 18px;font:700 22px var(--head);letter-spacing:-.01em}
+  .caret{width:2.5px;height:28px;background:var(--mintDeep);margin-left:3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .sugs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .sug{height:36px;padding:0 14px;border-radius:999px;background:var(--paper);display:inline-flex;align-items:center;font:600 14px var(--body)}
+  .sug.on{background:var(--mintSoft);color:var(--mintDeep)}
+  .preview{margin-top:16px;background:var(--lime);border-radius:22px;padding:14px 16px;font-size:15px;line-height:1.6}
+  .preview .pl{font:700 12px var(--body);opacity:.65;margin-bottom:4px}
+  /* copied sheet (night) */
+  .nsheet{background:var(--ink2);color:#fff}
+  .nsheet .handle{background:#3A4048}
+  .sticker{display:inline-block;background:var(--mint);color:var(--ink);font:800 26px var(--head);padding:6px 18px 8px;border-radius:14px;transform:rotate(-5deg);box-shadow:0 8px 0 -2px rgba(0,0,0,.25);animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes pop{from{transform:rotate(-14deg) scale(.4);opacity:0}to{transform:rotate(-5deg) scale(1);opacity:1}}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .tile{border-radius:22px;padding:14px 12px;color:var(--ink);font:700 14px var(--body);height:96px;display:flex;flex-direction:column;justify-content:space-between}
+  .tile .app{width:34px;height:34px;border-radius:11px;font-size:11px}
+  /* library */
+  .bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .bt{border-radius:26px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-height:118px;color:var(--ink)}
+  .bt.tall{grid-row:span 2}
+  .bt ion-icon{font-size:30px}
+  .bt b{font:800 22px/1 var(--head);letter-spacing:-.02em;display:block}
+  .bt span{font:600 13px var(--body);opacity:.7}
+  /* profile */
+  .stat{border-radius:28px;padding:18px;color:var(--ink)}
+  .num{font:800 64px/.9 var(--head);letter-spacing:-.04em}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .days{display:flex;gap:5px;margin-top:10px}
+  .days i{width:16px;height:16px;border-radius:50%;background:rgba(17,20,24,.85);display:grid}
+  .days i.o{background:rgba(255,255,255,.55)}
+  .year{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin-top:10px}
+  .year i{aspect-ratio:1;border-radius:3px;background:rgba(17,20,24,.12)}
+  .year i.a{background:#A9E4CC}.year i.b{background:var(--mint)}.year i.c{background:var(--mintDeep)}
+  .bars{display:grid;gap:8px;margin-top:10px}
+  .bar{display:flex;align-items:center;gap:10px;font:600 13px var(--body)}
+  .bar .app{width:28px;height:28px;border-radius:9px;font-size:10px}
+  .bar .t{height:28px;border-radius:9px;display:flex;align-items:center;padding:0 10px;font:700 13px var(--body);color:var(--ink)}
+  /* empty */
+  .center{text-align:center}
+  .notes-note{display:block;margin:0 auto}
+  .sig{background:var(--white);border-radius:24px;padding:18px 20px;font-size:14px;line-height:1.45;width:360px}
+  .sig b{font:800 16px var(--head);display:block;margin-bottom:4px}
+  .foot{font-size:13px;color:#55595f;margin-top:10px;max-width:1100px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- the note from the icon, used as the companion -->
+    <symbol id="note" viewBox="0 0 120 130">
+      <rect x="14" y="16" width="86" height="104" rx="18" fill="#3E6B57" transform="rotate(-16 57 68)"/>
+      <rect x="18" y="12" width="86" height="104" rx="18" fill="#62AE8D" transform="rotate(-7 61 64)"/>
+      <rect x="22" y="10" width="86" height="104" rx="18" fill="#7FD8B4" transform="rotate(3 65 62)"/>
+      <g transform="rotate(3 65 62)">
+        <rect x="35" y="27" width="34" height="10" rx="5" fill="#111418"/>
+        <path d="M89 29c-3-4-9-2-8 3 0 4 8 9 8 9s8-5 8-9c1-5-5-7-8-3z" fill="#111418"/>
+        <rect x="35" y="47" width="54" height="6" rx="3" fill="#46785F"/>
+        <rect x="35" y="58" width="44" height="6" rx="3" fill="#46785F"/>
+        <path d="M47 80q16 16 32 0" stroke="#111418" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="top">
+  <div>
+    <div class="eyebrow">Prompt Heart · Finding a look · Round 1 · Board A</div>
+    <h1>Playful colour blocks</h1>
+    <p class="lede">Every prompt is a <b>card in its folder's colour</b>, the same by day and by night, with ink text on it. Blanks look like <b>marker swipes</b>, so you can see what's left to fill before you copy. The <b>tilted stack and the smiling note</b> come straight from the icon. Mint belongs to the app: the copy button, the "Copied" sticker and your own activity.</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#111418"></i><span>Ink #111418</span></div>
+      <div class="sw"><i style="background:#F4F3EE"></i><span>Paper #F4F3EE</span></div>
+      <div class="sw"><i style="background:#7FD8B4"></i><span>Mint #7FD8B4</span></div>
+      <div class="sw"><i style="background:#F7D774"></i><span>Butter</span></div>
+      <div class="sw"><i style="background:#F6A488"></i><span>Coral</span></div>
+      <div class="sw"><i style="background:#9DC8F6"></i><span>Sky</span></div>
+      <div class="sw"><i style="background:#D5EB80"></i><span>Lime</span></div>
+      <div class="sw"><i style="background:#CDBDF5"></i><span>Lilac</span></div>
+      <div class="sw"><i style="background:#F5B5C8"></i><span>Rose</span></div>
+    </div>
+  </div>
+  <div class="decisions">
+    <h3>The six decisions</h3>
+    <ol>
+      <li><b>Accent:</b> mint from the icon, on ink. Folder colours are the card paper and never the accent.</li>
+      <li><b>Hero on Home:</b> your pinned prompts as a tilted stack, like the icon. Swipe to shuffle, tap the round button to copy.</li>
+      <li><b>Material:</b> coloured paper cards with marker swipes on the blanks.</li>
+      <li><b>Companion:</b> the icon's smiling note. It shows up for "Copied", on empty screens and in onboarding, and nowhere else.</li>
+      <li><b>Motion:</b> the marker swipes in as you fill a blank; the stack shuffles with a little toss.</li>
+      <li><b>Voice:</b> short and friendly, a little playful, no tech words. "Fill the blanks", "Copied!", "Paste it in".</li>
+    </ol>
+  </div>
+</div>
+
+<div class="row">
+  <!-- 1 HOME DAY -->
+  <div class="shot">
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span class="r"><ion-icon name="cellular"></ion-icon><ion-icon name="wifi"></ion-icon><ion-icon name="battery-full"></ion-icon></span></div>
+      <div class="scr">
+        <div class="hrow">
+          <div><div class="h-eyebrow">Good morning, Maya</div><div class="big">Your prompts</div></div>
+          <div class="avatar"><svg width="34" height="37"><use href="#note"/></svg></div>
+        </div>
+        <div class="search"><ion-icon name="search"></ion-icon>Search prompts or #tags<span class="fl"><ion-icon name="options-outline"></ion-icon></span></div>
+        <div class="label">Pinned <span>Swipe to shuffle</span></div>
+        <div class="stack">
+          <div class="card c3"></div>
+          <div class="card c2"></div>
+          <div class="card c1">
+            <span class="tag"><i style="background:#B8860B"></i>Writing</span>
+            <div class="ctitle" style="margin-top:10px">Proofread without changing my voice</div>
+            <div class="cbody">Fix spelling, grammar and punctuation in the text I paste next. Keep my wording, tone and sentence length.</div>
+            <div class="cfoot"><span class="meta">Copied 31 times</span><span class="copy"><ion-icon name="copy"></ion-icon></span></div>
+          </div>
+        </div>
+        <div class="label" style="margin-top:20px">Open in</div>
+        <div class="apps">
+          <span class="app" style="background:#10A37F">GPT</span><span class="app" style="background:#D97757">Cl</span><span class="app" style="background:#4285F4">Ge</span><span class="app" style="background:#2B2B2B">Gr</span><span class="app" style="background:#20808D">Px</span><span class="app add"><ion-icon name="add"></ion-icon></span>
+        </div>
+        <div class="chips"><span class="chip on">All 10</span><span class="chip"><i style="background:var(--butter)"></i>Writing</span><span class="chip"><i style="background:var(--lime)"></i>Work</span><span class="chip"><i style="background:var(--sky)"></i>Coding</span></div>
+        <div class="list">
+          <div class="card" style="background:var(--lime)">
+            <div class="ctitle">Social media posts</div>
+            <div class="cbody">Write <span class="blank">5</span> <span class="blank">LinkedIn</span> posts about <span class="blank empty">topic</span> for <span class="blank empty">audience</span>. Give each a strong hook…</div>
+          </div>
+        </div>
+      </div>
+      <div class="fab"><ion-icon name="add"></ion-icon></div>
+      <div class="home-ind"></div>
+    </div>
+    <div class="cap"><b>1 · Home, day</b>Big headline, the pinned stack as the hero, AI apps as small stickers, then every prompt as a card in its folder's colour.</div>
+  </div>
+
+  <!-- 2 HOME NIGHT -->
+  <div class="shot">
+    <div class="phone night">
+      <div class="sb"><span>9:41</span><span class="r"><ion-icon name="cellular"></ion-icon><ion-icon name="wifi"></ion-icon><ion-icon name="battery-full"></ion-icon></span></div>
+      <div class="scr">
+        <div class="hrow">
+          <div><div class="h-eyebrow">Good evening, Maya</div><div class="big">Your prompts</div></div>
+          <div class="avatar"><svg width="34" height="37"><use href="#note"/></svg></div>
+        </div>
+        <div class="search"><ion-icon name="search"></ion-icon>Search prompts or #tags<span class="fl"><ion-icon name="options-outline"></ion-icon></span></div>
+        <div class="label">Pinned <span>Swipe to shuffle</span></div>
+        <div class="stack">
+          <div class="card c3" style="background:var(--lilac)"></div>
+          <div class="card c2" style="background:var(--butter)"></div>
+          <div class="card c1" style="background:var(--coral)">
+            <span class="tag"><i style="background:#A2482C"></i>Claude</span>
+            <div class="ctitle" style="margin-top:10px">Senior code review</div>
+            <div class="cbody">You are a senior engineer reviewing a pull request. List bugs and edge cases, worst first. Be direct. <span class="blank empty">code</span></div>
+            <div class="cfoot"><span class="meta">Copied 23 times · 1 blank</span><span class="copy"><ion-icon name="copy"></ion-icon></span></div>
+          </div>
+        </div>
+        <div class="label" style="margin-top:20px">Open in</div>
+        <div class="apps">
+          <span class="app" style="background:#10A37F">GPT</span><span class="app" style="background:#D97757">Cl</span><span class="app" style="background:#4285F4">Ge</span><span class="app" style="background:#3A3F46">Gr</span><span class="app" style="background:#20808D">Px</span><span class="app add"><ion-icon name="add"></ion-icon></span>
+        </div>
+        <div class="chips"><span class="chip on">All 10</span><span class="chip"><i style="background:var(--butter)"></i>Writing</span><span class="chip"><i style="background:var(--lime)"></i>Work</span><span class="chip"><i style="background:var(--sky)"></i>Coding</span></div>
+        <div class="list">
+          <div class="card" style="background:var(--coral)">
+            <div class="ctitle">Cinematic wide shot at golden hour</div>
+            <div class="cbody">A cinematic wide shot of <span class="blank empty">scene</span> at golden hour, low sun behind the subject, long soft shadows…</div>
+          </div>
+        </div>
+      </div>
+      <div class="fab"><ion-icon name="add"></ion-icon></div>
+      <div class="home-ind"></div>
+    </div>
+    <div class="cap"><b>2 · Home, night</b>Ink from the icon instead of today's brown-black. The cards keep their colours, and mint takes over the FAB and the selected chip.</div>
+  </div>
+
+  <!-- 3 DETAIL -->
+  <div class="shot">
+    <div class="phone detail">
+      <div class="sb"><span>9:41</span><span class="r"><ion-icon name="cellular"></ion-icon><ion-icon name="wifi"></ion-icon><ion-icon name="battery-full"></ion-icon></span></div>
+      <div class="tb"><span class="ib"><ion-icon name="chevron-back"></ion-icon></span><span class="g"><span class="ib"><ion-icon name="pin"></ion-icon></span><span class="ib"><ion-icon name="create-outline"></ion-icon></span><span class="ib"><ion-icon name="ellipsis-horizontal"></ion-icon></span></span></div>
+      <div class="scr" style="padding-top:14px">
+        <span class="tag" style="background:rgba(255,255,255,.7)"><i style="background:#5E7D12"></i>Work</span>
+        <div class="d-title">Social media posts</div>
+        <div class="d-meta"><span>Copied 9 times</span><span>4 blanks</span><span>#marketing</span></div>
+        <div class="d-body">
+          <p>Write <span class="blank">5</span> <span class="blank">LinkedIn</span> posts about <span class="blank empty">topic</span> for <span class="blank empty">audience</span>.</p>
+          <p>Give each a strong hook in the first line, one clear idea, and a call to action. Vary the formats.</p>
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="pill ink"><ion-icon name="color-wand-outline" style="font-size:21px"></ion-icon>Fill the blanks</div>
+        <div class="pill white"><ion-icon name="copy-outline" style="font-size:22px"></ion-icon></div>
+      </div>
+      <div class="home-ind"></div>
+    </div>
+    <div class="cap"><b>3 · A prompt</b>The whole screen takes the card's colour. Blanks with a default are already swiped; empty ones are dashed. The main button fills the blanks, the round one copies it as it is.</div>
+  </div>
+
+  <!-- 4 FILL -->
+  <div class="shot">
+    <div class="phone detail">
+      <div class="sb"><span>9:41</span><span class="r"><ion-icon name="cellular"></ion-icon><ion-icon name="wifi"></ion-icon><ion-icon name="battery-full"></ion-icon></span></div>
+      <div class="scr" style="padding-top:70px"><div class="d-title">Social media posts</div></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="handle"></div>
+        <div class="hrow"><div class="big" style="font-size:30px">Fill the blanks</div><span style="font:700 14px var(--body);color:var(--muted);margin-top:8px">3 of 4</span></div>
+        <div class="steps"><i class="d"></i><i class="d"></i><i class="c"></i><i></i></div>
+        <div class="flabel"><span>Topic</span><span>Left empty, it stays as a blank</span></div>
+        <div class="field">remote work<span class="caret"></span></div>
+        <div class="sugs"><span class="sug on">remote work</span><span class="sug">our new app</span><span class="sug">hiring</span></div>
+        <div class="preview">
+          <div class="pl">What you'll copy</div>
+          Write <span class="blank">5</span> <span class="blank">LinkedIn</span> posts about <span class="blank">remote work</span> for <span class="blank empty">audience</span>. Give each a strong hook in the first line…
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <div class="pill ghost">Copy as is</div>
+          <div class="pill ink">Next blank <ion-icon name="arrow-forward"></ion-icon></div>
+        </div>
+      </div>
+    </div>
+    <div class="cap"><b>4 · Fill the blanks</b>One blank at a time, big and easy to type into. The preview fills in as you go, and each answer gets its marker swipe. On the last blank, Next becomes Copy prompt.</div>
+  </div>
+</div>
+
+<div class="row">
+  <!-- 5 COPIED NIGHT -->
+  <div class="shot">
+    <div class="phone night">
+      <div class="sb"><span>9:41</span><span class="r"><ion-icon name="cellular"></ion-icon><ion-icon name="wifi"></ion-icon><ion-icon name="battery-full"></ion-icon></span></div>
+      <div class="scr"><div class="h-eyebrow">Good evening, Maya</div><div class="big">Your prompts</div>
+        <div class="stack" style="margin-top:70px"><div class="card c2" style="background:var(--butter)"></div><div class="card c1" style="background:var(--lime)"></div></div></div>
+      <div class="dim" style="background:rgba(0,0,0,.55)"></div>
+      <div class="sheet nsheet">
+        <div class="handle"></div>
+        <div class="center" style="margin-top:4px">
+          <svg class="notes-note" width="104" height="112"><use href="#note"/></svg>
+          <div style="margin-top:-6px"><span class="sticker">Copied!</span></div>
+          <div style="font:800 24px var(--head);margin-top:18px">Paste it in</div>
+          <div style="font-size:14px;color:var(--mutedN);margin-top:4px">Social media posts · 3 of 4 blanks filled</div>
+        </div>
+        <div class="tiles">
+          <div class="tile" style="background:var(--mint)"><span class="app" style="background:#10A37F">GPT</span>ChatGPT</div>
+          <div class="tile" style="background:var(--coral)"><span class="app" style="background:#B85C3E">Cl</span>Claude</div>
+          <div class="tile" style="background:var(--sky)"><span class="app" style="background:#4285F4">Ge</span>Gemini</div>
+          <div class="tile" style="background:#E6E6E6"><span class="app" style="background:#2B2B2B">Gr</span>Grok</div>
+          <div class="tile" style="background:#9FD6DB"><span class="app" style="background:#20808D">Px</span>Perplexity</div>
+          <div class="tile" style="background:var(--ink3);color:#fff;justify-content:center;align-items:center;text-align:center">Done</div>
+        </div>
+      </div>
+    </div>
+    <div class="cap"><b>5 · Copied</b>The note from the icon pops up with a mint "Copied!" sticker, and the AI apps are big enough to hit with a thumb.</div>
+  </div>
+
+  <!-- 6 LIBRARY -->
+  <div class="shot">
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span class="r"><ion-icon name="cellular"></ion-icon><ion-icon name="wifi"></ion-icon><ion-icon name="battery-full"></ion-icon></span></div>
+      <div class="tb"><span class="ib" style="background:#fff"><ion-icon name="chevron-back"></ion-icon></span></div>
+      <div class="scr">
+        <div class="big" style="margin-top:10px">Library</div>
+        <div style="font-size:15px;color:var(--muted);margin-top:6px">Prompts that work. Save one to make it yours.</div>
+        <div class="search"><ion-icon name="search"></ion-icon>Search the library</div>
+        <div class="bento">
+          <div class="bt tall" style="background:var(--butter)"><ion-icon name="create-outline"></ion-icon><div><b>Writing</b><span>42 prompts</span></div></div>
+          <div class="bt" style="background:var(--sky)"><ion-icon name="code-slash"></ion-icon><div><b>Coding</b><span>36</span></div></div>
+          <div class="bt" style="background:var(--coral)"><ion-icon name="image-outline"></ion-icon><div><b>Images</b><span>28</span></div></div>
+          <div class="bt" style="background:var(--lime)"><ion-icon name="briefcase-outline"></ion-icon><div><b>Work</b><span>31</span></div></div>
+          <div class="bt" style="background:var(--lilac)"><ion-icon name="flask-outline"></ion-icon><div><b>Research</b><span>19</span></div></div>
+        </div>
+        <div class="label" style="margin-top:18px">Picked for you</div>
+        <div class="card" style="background:var(--white);display:flex;align-items:center;gap:12px">
+          <div style="flex:1"><div class="ctitle" style="font-size:17px">Explain it like I'm new to it</div><div style="font-size:13px;color:var(--muted);margin-top:4px">Research · 1 blank</div></div>
+          <span class="copy" style="background:var(--mintSoft);color:var(--mintDeep)"><ion-icon name="bookmark-outline"></ion-icon></span>
+        </div>
+      </div>
+      <div class="home-ind"></div>
+    </div>
+    <div class="cap"><b>6 · Library</b>The built-in library as a bento of folder colours, so it lines up with your own cards. Saving a prompt keeps its colour.</div>
+  </div>
+
+  <!-- 7 PROFILE -->
+  <div class="shot">
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span class="r"><ion-icon name="cellular"></ion-icon><ion-icon name="wifi"></ion-icon><ion-icon name="battery-full"></ion-icon></span></div>
+      <div class="tb"><span class="ib" style="background:#fff"><ion-icon name="chevron-back"></ion-icon></span><span class="ib" style="background:#fff"><ion-icon name="settings-outline"></ion-icon></span></div>
+      <div class="scr">
+        <div style="display:flex;gap:14px;align-items:center;margin-top:6px">
+          <div class="avatar" style="width:58px;height:58px"><svg width="46" height="50"><use href="#note"/></svg></div>
+          <div><div class="big" style="font-size:30px">Maya</div><div style="font-size:14px;color:var(--muted)">Writes better prompts every week</div></div>
+        </div>
+        <div class="stat" style="background:var(--mint);margin-top:16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="num">212</div><div style="font:700 15px var(--body);margin-top:4px">copies this year</div></div><span style="font:600 13px var(--body);opacity:.7">10 prompts</span></div>
+          <div class="year" id="year"></div>
+        </div>
+        <div class="grid2">
+          <div class="stat" style="background:var(--butter);padding:16px"><div class="num" style="font-size:44px">9</div><div style="font:700 14px var(--body)">days in a row</div><div class="days"><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i></div></div>
+          <div class="stat" style="background:var(--coral);padding:16px"><div class="num" style="font-size:44px">31</div><div style="font:700 14px var(--body);line-height:1.2">copies of your top prompt</div></div>
+        </div>
+        <div class="label">Opened in</div>
+        <div class="bars">
+          <div class="bar"><span class="app" style="background:#D97757">Cl</span><span class="t" style="background:var(--coral);width:220px">26</span></div>
+          <div class="bar"><span class="app" style="background:#10A37F">GPT</span><span class="t" style="background:var(--mint);width:152px">18</span></div>
+          <div class="bar"><span class="app" style="background:#4285F4">Ge</span><span class="t" style="background:var(--sky);width:76px">9</span></div>
+        </div>
+      </div>
+      <div class="home-ind"></div>
+    </div>
+    <div class="cap"><b>7 · Profile</b>Big numbers on coloured tiles. Your year of copying stays mint, because mint is your own activity.</div>
+  </div>
+
+  <!-- 8 EMPTY -->
+  <div class="shot">
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span class="r"><ion-icon name="cellular"></ion-icon><ion-icon name="wifi"></ion-icon><ion-icon name="battery-full"></ion-icon></span></div>
+      <div class="scr">
+        <div class="h-eyebrow">Hello</div><div class="big">Your prompts</div>
+        <div class="center" style="margin-top:96px">
+          <svg class="notes-note" width="180" height="195"><use href="#note"/></svg>
+          <div class="big" style="font-size:30px;margin-top:22px">Your first prompt<br>goes here</div>
+          <div style="font-size:16px;line-height:1.5;color:var(--muted);margin:12px 20px 0">Save one that worked, then copy it in one tap whenever you need it.</div>
+        </div>
+      </div>
+      <div class="bottom" style="flex-direction:column;gap:10px">
+        <div class="pill ink" style="width:100%;flex:none"><ion-icon name="add" style="font-size:24px"></ion-icon>Write a prompt</div>
+        <div class="pill ghost" style="width:100%">Browse the library</div>
+      </div>
+      <div class="home-ind"></div>
+    </div>
+    <div class="cap"><b>8 · Empty</b>Shown once, when there's nothing saved yet. The companion is the icon's own note, flat and in its colours, not a 3D character.</div>
+  </div>
+</div>
+
+<div class="row" style="gap:20px">
+  <div class="sig"><b>Signature: the marker swipe</b>A blank is a skewed marker stroke behind the word. While you fill blanks it sweeps in from the left (about 220 ms), and an empty blank stays as a dashed outline.</div>
+  <div class="sig"><b>Signature: the shuffle</b>Swipe the pinned stack and the top card tilts and slides to the back with a small spring, like riffling the cards in the icon. Haptic tick on each card.</div>
+  <div class="sig"><b>Type</b><span style="font:800 26px var(--head);letter-spacing:-.02em">Bricolage Grotesque</span> for headlines and card titles, <span style="font:600 16px var(--body)">Figtree</span> for everything else. Both are free (SIL OFL).</div>
+  <div class="sig"><b>Kept</b>The icon, mint, the FAB, filter chips, the AI app row, one-tap copy, and the folder colours (now as paper). Nothing in the current feature set goes away.</div>
+</div>
+<p class="foot">Drawn from Inigo's picks 4, 6, 9, 12–14, 16, 18–28 and 31–36, which were references only: nothing here is copied from them. Demo prompts come from store/graphics/source/seed.mjs. AI apps show as letter badges, as in the app, not as their logos.</p>
+
+<script>
+  // year grid: 6 rows x 18 cols, busier towards the end (seeded, so it draws the same every time)
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const y=document.getElementById('year');
+  for(let k=0;k<108;k++){const i=document.createElement('i');const col=k%18;const p=r()*(0.4+col/24);i.className=p>.9?'c':p>.62?'b':p>.38?'a':'';y.appendChild(i)}
+</script>
+</body>
+</html>
