@@ -7,7 +7,8 @@ import type { AiApp } from '@/lib/ai';
 export function AppBadge({ app, size = 28 }: { app: AiApp; size?: number }) {
   return (
     <View style={[styles.badge, { width: size, height: size, borderRadius: Math.round(size * 0.28), backgroundColor: app.color }]}>
-      <Text style={[styles.text, { fontSize: size * (app.badge.length > 2 ? 0.32 : 0.4) }]} numberOfLines={1}>
+      {/* A logo: it keeps its size with big text settings, so "GPT" never turns into "G…". */}
+      <Text style={[styles.text, { fontSize: size * (app.badge.length > 2 ? 0.32 : 0.4) }]} numberOfLines={1} allowFontScaling={false}>
         {app.badge}
       </Text>
     </View>

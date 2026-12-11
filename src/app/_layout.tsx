@@ -22,6 +22,7 @@ import { StoreTrouble } from '@/components/StoreTrouble';
 import { ToastProvider } from '@/components/Toast';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { startProblemLog } from '@/lib/problemReport';
+import { faceName } from '@/lib/fonts';
 import { fonts, useTheme } from '@/lib/theme';
 import { useEnsureAiFolders } from '@/lib/useAiApps';
 import { CopyPromptProvider } from '@/lib/useCopyPrompt';
@@ -39,26 +40,17 @@ startProblemLog();
 
 // The two faces of the look (DESIGN.md), loaded at start-up so they also arrive with over-the-air updates. One family
 // name each, with a face per weight, so screens pick a cut with fontWeight alone.
-const FONT_FAMILIES = [
-  {
-    fontFamily: fonts.body,
-    fontDefinitions: [
-      { path: Figtree_400Regular, weight: 400 },
-      { path: Figtree_400Regular_Italic, weight: 400, style: 'italic' as const },
-      { path: Figtree_500Medium, weight: 500 },
-      { path: Figtree_600SemiBold, weight: 600 },
-      { path: Figtree_700Bold, weight: 700 },
-      { path: Figtree_800ExtraBold, weight: 800 },
-    ],
-  },
-  {
-    fontFamily: fonts.head,
-    fontDefinitions: [
-      { path: BricolageGrotesque_700Bold, weight: 700 },
-      { path: BricolageGrotesque_800ExtraBold, weight: 800 },
-    ],
-  },
-];
+// One registered name per cut, matching lib/fonts.ts FACES; AppText picks the name from fontFamily and fontWeight.
+const FONT_FACES = {
+  'Figtree-400': Figtree_400Regular,
+  'Figtree-400i': Figtree_400Regular_Italic,
+  'Figtree-500': Figtree_500Medium,
+  'Figtree-600': Figtree_600SemiBold,
+  'Figtree-700': Figtree_700Bold,
+  'Figtree-800': Figtree_800ExtraBold,
+  'Bricolage-700': BricolageGrotesque_700Bold,
+  'Bricolage-800': BricolageGrotesque_800ExtraBold,
+};
 
 // Keep the native splash up until SplashOverlay, drawn the same, is on screen to take over.
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -106,7 +98,7 @@ function Navigator() {
   const { settings, ready, loadFailed: settingsFailed } = useSettings();
   const { ready: promptsReady, loadFailed } = usePromptStore();
   // If the fonts can't load the app goes on in the phone's own font rather than waiting.
-  const [fontsLoaded, fontError] = useFonts(FONT_FAMILIES);
+  const [fontsLoaded, fontError] = useFonts(FONT_FACES);
   const fontsReady = fontsLoaded || !!fontError;
   // Over the home screen only, so a link or a shared item that opened the app isn't covered.
   const welcome = ready && !settings.onboarded && pathname === '/' && !loadFailed;
@@ -121,8 +113,12 @@ function Navigator() {
   // On Android, shared content arrives through the native module rather than a deep link,
   // so open the Share screen whenever something has been shared and not yet handled.
   useEffect(() => {
-    if (hasShareIntent && pathname !== '/share') router.push('/share');
-  }, [hasShareIntent, pathname]);
+    if (fontsReady && hasShareIntent && pathname !== '/share') router.push('/share');
+  }, [fontsReady, hasShareIntent, pathname]);
+
+  // No screen draws until the fonts are in: Android sizes text once, so a word measured in the stand-in font and
+  // drawn in Figtree later wraps or clips. The splash covers this moment anyway.
+  if (!fontsReady) return <SplashOverlay ready={false} hold />;
 
   return (
     <>
@@ -133,7 +129,7 @@ function Navigator() {
           animation: 'ios_from_right',
           headerStyle: { backgroundColor: theme.bg },
           headerTintColor: theme.text,
-          headerTitleStyle: { fontFamily: fonts.head, fontWeight: '800' },
+          headerTitleStyle: { fontFamily: faceName(fonts.head, 800) },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: theme.bg },
         }}
@@ -154,7 +150,7 @@ function Navigator() {
       {welcome && <Onboarding />}
       {/* Over everything else (but under App lock), so the samples never stand in for your prompts. */}
       <StoreTrouble />
-      <SplashOverlay ready={(promptsReady || loadFailed) && (ready || settingsFailed) && fontsReady} hold={!ready && !settingsFailed} />
+      <SplashOverlay ready={(promptsReady || loadFailed) && (ready || settingsFailed)} hold={!ready && !settingsFailed} />
     </>
   );
 }

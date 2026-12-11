@@ -110,7 +110,7 @@ export const font = {
  * The two typefaces, loaded in the root layout. Figtree is the default for all text (AppText sets it), so screens
  * only set fontWeight; titles, card titles and big numbers add `fontFamily: fonts.head` (700 or 800).
  */
-export const fonts = { head: 'Bricolage', body: 'Figtree' } as const;
+export { fonts } from '@/lib/fonts';
 
 /** Elevation, as boxShadow strings in a warm tint that matches the backgrounds. */
 export const shadow = {

@@ -40,7 +40,9 @@ export function Chip({ label, active, leading, variant = 'filter', theme, onPres
       ]}
     >
       {leading}
-      <Text style={[styles.label, { color: active ? theme.chipActiveText : theme.text }]}>{label}</Text>
+      <Text style={[styles.label, { color: active ? theme.chipActiveText : theme.text }]} numberOfLines={1}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -51,7 +53,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     paddingHorizontal: 16,
-    height: 36,
+    // At least 36 tall, and taller with big text, so a label can never sit half out of sight.
+    minHeight: 36,
+    paddingVertical: 6,
     borderRadius: 18,
   },
   withLeading: { paddingLeft: 5 },

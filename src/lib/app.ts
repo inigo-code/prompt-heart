@@ -28,8 +28,9 @@ export const SUPPORT_EMAIL = 'inigo@tosstheworld.org';
  * new id and its own lines, so people always see what changed. A fresh install never shows it.
  */
 export const WHATS_NEW = {
-  id: '2026-12-11-colour-blocks',
+  id: '2026-12-11-colour-blocks-2',
   items: [
+    'Words on the filter chips, buttons and app shortcuts are no longer cut off, at any text size',
     'Prompt Heart has a new look: each folder has its own paper colour, so your prompts are easy to tell apart at a glance',
     'Pinned prompts sit in a little stack on Home. Swipe the top one away, or tap Shuffle, to see the next',
     'Fill the blanks now asks for one blank at a time and shows what you’ll copy as you type',

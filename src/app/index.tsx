@@ -767,9 +767,9 @@ const styles = StyleSheet.create({
   fab: {
     position: 'absolute',
     right: 20,
-    width: 62,
-    height: 62,
-    borderRadius: 22,
+    width: 56,
+    height: 56,
+    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
     boxShadow: shadow.raised,
