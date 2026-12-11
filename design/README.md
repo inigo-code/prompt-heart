@@ -127,3 +127,72 @@ Not checked: a real phone (the local debug build stops at the Windows path limit
 (the Shuffle button was tested), and Android below 10, which gets only the regular weight of each font.
 
 Waiting for Inigo: ship it, or change something first?
+
+## Audit (2026-12-12): before and after, by Inigo's new rule
+
+The rule (Inigo's Playbook, section 3): a design change may not make anything worse, and Inigo's picks must show.
+Before is commit 64925f2, the last one before the redesign; after is this commit. Both are the phone-sized web preview
+with the demo prompts, by day, by night and with text 1.3 times bigger (the app's cap). The side-by-side sheets are
+outside git, in `Prompt Heart\design-audit-2026-12-12\` (`pair-1.png` to `pair-9.png`, `after-fixes.png`, and every
+shot full size in `raw\`).
+
+Screens compared: Home (day, night, big text, scrolled, grid, select, search, empty by day and night), a prompt (day,
+night, big text, scrolled, editing), Fill the blanks (day, night, big text, last blank), Library (day, night, big text,
+one category), Profile (day, night, big text, scrolled), Settings and What's new.
+
+### What had got worse, and what was done
+
+| Was | After the redesign | Now |
+| --- | --- | --- |
+| The app icon and "Prompt Heart" at the top of Home | Gone; only a grey greeting | The icon is back, beside the greeting |
+| Open: each AI app as a pill with its badge and its name | Badges only ("GPT", "Cl", "Ge", "Gr", "Px") | Badge and name again, on the app's own chips |
+| Several pinned prompts in view at once | One card, the rest hidden behind it | Still the stack (Inigo's pick 2), and "Pinned 3" now says how many are in it |
+| Profile: prompts with blanks to fill | Only when the streak was under 2 | Always, on the copies tile: "10 prompts, 9 with blanks" |
+| "Active days in the last year" | "active days this year" (wrong in January) | "active days in the last year" |
+| Empty Home: "share text to Prompt Heart from any app" | Gone | Back in the line under "Your first prompt goes here" |
+| Fill: "Copy (2 blanks)" said how many were still empty | "Copy prompt" | "Copy (2 blanks left)" while some are empty |
+| (new) | "Empty, it's 5" above the field | "Left empty, it's 5" |
+| Greeting and the sort button at big text | Cut off with "…" | Wrap to a second line |
+| Library search hint at narrow widths | "Search 117 ready-made promp" | "Search 117 prompts" |
+| What's new fitted on the screen | (my own fix update) nine lines pushed "Got it" off it | Six lines; "Got it" in view |
+
+Also fixed and shipped on 2026-12-11 (commit 347921f): words cut off on Android chips and buttons, and the app badges
+growing with big text.
+
+### Still open, for Inigo to decide
+
+- **The + button sits over the copy button of a card** when the list is at rest (before, it sat over the card's
+  text). Moving it, or hiding it while scrolling, changes how Home works, so it waits for Inigo.
+- **Copy from a prompt with blanks takes more taps** when you want to stop partway: one blank at a time means tapping
+  the last step, then Copy. Return on the keyboard moves to the next blank, so filling all of them takes no more taps
+  than before.
+- **The library shows its ten category tiles before the first prompt**, so a ready-made prompt is a scroll or a tap
+  further away. The category chips under the search do the same job as the tiles.
+- **A prompt at night** fills the screen with its paper colour, which is brighter than the old dark screen.
+
+### Inigo's picks: what was taken and where it shows
+
+| Pick (from round 1) | Where it shows |
+| --- | --- |
+| Colour blocks (14 of 24) | Every prompt card on its folder's paper; the read view of a prompt; the library's category tiles; Profile's number tiles |
+| Made imagery, no photos (14) | The note from the icon on the empty Home and the Copied sticker; no photos anywhere |
+| Big, heavy headlines (13) | "Your prompts", a prompt's title, "Fill the blanks", the Profile numbers, in Bricolage Grotesque |
+| Pills, ink as the main button (13) | Filter and Open in chips; "Fill the blanks", "Next blank" and "Write a prompt" in ink by day |
+| Light and dark, warm card colours (15 / 10) | Paper ground by day, ink by night; butter, coral, lime, sky, lilac and rose papers |
+| Playful, never childish (20) | The tilted stack, the Copied sticker, the greeting and the voice ("Your first prompt goes here") |
+| A hero on top of Home (7) | The pinned stack |
+| Highlighted words (4) | Blanks shown as marks in cards, the read view and the preview |
+| Inigo's later answer: "Use my accent colour" | The + button, copy buttons and the chosen chip at night follow Settings > Accent colour (checked with amber) |
+
+Watered down from the board, and why:
+
+- **Blanks are a flat mark, not a slanted marker stroke, and empty blanks are underlined, not dashed.** Android can't
+  slant the background of a word inside running text, and it has no dashed underline. A drawn stroke would need
+  every line of a prompt measured by hand. This is the main place the signature is weaker than the board.
+- **The marker swipe** runs under the field as you type, not across the word in the preview.
+- **Copied is a sticker, not the "Paste it in" panel**, so a copy never needs a second tap to close something.
+- **The companion is not on the welcome screens**; they show the app icon, which is the same note.
+- **The accent picker stayed** although the picks said card colours do its job. Inigo's answer on 2026-12-11 ("Use
+  my accent colour") keeps it.
+
+Not checked: a real phone, TalkBack, the swipe by finger, Android below 10, and the loading and error states.

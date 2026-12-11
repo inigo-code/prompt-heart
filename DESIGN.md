@@ -44,21 +44,26 @@ note come from the icon.
 
 ## The parts
 
-- **Home:** a greeting line with the sync, profile and settings buttons; a big "Your prompts" title; the search pill;
-  filter chips; the Open row of AI apps; the pinned stack; then the list.
+- **Home:** the app icon and a greeting line with the sync, profile and settings buttons; a big "Your prompts" title;
+  the search pill; filter chips; the Open in row, where each AI app is a chip with its badge and its name; the pinned
+  stack; then the list.
 - **The pinned stack:** up to three pinned prompts as a tilted stack, like the cards in the icon. Swipe the top card
   sideways to send it to the back. Tap it to open it, or tap its round button to copy. With more than three pinned,
-  the stack still shuffles through all of them.
+  the stack still shuffles through all of them. "Pinned" carries the count, since only the top card shows in full.
 - **Prompt cards:** paper colour from the folder, a title in Bricolage, two or three lines of the prompt with its blanks
   shown as marks, and a round ink copy button.
 - **A prompt (read view):** the whole screen takes the folder's paper. The main button says "Fill the blanks" when
   the prompt has blanks, and "Copy prompt" when it doesn't. The edit view keeps the plain background.
 - **Fill the blanks:** one blank at a time, with a step bar you can tap to jump between blanks, a big field, and a
-  preview on the prompt's paper that fills in as you type. "Copy as is" and "Next blank" sit under it; on the last
-  blank, Next becomes "Copy prompt".
+  preview on the prompt's paper that fills in as you type. Above the field, "Left empty, it's 5" (or "it stays a
+  blank"). "Copy as is" and "Next blank" sit under it; on the last blank, Next becomes "Copy prompt", or "Copy (2
+  blanks left)" while some are still empty.
 - **Copied:** a mint "Copied!" sticker with the note, tilted, popping in over the screen. Other messages keep the
   plain toast.
-- **Empty Home:** the note, "Your first prompt goes here", a primary "Write a prompt" button and "Browse the library".
+- **Empty Home:** the note, "Your first prompt goes here", a line that also says you can share text in from any
+  app, a primary "Write a prompt" button and "Browse the library".
+- **Profile:** copies on the wide accent tile (with how many prompts, and how many have blanks), then active days in
+  the last year and the most days in a row on paper tiles.
 
 ## The companion
 
@@ -82,3 +87,8 @@ Short and friendly, a little playful, no tech words. "Good morning", "Your promp
 
 Day and night, at 100% and the largest text size, with the demo data (`store/graphics/source/seed.mjs`). Proof
 shots go next to the board as `design/fresh/a-built*.png`.
+
+Then the rule from Inigo's Playbook, section 3: put the screen before and after the change side by side and go down
+everything it had (each element and action, empty, long and many, day and night, big text). Anything lost, harder to
+read, smaller to tap or less clear is fixed first, or the change is dropped. The first audit is in
+`design/README.md`, "Audit (2026-12-12)".

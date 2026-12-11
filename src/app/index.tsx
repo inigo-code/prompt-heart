@@ -9,6 +9,7 @@ import { Text, TextInput } from '@/components/AppText';
 import { ActionSheet } from '@/components/ActionSheet';
 import { AppBadge } from '@/components/AppBadge';
 import { Avatar } from '@/components/Avatar';
+import { AppMark } from '@/components/BrandTitle';
 import { Chip } from '@/components/Chip';
 import { PinnedStack } from '@/components/PinnedStack';
 import { PromptCard } from '@/components/PromptCard';
@@ -256,9 +257,12 @@ export default function HomeScreen() {
           </View>
         )}
         <View style={[styles.titleRow, selecting && styles.hidden]}>
-          <Text style={[styles.greeting, { color: theme.textMuted }]} numberOfLines={1}>
-            {greeting(profile.displayName)}
-          </Text>
+          <View style={styles.greetingRow}>
+            <AppMark size={26} />
+            <Text style={[styles.greeting, { color: theme.textMuted }]} numberOfLines={2}>
+              {greeting(profile.displayName)}
+            </Text>
+          </View>
           <View style={styles.headerActions}>
             <Pressable
               onPress={() => sync(false)}
@@ -387,16 +391,14 @@ export default function HomeScreen() {
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.aiBar}>
                 <Text style={[styles.aiBarLabel, { color: theme.text }]}>Open in</Text>
                 {aiApps.map((app) => (
-                  <Tap
+                  <Chip
                     key={app.key}
-                    scale={0.9}
-                    onPress={() => openAiApp(app).catch(() => toast(`Couldn't open ${app.label}`))}
-                    accessibilityRole="button"
+                    theme={theme}
+                    label={app.label}
+                    leading={<AppBadge app={app} size={26} />}
                     accessibilityLabel={`Open ${app.label}`}
-                    hitSlop={4}
-                  >
-                    <AppBadge app={app} size={40} />
-                  </Tap>
+                    onPress={() => openAiApp(app).catch(() => toast(`Couldn't open ${app.label}`))}
+                  />
                 ))}
                 </ScrollView>
               </View>
@@ -503,7 +505,7 @@ export default function HomeScreen() {
               <Text style={[styles.emptyText, { color: theme.textMuted }]}>
                 {query || filter.kind !== 'all'
                   ? 'Try a different search or filter.'
-                  : 'Save one that worked, then copy it in one tap whenever you need it.'}
+                  : 'Write one that worked, or share text to Prompt Heart from any app. Then copy it in one tap whenever you need it.'}
               </Text>
               {(query || filter.kind !== 'all') && (
                 <Pressable
@@ -681,7 +683,7 @@ function ToolButton({ theme, icon, label, accessibilityLabel, active, disabled, 
     >
       <Ionicons name={icon} size={16} color={color} />
       {label && (
-        <Text style={[styles.toolbarText, { color }]} numberOfLines={1}>
+        <Text style={[styles.toolbarText, { color }]} numberOfLines={shrink ? 2 : 1}>
           {label}
         </Text>
       )}
@@ -713,6 +715,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   top: { paddingHorizontal: 20, gap: 14 },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  greetingRow: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 10 },
   greeting: { flex: 1, minWidth: 0, fontSize: font.body - 1, fontWeight: '500' },
   bigTitle: { fontFamily: fonts.head, fontSize: font.display, lineHeight: 38, fontWeight: '800', letterSpacing: -0.9, marginTop: -10 },
   chipDot: { width: 10, height: 10, borderRadius: 5, marginLeft: 7 },
@@ -720,7 +723,7 @@ const styles = StyleSheet.create({
   iconBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, height: 48, borderRadius: 24 },
   searchInput: { flex: 1, fontSize: font.body, height: '100%' },
-  aiBar: { gap: 10, paddingHorizontal: 20, paddingTop: 10, alignItems: 'center' },
+  aiBar: { gap: 8, paddingHorizontal: 20, paddingTop: 10, alignItems: 'center' },
   chips: { gap: 8, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 6 },
   toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 20, paddingVertical: 6 },
   hidden: { display: 'none' },

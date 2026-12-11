@@ -103,8 +103,13 @@ export function PinnedStack({ prompts, folderFor, theme, haptics, onOpen, onCopy
   return (
     <View style={styles.wrap}>
       <View style={styles.head}>
-        <Text accessibilityRole="header" style={[styles.label, { color: theme.text }]}>
-          Pinned
+        {/* The count says how many cards sit under the top one, since the stack shows only the top card in full. */}
+        <Text
+          accessibilityRole="header"
+          accessibilityLabel={many ? `Pinned, ${ordered.length} prompts` : 'Pinned'}
+          style={[styles.label, { color: theme.text }]}
+        >
+          Pinned{many && <Text style={{ color: theme.textMuted }}>{`  ${ordered.length}`}</Text>}
         </Text>
         {many && (
           <Pressable

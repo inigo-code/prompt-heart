@@ -81,7 +81,7 @@ export default function LibraryScreen() {
           <TextInput
             value={query}
             onChangeText={setQuery}
-            placeholder={`Search ${LIBRARY_PROMPTS.length} ready-made prompts`}
+            placeholder={`Search ${LIBRARY_PROMPTS.length} prompts`}
             placeholderTextColor={theme.textMuted}
             style={[styles.searchInput, { color: theme.text }]}
             returnKeyType="search"

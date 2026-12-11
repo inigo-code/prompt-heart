@@ -115,7 +115,7 @@ export function FillTemplateSheet({ prompt, variables, initialValues, verb = 'Co
         <View style={styles.labelRow}>
           <Text style={[styles.label, { color: theme.text }]}>{blankLabel(name)}</Text>
           <Text style={[styles.hint, { color: theme.textMuted }]} numberOfLines={1}>
-            {defaults[name] ? `Empty, it's ${defaults[name]}` : 'Empty, it stays a blank'}
+            {defaults[name] ? `Left empty, it's ${defaults[name]}` : 'Left empty, it stays a blank'}
           </Text>
         </View>
         <View>
@@ -161,7 +161,9 @@ export function FillTemplateSheet({ prompt, variables, initialValues, verb = 'Co
           accessibilityLabel={last ? `${verb} the filled prompt${remaining > 0 ? `, ${remaining} ${remaining === 1 ? 'blank' : 'blanks'} left` : ''}` : 'Next blank'}
         >
           <Text style={[styles.btnText, { color: theme.primaryText }]} numberOfLines={1}>
-            {last ? (actionLabel ?? `${verb} prompt`) : 'Next blank'}
+            {last
+              ? (actionLabel ?? (remaining > 0 ? `${verb} (${remaining} ${remaining === 1 ? 'blank' : 'blanks'} left)` : `${verb} prompt`))
+              : 'Next blank'}
           </Text>
           {!last && <Ionicons name="arrow-forward" size={18} color={theme.primaryText} />}
         </Tap>

@@ -22,14 +22,14 @@ export function InsightsSection({ theme }: { theme: Theme }) {
     <>
       {/* Big numbers on blocks (DESIGN.md). The copies are yours, so they're mint; the rest sit on paper. */}
       <View style={styles.tiles} accessibilityRole="summary">
-        <View style={[styles.tile, styles.wide, { backgroundColor: theme.accent }]} accessible accessibilityLabel={`${plural(data.copies, 'copy', 'copies')}, ${plural(data.prompts, 'prompt')}`}>
+        <View style={[styles.tile, styles.wide, { backgroundColor: theme.accent }]} accessible accessibilityLabel={`${plural(data.copies, 'copy', 'copies')}, ${plural(data.prompts, 'prompt')}, ${data.templates.toLocaleString()} with blanks to fill`}>
           <Text style={[styles.num, { color: theme.accentText }]}>{data.copies.toLocaleString()}</Text>
           <View style={styles.tileFoot}>
             <Text style={[styles.tileLabel, { color: theme.accentText }]}>{data.copies === 1 ? 'copy' : 'copies'}</Text>
-            <Text style={[styles.tileSide, { color: theme.accentText }]}>{plural(data.prompts, 'prompt')}</Text>
+            <Text style={[styles.tileSide, { color: theme.accentText }]}>{`${plural(data.prompts, 'prompt')}, ${data.templates.toLocaleString()} with blanks`}</Text>
           </View>
         </View>
-        <Tile theme={theme} paper={PAPER.butter} value={data.activeDays} label={data.activeDays === 1 ? 'active day this year' : 'active days this year'} />
+        <Tile theme={theme} paper={PAPER.butter} value={data.activeDays} label={data.activeDays === 1 ? 'active day in the last year' : 'active days in the last year'} />
         {data.longestStreak >= 2 ? (
           <Tile theme={theme} paper={PAPER.coral} value={data.longestStreak} label="most days in a row" />
         ) : (
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
   half: { flexGrow: 1, flexBasis: '45%' },
   num: { fontFamily: fonts.head, fontSize: 60, lineHeight: 62, fontWeight: '800', letterSpacing: -2 },
   numSmall: { fontSize: 42, lineHeight: 46, letterSpacing: -1.2 },
-  tileFoot: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 },
+  tileFoot: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', columnGap: 10 },
   tileLabel: { fontSize: font.body - 1, fontWeight: '700' },
   tileSide: { fontSize: font.footnote, fontWeight: '600', opacity: 0.75 },
 });
