@@ -3,27 +3,36 @@ import { useColorScheme } from 'react-native';
 import { useSettings } from '@/settings/SettingsProvider';
 import type { AccentKey } from '@/settings/SettingsProvider';
 
+// Ink and paper come from the app icon (a mint note on ink). See DESIGN.md for what each token is for.
+const INK = '#111418';
+
 const light = {
   dark: false,
-  bg: '#F6F4EF',
+  bg: '#F4F3EE',
   card: '#FFFFFF',
   elevated: '#FFFFFF',
-  text: '#1C1A17',
+  text: INK,
   // Secondary text, 4.5:1 or better on bg, card and chip (WCAG AA).
-  textMuted: '#6B655F',
-  border: '#E5E0D7',
+  textMuted: '#5E6168',
+  border: '#E2E0D8',
   accent: '#3DB48A',
   /** The accent as text or a small icon; readable on cards and backgrounds. */
   accentInk: '#18714F',
-  accentText: '#1C1A17',
+  accentText: INK,
   accentSoft: '#D9F1E6',
-  chip: '#ECE8E0',
-  chipActive: '#1C1A17',
+  /** The one main button on a screen (and the + button), and its text. */
+  primary: INK,
+  primaryText: '#7FD8B4',
+  /** A filled blank's marker stroke on plain surfaces, and the text on it. */
+  mark: '#BFEBD8',
+  markInk: INK,
+  chip: '#EAE8E1',
+  chipActive: INK,
   chipActiveText: '#FFFFFF',
   danger: '#C23A3A',
-  toast: '#1C1A17',
+  toast: INK,
   toastText: '#FFFFFF',
-  overlay: 'rgba(0,0,0,0.35)',
+  overlay: 'rgba(17,20,24,0.4)',
   // Premium (planned, not shown yet): a champagne gold of its own, apart from every accent, so it reads the
   // same whichever accent someone picks. premiumInk is text on premium; premiumSoft is a card wash.
   premium: '#C9A24A',
@@ -33,22 +42,26 @@ const light = {
 
 const dark: typeof light = {
   dark: true,
-  bg: '#121110',
-  card: '#1C1B19',
-  elevated: '#232220',
-  text: '#F2EFEA',
-  textMuted: '#9C968E',
-  border: '#2D2A26',
+  bg: INK,
+  card: '#1C2026',
+  elevated: '#23282F',
+  text: '#F2F3F4',
+  textMuted: '#9AA0A8',
+  border: '#2A3038',
   accent: '#7FD8B4',
   accentInk: '#7FD8B4',
-  accentText: '#111418',
-  accentSoft: '#2A3D34',
-  chip: '#272522',
-  chipActive: '#F2EFEA',
-  chipActiveText: '#121110',
+  accentText: INK,
+  accentSoft: '#22382F',
+  primary: '#7FD8B4',
+  primaryText: INK,
+  mark: '#7FD8B4',
+  markInk: INK,
+  chip: '#23282F',
+  chipActive: '#7FD8B4',
+  chipActiveText: INK,
   danger: '#F06A6A',
-  toast: '#F2EFEA',
-  toastText: '#121110',
+  toast: '#F2F3F4',
+  toastText: INK,
   overlay: 'rgba(0,0,0,0.55)',
   premium: '#E9C97C',
   premiumInk: '#1A1206',
@@ -89,7 +102,15 @@ export const font = {
   title: 22,
   title2: 26,
   largeTitle: 30,
+  /** The big Home title. */
+  display: 34,
 } as const;
+
+/**
+ * The two typefaces, loaded in the root layout. Figtree is the default for all text (AppText sets it), so screens
+ * only set fontWeight; titles, card titles and big numbers add `fontFamily: fonts.head` (700 or 800).
+ */
+export const fonts = { head: 'Bricolage', body: 'Figtree' } as const;
 
 /** Elevation, as boxShadow strings in a warm tint that matches the backgrounds. */
 export const shadow = {
@@ -118,7 +139,35 @@ const INK_ON_LIGHT: Record<AccentKey, string> = { mint: '#18714F', amber: '#8F5E
 export function buildTheme(isDark: boolean, accent: AccentKey): Theme {
   const base = isDark ? dark : light;
   const [a, aText, aSoft] = ACCENTS[accent][isDark ? 'dark' : 'light'];
-  return { ...base, accent: a, accentInk: isDark ? a : INK_ON_LIGHT[accent], accentText: aText, accentSoft: aSoft };
+  const themed = { ...base, accent: a, accentInk: isDark ? a : INK_ON_LIGHT[accent], accentText: aText, accentSoft: aSoft };
+  // At night the accent itself is the main button, the chosen chip and the marker; by day they stay ink.
+  if (isDark) return { ...themed, primary: a, primaryText: aText, chipActive: a, chipActiveText: aText, mark: a, markInk: aText };
+  return { ...themed, primaryText: ACCENTS[accent].dark[0] };
+}
+
+export { PAPER, paperFor } from '@/lib/paper';
+
+/** The theme for things drawn on paper (a prompt's read view, a coloured card): ink on colour, day or night. */
+export function paperTheme(base: Theme, paper: string): Theme {
+  return {
+    ...base,
+    dark: false,
+    bg: paper,
+    card: 'rgba(255,255,255,0.55)',
+    elevated: '#FFFFFF',
+    text: INK,
+    textMuted: 'rgba(17,20,24,0.7)',
+    border: 'rgba(17,20,24,0.12)',
+    accentInk: INK,
+    accentSoft: 'rgba(255,255,255,0.7)',
+    primary: INK,
+    primaryText: base.dark ? base.accent : base.primaryText,
+    mark: '#FFFFFF',
+    markInk: INK,
+    chip: 'rgba(255,255,255,0.6)',
+    chipActive: INK,
+    chipActiveText: '#FFFFFF',
+  };
 }
 
 export function useTheme(): Theme {

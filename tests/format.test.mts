@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-const { applyFormat, stripMarkdown } = await import('@/lib/format');
+const { applyFormat, previewParts, previewText, stripMarkdown } = await import('@/lib/format');
 const { createUndo } = await import('@/lib/undo');
 
 let n = 0;
@@ -75,5 +75,24 @@ eq(v.record({ body: '' }, 0), false, 'an unchanged value is not a step');
 eq(v.canUndo(), false, 'still nothing to undo');
 eq(v.record({ body: 'a' }, 0), true, 'record reports a new step');
 eq(v.record({ body: 'ab' }, 10), false, 'and a merged one');
+
+// Card previews keep blanks apart, so they can be drawn as marks.
+eq(
+  previewParts('Write {{number|5}} posts about **{{topic}}** for {{ audience }}.'),
+  [
+    { text: 'Write ' },
+    { text: '5', blank: 'filled' },
+    { text: ' posts about ' },
+    { text: 'topic', blank: 'empty' },
+    { text: ' for ' },
+    { text: 'audience', blank: 'empty' },
+    { text: '.' },
+  ],
+  'preview parts mark filled and empty blanks',
+);
+eq(previewParts('# Role\n- one\n- two'), [{ text: 'one two' }], 'preview parts drop headings and list markers');
+eq(previewParts('Plain words only'), [{ text: 'Plain words only' }], 'preview parts without blanks');
+const sample = 'Hi {{name}}, use {{tone|friendly}} words.\n\n- point';
+eq(previewParts(sample).map((p) => (p.blank === 'empty' ? `[${p.text}]` : p.text)).join(''), previewText(sample), 'preview parts read like previewText');
 
 console.log(`format + undo: all ${n} cases pass`);

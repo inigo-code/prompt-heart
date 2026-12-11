@@ -1,4 +1,4 @@
-import { plainBlanks } from '@/lib/templates';
+import { PLACEHOLDER, plainBlanks } from '@/lib/templates';
 
 // Markdown formatting for the prompt editor. Prompts stay plain text (that's what gets copied, and AI
 // apps read Markdown), so formatting just inserts or removes the markers around the selection.
@@ -110,6 +110,31 @@ export function previewText(text: string): string {
     .replace(/^\s*(?:[-*]|\d+\.) /gm, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/** A piece of a card's preview: plain words, or a blank (filled by its default, or empty and shown by its name). */
+export type PreviewPart = { text: string; blank?: 'filled' | 'empty' };
+
+const MARK = /\u0001([fe])([^\u0002]*)\u0002/;
+
+/** previewText, with each blank kept apart so a card can draw it as a mark. */
+export function previewParts(text: string): PreviewPart[] {
+  const body = text.replace(/^#{1,6} .*$/gm, '');
+  const flat = stripMarkdown(body.trim() ? body : text)
+    .replace(PLACEHOLDER, (_, name: string, fallback?: string) => `\u0001${fallback ? 'f' : 'e'}${(fallback || name).trim()}\u0002`)
+    .replace(/\[([^\]\n]+)\]\([^)\n]+\)/g, '$1')
+    .replace(/^\s*(?:[-*]|\d+\.) /gm, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const parts: PreviewPart[] = [];
+  let rest = flat;
+  for (let m = MARK.exec(rest); m; m = MARK.exec(rest)) {
+    if (m.index > 0) parts.push({ text: rest.slice(0, m.index) });
+    parts.push({ text: m[2], blank: m[1] === 'f' ? 'filled' : 'empty' });
+    rest = rest.slice(m.index + m[0].length);
+  }
+  if (rest) parts.push({ text: rest });
+  return parts;
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

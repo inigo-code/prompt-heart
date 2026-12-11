@@ -6,18 +6,20 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text, TextInput } from '@/components/AppText';
 import { Chip } from '@/components/Chip';
+import { MarkedPreview } from '@/components/MarkedPreview';
 import { useToast } from '@/components/Toast';
 import { LIBRARY_CATEGORIES, LIBRARY_ID_PREFIX, LIBRARY_PROMPTS } from '@/library/prompts';
 import type { LibraryCategory, LibraryPrompt } from '@/library/prompts';
 import { extractVariables } from '@/lib/templates';
-import { font, useTheme } from '@/lib/theme';
+import { font, fonts, paperFor, paperTheme, useTheme, visibleOn } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useCopyPrompt } from '@/lib/useCopyPrompt';
 import { usePromptStore } from '@/store/PromptStore';
 import type { Prompt } from '@/store/types';
-import { previewText } from '@/lib/format';
 
 const CATEGORY: Record<string, LibraryCategory> = Object.fromEntries(LIBRARY_CATEGORIES.map((c) => [c.key, c]));
+const COUNT: Record<string, number> = {};
+for (const p of LIBRARY_PROMPTS) COUNT[p.category] = (COUNT[p.category] ?? 0) + 1;
 
 /** A library entry shaped like a prompt, for the copy flow (fill-in sheet, clipboard). It isn't stored. */
 const asPrompt = (p: LibraryPrompt): Prompt => ({
@@ -74,7 +76,7 @@ export default function LibraryScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: theme.bg }]}>
       <View style={styles.top}>
-        <View style={[styles.search, { backgroundColor: theme.chip }]}>
+        <View style={[styles.search, { backgroundColor: theme.card }]}>
           <Ionicons name="search" size={18} color={theme.textMuted} />
           <TextInput
             value={query}
@@ -101,6 +103,7 @@ export default function LibraryScreen() {
               key={c.key}
               label={c.label}
               active={category === c.key}
+              leading={<View style={[styles.chipDot, { backgroundColor: visibleOn(c.color, category === c.key ? theme.chipActive : theme.card) }]} />}
               theme={theme}
               accessibilityLabel={`Show ${c.label} prompts`}
               onPress={() => setCategory(category === c.key ? null : c.key)}
@@ -115,10 +118,42 @@ export default function LibraryScreen() {
         contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + 32 }]}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
-          <Text style={[styles.intro, { color: theme.textMuted }]}>
-            Tap <Text style={{ fontWeight: '800', color: theme.text }}>Copy</Text> to use one now, or{' '}
-            <Text style={{ fontWeight: '800', color: theme.text }}>Save</Text> it to your prompts to edit and keep it.
-          </Text>
+          <View style={styles.head}>
+            <Text style={[styles.intro, { color: theme.textMuted }]}>
+              Prompts that work. <Text style={{ fontWeight: '800', color: theme.text }}>Copy</Text> one now, or{' '}
+              <Text style={{ fontWeight: '800', color: theme.text }}>Save</Text> it to make it yours.
+            </Text>
+            {/* Browsing from the top: each kind as a block of its paper, the same colours your own cards use. */}
+            {!category && !query.trim() && (
+              <>
+                <View style={styles.bento}>
+                  {LIBRARY_CATEGORIES.map((c) => {
+                    const tt = paperTheme(theme, paperFor(c.color));
+                    return (
+                    <Pressable
+                      key={c.key}
+                      onPress={() => setCategory(c.key)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Show ${c.label} prompts, ${COUNT[c.key] ?? 0}`}
+                      style={({ pressed }) => [styles.tile, { backgroundColor: paperFor(c.color), transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+                    >
+                      <Ionicons name={c.icon as keyof typeof Ionicons.glyphMap} size={26} color={tt.text} />
+                      <View>
+                        <Text style={[styles.tileTitle, { color: tt.text }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
+                          {c.label}
+                        </Text>
+                        <Text style={[styles.tileCount, { color: tt.textMuted }]}>{COUNT[c.key] ?? 0} prompts</Text>
+                      </View>
+                    </Pressable>
+                    );
+                  })}
+                </View>
+                <Text accessibilityRole="header" style={[styles.section, { color: theme.text }]}>
+                  Every prompt
+                </Text>
+              </>
+            )}
+          </View>
         }
         renderItem={({ item }) => (
           <LibraryCard
@@ -161,6 +196,9 @@ const LibraryCard = memo(function LibraryCard({
 }) {
   const category = CATEGORY[item.category];
   const blanks = extractVariables(item.body).length;
+  // Each library prompt sits on its kind's paper, like your own cards (DESIGN.md).
+  const paper = paperFor(category.color);
+  const t = paperTheme(theme, paper);
 
   return (
     <Pressable
@@ -168,17 +206,19 @@ const LibraryCard = memo(function LibraryCard({
       accessibilityHint={expanded ? 'Shows less of the prompt' : 'Shows the whole prompt'}
       style={({ pressed }) => [
         styles.card,
-        { backgroundColor: theme.card, borderColor: theme.border, transform: [{ scale: pressed ? 0.985 : 1 }] },
+        { backgroundColor: paper, transform: [{ scale: pressed ? 0.985 : 1 }] },
       ]}
     >
-      <Text style={[styles.title, { color: theme.text }]}>{item.title}</Text>
-      <Text style={[styles.metaText, { color: theme.textMuted }]}>
+      <Text style={[styles.title, { color: t.text }]}>{item.title}</Text>
+      <Text style={[styles.metaText, { color: t.textMuted }]}>
         {category.label}
         {blanks > 0 ? `  ·  ${blanks} ${blanks === 1 ? 'blank' : 'blanks'} to fill` : ''}
       </Text>
-      <Text style={[styles.body, { color: theme.textMuted }]} numberOfLines={expanded ? undefined : 3}>
-        {expanded ? item.body : previewText(item.body)}
-      </Text>
+      {expanded ? (
+        <Text style={[styles.body, { color: t.text }]}>{item.body}</Text>
+      ) : (
+        <MarkedPreview body={item.body} theme={t} lines={3} style={[styles.body, { color: t.textMuted }]} />
+      )}
       <View style={styles.actions}>
         <Pressable
           onPress={() => onCopy(item)}
@@ -186,10 +226,10 @@ const LibraryCard = memo(function LibraryCard({
           accessibilityLabel={`Copy ${item.title}`}
           hitSlop={{ top: 4, bottom: 4 }}
           // Tonal, not gold: a hundred gold buttons down the page would shout over the prompts themselves.
-          style={({ pressed }) => [styles.btn, { backgroundColor: theme.chip, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+          style={({ pressed }) => [styles.btn, { backgroundColor: t.chip, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
         >
-          <Ionicons name="copy-outline" size={15} color={theme.text} />
-          <Text style={[styles.btnText, { color: theme.text }]}>Copy</Text>
+          <Ionicons name="copy-outline" size={15} color={t.text} />
+          <Text style={[styles.btnText, { color: t.text }]}>Copy</Text>
         </Pressable>
         <Pressable
           onPress={() => onSave(item)}
@@ -201,11 +241,11 @@ const LibraryCard = memo(function LibraryCard({
           style={({ pressed }) => [
             styles.btn,
             styles.btnOutline,
-            { borderColor: theme.border, transform: [{ scale: pressed ? 0.97 : 1 }] },
+            { borderColor: t.border, transform: [{ scale: pressed ? 0.97 : 1 }] },
           ]}
         >
-          <Ionicons name={saved ? 'checkmark-circle' : 'bookmark-outline'} size={15} color={saved ? theme.textMuted : theme.text} />
-          <Text style={[styles.btnText, { color: saved ? theme.textMuted : theme.text }]}>{saved ? 'Saved' : 'Save'}</Text>
+          <Ionicons name={saved ? 'checkmark-circle' : 'bookmark-outline'} size={15} color={saved ? t.textMuted : t.text} />
+          <Text style={[styles.btnText, { color: saved ? t.textMuted : t.text }]}>{saved ? 'Saved' : 'Save'}</Text>
         </Pressable>
       </View>
     </Pressable>
@@ -214,19 +254,26 @@ const LibraryCard = memo(function LibraryCard({
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  top: { paddingHorizontal: 16, paddingTop: 10 },
+  top: { paddingHorizontal: 20, paddingTop: 10 },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, height: 48, borderRadius: 24 },
   searchInput: { flex: 1, fontSize: font.body, height: '100%' },
-  chips: { gap: 8, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 6 },
-  list: { paddingHorizontal: 16, paddingTop: 6, gap: 12 },
-  intro: { fontSize: font.body, lineHeight: 22, marginBottom: 2 },
-  card: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, padding: 16, gap: 8 },
+  chips: { gap: 8, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 6 },
+  chipDot: { width: 10, height: 10, borderRadius: 5, marginLeft: 7 },
+  list: { paddingHorizontal: 20, paddingTop: 6, gap: 10 },
+  head: { gap: 14, marginBottom: 2 },
+  intro: { fontSize: font.body, lineHeight: 22 },
+  bento: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  tile: { flexGrow: 1, flexBasis: '40%', minHeight: 112, borderRadius: 24, padding: 14, justifyContent: 'space-between', gap: 10 },
+  tileTitle: { fontFamily: fonts.head, fontSize: font.headline - 1, lineHeight: 21, fontWeight: '800', letterSpacing: -0.4 },
+  tileCount: { fontSize: font.caption, fontWeight: '600', marginTop: 2 },
+  section: { fontFamily: fonts.head, fontSize: font.title, fontWeight: '800', letterSpacing: -0.4, marginTop: 8 },
+  card: { borderRadius: 22, padding: 18, gap: 8 },
   metaText: { fontSize: font.footnote, fontWeight: '500', marginTop: -4 },
-  title: { fontSize: font.headline, fontWeight: '700', letterSpacing: -0.2 },
+  title: { fontFamily: fonts.head, fontSize: font.headline, lineHeight: 23, fontWeight: '800', letterSpacing: -0.2 },
   body: { fontSize: font.body, lineHeight: 22 },
   actions: { flexDirection: 'row', gap: 10, marginTop: 4 },
   btn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 40, paddingHorizontal: 18, borderRadius: 20 },
-  btnOutline: { borderWidth: 1, backgroundColor: 'transparent' },
+  btnOutline: { borderWidth: 1.5, backgroundColor: 'transparent' },
   btnText: { fontSize: font.body, fontWeight: '700' },
   empty: { alignItems: 'center', gap: 10, paddingTop: 60, paddingHorizontal: 32 },
   emptyText: { fontSize: font.body, textAlign: 'center', lineHeight: 22 },

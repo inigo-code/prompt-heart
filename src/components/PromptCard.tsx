@@ -7,10 +7,11 @@ import { Tap } from '@/components/Tap';
 import { Text } from '@/components/AppText';
 import { AppBadge } from '@/components/AppBadge';
 import { ImageThumb } from '@/components/ImageThumb';
+import { MarkedPreview } from '@/components/MarkedPreview';
 import type { AiApp } from '@/lib/ai';
-import { formatStamp, previewText } from '@/lib/format';
+import { formatStamp } from '@/lib/format';
 import { extractVariables } from '@/lib/templates';
-import { font } from '@/lib/theme';
+import { font, fonts, paperFor, paperTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import type { Folder, Prompt } from '@/store/types';
 
@@ -46,6 +47,9 @@ export const PromptCard = memo(function PromptCard({
   onLongPress,
 }: Props) {
   const grid = variant === 'grid';
+  // A prompt in a folder is a card of that folder's paper, ink on colour by day and by night (DESIGN.md).
+  const paper = folder ? paperFor(folder.color) : null;
+  const t = paper ? paperTheme(theme, paper) : theme;
   const vars = extractVariables(prompt.body).length;
   const extraImages = prompt.images.length - 1;
   // The Card preview setting is 2, 4 or 6: cards show one, two or three lines of the prompt.
@@ -70,9 +74,9 @@ export const PromptCard = memo(function PromptCard({
   const actions = selecting ? (
     <View
       accessibilityLabel={selected ? 'Selected' : 'Not selected'}
-      style={[styles.check, { borderColor: selected ? theme.accent : theme.textMuted, backgroundColor: selected ? theme.accent : 'transparent' }]}
+      style={[styles.check, { borderColor: selected ? t.primary : t.textMuted, backgroundColor: selected ? t.primary : 'transparent' }]}
     >
-      {selected && <Ionicons name="checkmark" size={18} color={theme.accentText} />}
+      {selected && <Ionicons name="checkmark" size={18} color={t.primaryText} />}
     </View>
   ) : (
     <View style={styles.actions}>
@@ -87,14 +91,14 @@ export const PromptCard = memo(function PromptCard({
         hitSlop={6}
         accessibilityRole="button"
         accessibilityLabel={`Copy ${prompt.title || 'prompt'}`}
-        style={[styles.copyBtn, { backgroundColor: copied ? theme.accent : theme.chip }]}
+        style={[styles.copyBtn, { backgroundColor: copied ? theme.accent : t.primary }]}
       >
         {copied ? (
           <Animated.View entering={ZoomIn.duration(140)}>
             <Ionicons name="checkmark" size={20} color={theme.accentText} />
           </Animated.View>
         ) : (
-          <Ionicons name="copy-outline" size={18} color={theme.text} />
+          <Ionicons name="copy" size={18} color={t.primaryText} />
         )}
       </Tap>
     </View>
@@ -109,9 +113,10 @@ export const PromptCard = memo(function PromptCard({
         styles.card,
         grid && styles.gridCard,
         {
-          backgroundColor: selected ? theme.accentSoft : theme.card,
-          borderColor: selected ? theme.accent : theme.border,
-          borderWidth: selected ? 2 : StyleSheet.hairlineWidth,
+          backgroundColor: paper ?? (selected ? theme.accentSoft : theme.card),
+          borderColor: selected ? t.text : theme.border,
+          // Colour does the separating; only a plain card at night needs a hairline.
+          borderWidth: selected ? 2.5 : paper || !theme.dark ? 0 : StyleSheet.hairlineWidth,
           transform: [{ scale: pressed ? 0.985 : 1 }],
         },
       ]}
@@ -141,17 +146,15 @@ export const PromptCard = memo(function PromptCard({
 
         <View style={styles.text}>
           <View style={styles.titleRow}>
-            {prompt.pinned && <Ionicons name="pin" size={14} color={theme.accentInk} style={styles.pin} />}
-            <Text style={[styles.title, { color: theme.text }]}>
+            {prompt.pinned && <Ionicons name="pin" size={14} color={t.accentInk} style={styles.pin} />}
+            <Text style={[styles.title, { color: t.text }]}>
               {prompt.title || 'Untitled'}
             </Text>
           </View>
           {!!prompt.body && (
-            <Text style={[styles.body, { color: theme.textMuted }]} numberOfLines={lines}>
-              {previewText(prompt.body)}
-            </Text>
+            <MarkedPreview body={prompt.body} theme={t} lines={lines} style={[styles.body, { color: t.textMuted }]} />
           )}
-          <Text style={[styles.metaText, { color: theme.textMuted }]} numberOfLines={grid ? 2 : 1}>
+          <Text style={[styles.metaText, { color: t.textMuted }]} numberOfLines={grid ? 2 : 1}>
             {[folder?.name, vars > 0 ? `${vars} ${vars === 1 ? 'blank' : 'blanks'}` : null, stamp].filter(Boolean).join('  ·  ')}
           </Text>
         </View>
@@ -164,7 +167,7 @@ export const PromptCard = memo(function PromptCard({
 });
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, paddingVertical: 14, paddingLeft: 16, paddingRight: 12, gap: 8, overflow: 'hidden' },
+  card: { borderRadius: 22, paddingVertical: 15, paddingLeft: 18, paddingRight: 14, gap: 8, overflow: 'hidden' },
   gridCard: { flex: 1, maxWidth: '48.5%' },
   gridImage: { width: '100%', height: 128 },
   gridActions: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 'auto' },
@@ -176,7 +179,7 @@ const styles = StyleSheet.create({
   // Centred on the title's first line (lineHeight 24).
   pin: { marginTop: 5 },
   metaText: { fontSize: font.footnote, fontWeight: '500', marginTop: 2 },
-  title: { flex: 1, fontSize: font.headline, lineHeight: 24, fontWeight: '700', letterSpacing: -0.2 },
+  title: { flex: 1, fontFamily: fonts.head, fontSize: font.headline, lineHeight: 24, fontWeight: '800', letterSpacing: -0.2 },
   body: { fontSize: font.body, lineHeight: 22 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   copyBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },

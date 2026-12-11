@@ -25,8 +25,8 @@ export function Chip({ label, active, leading, variant = 'filter', theme, onPres
       onPress={onPress}
       onLongPress={onLongPress}
       delayLongPress={350}
-      // 34 tall on screen, 48 under the finger.
-      hitSlop={{ top: 7, bottom: 7 }}
+      // 36 tall on screen, 48 under the finger.
+      hitSlop={{ top: 6, bottom: 6 }}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={action ? undefined : { selected: !!active }}
@@ -34,7 +34,7 @@ export function Chip({ label, active, leading, variant = 'filter', theme, onPres
         styles.chip,
         action
           ? { backgroundColor: 'transparent', borderWidth: 1, borderColor: `${theme.textMuted}66` }
-          : { backgroundColor: active ? theme.chipActive : theme.chip },
+          : { backgroundColor: active ? theme.chipActive : theme.card },
         leading ? styles.withLeading : null,
         pressed && { opacity: 0.75 },
       ]}
@@ -51,9 +51,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     paddingHorizontal: 16,
-    height: 34,
-    borderRadius: 17,
+    height: 36,
+    borderRadius: 18,
   },
   withLeading: { paddingLeft: 5 },
-  label: { fontSize: font.body, fontWeight: '600' },
+  label: { fontSize: font.body - 1, fontWeight: '600' },
 });

@@ -1,13 +1,14 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { memo, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 
 import { Text } from '@/components/AppText';
+import { MarkedPreview } from '@/components/MarkedPreview';
 import { Tap } from '@/components/Tap';
-import { previewText } from '@/lib/format';
 import { extractVariables } from '@/lib/templates';
-import { font, visibleOn } from '@/lib/theme';
+import { font, fonts, paperFor, paperTheme, visibleOn } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import type { Folder, Prompt } from '@/store/types';
 
@@ -18,17 +19,17 @@ type Props = {
   onOpen: (prompt: Prompt) => void;
   onCopy: (prompt: Prompt) => void;
   onLongPress: (prompt: Prompt) => void;
-  /** The only pinned prompt: the card spans the screen instead of leaving a gap beside it. */
-  wide?: boolean;
+  style?: StyleProp<ViewStyle>;
 };
 
-export const PINNED_CARD_WIDTH = 240;
-
 /**
- * A pinned prompt on the home shelf: a bigger, warmer card than the list's, so the few prompts used every day
- * sit apart from the rest, the way pinned notes do in the big notes apps.
+ * The top card of the pinned stack on Home: the prompt on its folder's paper, bigger than a list card, with its own
+ * copy button.
  */
-export const PinnedCard = memo(function PinnedCard({ prompt, folder, theme, onOpen, onCopy, onLongPress, wide = false }: Props) {
+export const PinnedCard = memo(function PinnedCard({ prompt, folder, theme, onOpen, onCopy, onLongPress, style }: Props) {
+  // No folder, no paper: the plain card colour, like the list.
+  const paper = folder ? paperFor(folder.color) : theme.card;
+  const t = folder ? paperTheme(theme, paper) : theme;
   const vars = extractVariables(prompt.body).length;
   const [copied, setCopied] = useState(false);
   const tick = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -42,37 +43,35 @@ export const PinnedCard = memo(function PinnedCard({ prompt, folder, theme, onOp
     if (tick.current) clearTimeout(tick.current);
     tick.current = setTimeout(() => setCopied(false), 1200);
   };
+  const meta = [
+    vars > 0 ? `${vars} ${vars === 1 ? 'blank' : 'blanks'}` : null,
+    prompt.copyCount > 0 ? `Copied ${prompt.copyCount === 1 ? 'once' : `${prompt.copyCount} times`}` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <Pressable
       onPress={() => onOpen(prompt)}
       onLongPress={() => onLongPress(prompt)}
       delayLongPress={300}
-      style={({ pressed }) => [
-        styles.card,
-        wide && styles.wide,
-        { backgroundColor: theme.accentSoft, borderColor: theme.border, transform: [{ scale: pressed ? 0.98 : 1 }] },
-      ]}
+      style={({ pressed }) => [styles.card, { backgroundColor: paper, borderColor: t.border, borderWidth: folder || !theme.dark ? 0 : StyleSheet.hairlineWidth, transform: [{ scale: pressed ? 0.985 : 1 }] }, style]}
     >
       {folder && (
-        <View style={styles.top}>
-          <View style={[styles.dot, { backgroundColor: visibleOn(folder.color, theme.accentSoft) }]} />
-          <Text style={[styles.kicker, { color: theme.accentInk }]} numberOfLines={1}>
+        <View style={[styles.tag, { backgroundColor: t.card }]}>
+          <View style={[styles.dot, { backgroundColor: visibleOn(folder.color, paper) }]} />
+          <Text style={[styles.tagText, { color: t.text }]} numberOfLines={1}>
             {folder.name}
           </Text>
         </View>
       )}
-      <Text style={[styles.title, { color: theme.text }]} numberOfLines={2}>
+      <Text style={[styles.title, { color: t.text }]} numberOfLines={2}>
         {prompt.title || 'Untitled'}
       </Text>
-      {!!prompt.body && (
-        <Text style={[styles.body, { color: theme.textMuted }]} numberOfLines={2}>
-          {previewText(prompt.body)}
-        </Text>
-      )}
+      {!!prompt.body && <MarkedPreview body={prompt.body} theme={t} lines={2} style={[styles.body, { color: t.textMuted }]} />}
       <View style={styles.foot}>
-        <Text style={[styles.meta, { color: theme.textMuted }]} numberOfLines={1}>
-          {vars > 0 ? `${vars} ${vars === 1 ? 'blank' : 'blanks'}` : prompt.copyCount > 0 ? `Copied ${prompt.copyCount === 1 ? 'once' : `${prompt.copyCount} times`}` : ''}
+        <Text style={[styles.meta, { color: t.textMuted }]} numberOfLines={1}>
+          {meta}
         </Text>
         <Tap
           scale={0.9}
@@ -80,14 +79,14 @@ export const PinnedCard = memo(function PinnedCard({ prompt, folder, theme, onOp
           hitSlop={6}
           accessibilityRole="button"
           accessibilityLabel={`Copy ${prompt.title || 'prompt'}`}
-          style={[styles.copyBtn, { backgroundColor: copied ? theme.accent : theme.card }]}
+          style={[styles.copyBtn, { backgroundColor: copied ? theme.accent : t.primary }]}
         >
           {copied ? (
             <Animated.View entering={ZoomIn.duration(140)}>
-              <Ionicons name="checkmark" size={20} color={theme.accentText} />
+              <Ionicons name="checkmark" size={22} color={theme.accentText} />
             </Animated.View>
           ) : (
-            <Ionicons name="copy-outline" size={18} color={theme.text} />
+            <Ionicons name="copy" size={19} color={t.primaryText} />
           )}
         </Tap>
       </View>
@@ -96,23 +95,13 @@ export const PinnedCard = memo(function PinnedCard({ prompt, folder, theme, onOp
 });
 
 const styles = StyleSheet.create({
-  card: {
-    width: PINNED_CARD_WIDTH,
-    minHeight: 168,
-    borderRadius: 20,
-    borderWidth: StyleSheet.hairlineWidth,
-    paddingTop: 14,
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-    gap: 6,
-  },
-  wide: { width: 'auto', minHeight: 0 },
-  top: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  kicker: { flexShrink: 1, fontSize: font.caption, fontWeight: '700' },
+  card: { borderRadius: 26, paddingTop: 16, paddingHorizontal: 18, paddingBottom: 14, gap: 8, minHeight: 176 },
+  tag: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 6, height: 26, paddingHorizontal: 10, borderRadius: 13, maxWidth: '80%' },
+  tagText: { flexShrink: 1, fontSize: font.caption, fontWeight: '700' },
   dot: { width: 8, height: 8, borderRadius: 4 },
-  title: { fontSize: font.headline, lineHeight: 23, fontWeight: '800', letterSpacing: -0.3 },
-  body: { fontSize: font.footnote, lineHeight: 20 },
-  foot: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 'auto', paddingTop: 4 },
+  title: { fontFamily: fonts.head, fontSize: font.title, lineHeight: 26, fontWeight: '800', letterSpacing: -0.3 },
+  body: { fontSize: font.footnote, lineHeight: 21 },
+  foot: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 'auto', paddingTop: 2 },
   meta: { flex: 1, fontSize: font.caption, fontWeight: '600' },
-  copyBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  copyBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

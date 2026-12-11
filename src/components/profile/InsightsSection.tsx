@@ -6,7 +6,7 @@ import { Text } from '@/components/AppText';
 import { AppBadge } from '@/components/AppBadge';
 import { Row, Section } from '@/components/SettingsUI';
 import { aiApp } from '@/lib/ai';
-import { font } from '@/lib/theme';
+import { PAPER, font, fonts, paperTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useInsights } from '@/profile/useInsights';
 
@@ -20,13 +20,22 @@ export function InsightsSection({ theme }: { theme: Theme }) {
 
   return (
     <>
-      <Section theme={theme} title="Your prompts">
-        <Row theme={theme} label="Prompts" value={data.prompts.toLocaleString()} />
-        <Row theme={theme} label="Times copied" value={data.copies.toLocaleString()} />
-        <Row theme={theme} label="With blanks to fill" value={data.templates.toLocaleString()} />
-        <Row theme={theme} label="Active days in the last year" value={data.activeDays.toLocaleString()} last={data.longestStreak < 2} />
-        {data.longestStreak >= 2 && <Row theme={theme} label="Most days in a row" value={plural(data.longestStreak, 'day')} last />}
-      </Section>
+      {/* Big numbers on blocks (DESIGN.md). The copies are yours, so they're mint; the rest sit on paper. */}
+      <View style={styles.tiles} accessibilityRole="summary">
+        <View style={[styles.tile, styles.wide, { backgroundColor: theme.accent }]} accessible accessibilityLabel={`${plural(data.copies, 'copy', 'copies')}, ${plural(data.prompts, 'prompt')}`}>
+          <Text style={[styles.num, { color: theme.accentText }]}>{data.copies.toLocaleString()}</Text>
+          <View style={styles.tileFoot}>
+            <Text style={[styles.tileLabel, { color: theme.accentText }]}>{data.copies === 1 ? 'copy' : 'copies'}</Text>
+            <Text style={[styles.tileSide, { color: theme.accentText }]}>{plural(data.prompts, 'prompt')}</Text>
+          </View>
+        </View>
+        <Tile theme={theme} paper={PAPER.butter} value={data.activeDays} label={data.activeDays === 1 ? 'active day this year' : 'active days this year'} />
+        {data.longestStreak >= 2 ? (
+          <Tile theme={theme} paper={PAPER.coral} value={data.longestStreak} label="most days in a row" />
+        ) : (
+          <Tile theme={theme} paper={PAPER.coral} value={data.templates} label={data.templates === 1 ? 'prompt with blanks' : 'prompts with blanks'} />
+        )}
+      </View>
 
       <Section theme={theme} title="Copied most">
         {data.topFour.length ? (
@@ -78,6 +87,16 @@ export function InsightsSection({ theme }: { theme: Theme }) {
   );
 }
 
+function Tile({ theme, paper, value, label }: { theme: Theme; paper: string; value: number; label: string }) {
+  const t = paperTheme(theme, paper);
+  return (
+    <View style={[styles.tile, styles.half, { backgroundColor: paper }]} accessible accessibilityLabel={`${value.toLocaleString()} ${label}`}>
+      <Text style={[styles.num, styles.numSmall, { color: t.text }]}>{value.toLocaleString()}</Text>
+      <Text style={[styles.tileLabel, { color: t.text }]}>{label}</Text>
+    </View>
+  );
+}
+
 function Bar({ theme, label, value, max, leading }: { theme: Theme; label: string; value: number; max: number; leading?: ReactNode }) {
   return (
     <View style={styles.bar} accessible accessibilityLabel={`${label}: ${value}`}>
@@ -101,6 +120,15 @@ const styles = StyleSheet.create({
   barHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   barLabel: { flex: 1, fontSize: font.body, fontWeight: '600' },
   barValue: { fontSize: font.body, fontVariant: ['tabular-nums'] },
-  track: { height: 6, borderRadius: 3, overflow: 'hidden' },
-  fill: { height: '100%', borderRadius: 3 },
+  track: { height: 10, borderRadius: 5, overflow: 'hidden' },
+  fill: { height: '100%', borderRadius: 5 },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  tile: { borderRadius: 26, padding: 18, gap: 4 },
+  wide: { width: '100%' },
+  half: { flexGrow: 1, flexBasis: '45%' },
+  num: { fontFamily: fonts.head, fontSize: 60, lineHeight: 62, fontWeight: '800', letterSpacing: -2 },
+  numSmall: { fontSize: 42, lineHeight: 46, letterSpacing: -1.2 },
+  tileFoot: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 },
+  tileLabel: { fontSize: font.body - 1, fontWeight: '700' },
+  tileSide: { fontSize: font.footnote, fontWeight: '600', opacity: 0.75 },
 });

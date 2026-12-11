@@ -92,4 +92,38 @@ The six decisions:
 Screens drawn in `fresh/a.html`: Home by day and by night, a prompt, Fill the blanks, Copied, Library, Profile and the
 empty Home. Demo prompts are from `store/graphics/source/seed.mjs`.
 
-Waiting for Inigo: build it, or change something first?
+Inigo said: build it.
+
+## Round 1 (2026-12-11): built
+
+The rules are in `../DESIGN.md`. Proof shots, from the phone-sized web preview with the demo prompts:
+`fresh/a-built.png` (day), `fresh/a-built-2.png` (night) and `fresh/a-built-3.png` (a 317-wide phone, standing in for
+large text).
+
+What was built:
+
+- Tokens in `src/lib/theme.ts`, with the folder papers in `src/lib/paper.ts` (each folder colour maps to the nearest of
+  eight papers; greys go to stone). Bricolage Grotesque for heads and Figtree for the rest, loaded at start.
+- Home: a greeting, a big "Your prompts", Open in stickers, the pinned stack (swipe or tap Shuffle, with a haptic tick),
+  prompt cards on their folder's paper with marked blanks, and an empty Home with the note and two buttons.
+- A prompt: the read view sits on its folder's paper, with one big button, "Fill the blanks" (or "Copy prompt").
+- Fill the blanks: one blank at a time, steps you can tap, a mint stroke as you type, and a live preview of what you'll
+  copy.
+- Copied: a sticker with the note and a tilted "Copied!" pill.
+- Library: a bento of the ten categories on their papers, then every prompt on its category's paper.
+- Profile: the numbers in big tiles (copies, active days, most days in a row).
+
+Where the build differs from `fresh/a.html`:
+
+- "Copied" is a sticker toast, not a full "Paste it in" sheet, so a copy never needs an extra tap.
+- The library keeps its category chips above the bento, so a category is still one tap away after you scroll.
+- The accent picker stays. It now colours the + button, the copy buttons and the chosen chip at night; folder papers
+  never change with it.
+- Blanks are a flat mint mark, not a skewed marker, and empty blanks are underlined, not dashed. Both read better at
+  small sizes and on every paper.
+- The note shows on Copied and on the empty Home, not yet in onboarding.
+
+Not checked: a real phone (the local debug build stops at the Windows path limit), TalkBack, the shuffle swipe by finger
+(the Shuffle button was tested), and Android below 10, which gets only the regular weight of each font.
+
+Waiting for Inigo: ship it, or change something first?

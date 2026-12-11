@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/AppText';
-import { font } from '@/lib/theme';
+import { font, fonts } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 
 type Block =
@@ -51,13 +51,20 @@ function inline(text: string, theme: Theme): ReactNode[] {
     if (part.startsWith('**')) out.push(<Text key={key} style={styles.bold}>{part.slice(2, -2)}</Text>);
     else if (part.startsWith('`')) out.push(<Text key={key} style={styles.mono}>{part.slice(1, -1)}</Text>);
     else if (part.startsWith('{{')) {
-      // A blank reads as a highlighted word, the way a form shows a field: "tone" or "tone: friendly".
+      // A blank with a default sits on a marker stroke showing that default; one still to fill is underlined
+      // (DESIGN.md, "the marker swipe").
       const [name, def] = part.slice(2, -2).split('|');
-      const label = def ? `${name.trim()}: ${def.trim()}` : name.trim();
+      const label = def?.trim() ? `${name.trim()}: ${def.trim()}` : name.trim();
       out.push(
-        <Text key={key} accessibilityLabel={`Blank: ${label}`} style={[styles.variable, { color: theme.accentInk, backgroundColor: theme.accentSoft }]}>
-          {`\u00A0${label}\u00A0`}
-        </Text>,
+        def?.trim() ? (
+          <Text key={key} accessibilityLabel={`Blank: ${label}`} style={[styles.variable, { color: theme.markInk, backgroundColor: theme.mark }]}>
+            {`\u00A0${def.trim()}\u00A0`}
+          </Text>
+        ) : (
+          <Text key={key} accessibilityLabel={`Blank: ${label}`} style={[styles.variable, styles.empty, { color: theme.text }]}>
+            {name.trim()}
+          </Text>
+        ),
       );
     }
     else out.push(<Text key={key} style={styles.italic}>{part.slice(1, -1)}</Text>);
@@ -102,8 +109,8 @@ export function PromptText({ body, theme }: { body: string; theme: Theme }) {
 
 const styles = StyleSheet.create({
   wrap: { paddingVertical: 8, minHeight: 120 },
-  p: { fontSize: font.headline, lineHeight: 24 },
-  h: { fontSize: font.title, lineHeight: 28, fontWeight: '800', marginTop: 4 },
+  p: { fontSize: font.headline, lineHeight: 27 },
+  h: { fontFamily: fonts.head, fontSize: font.title, lineHeight: 28, fontWeight: '800', marginTop: 4 },
   gap: { height: 12 },
   item: { flexDirection: 'row', gap: 8, paddingLeft: 4 },
   marker: { minWidth: 16, textAlign: 'right' },
@@ -114,4 +121,5 @@ const styles = StyleSheet.create({
   italic: { fontStyle: 'italic' },
   mono: { fontFamily: 'monospace', fontSize: font.body },
   variable: { fontWeight: '700' },
+  empty: { textDecorationLine: 'underline' },
 });

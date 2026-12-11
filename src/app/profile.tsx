@@ -17,7 +17,7 @@ import { useToast } from '@/components/Toast';
 import { shownError } from '@/lib/errors';
 import { deleteLocalImage } from '@/lib/images';
 import type { Theme } from '@/lib/theme';
-import { font, useTheme } from '@/lib/theme';
+import { font, fonts, useTheme } from '@/lib/theme';
 import { useForgetAllBlanks } from '@/lib/useCopyPrompt';
 import { useActivity } from '@/profile/ActivityProvider';
 import { BIO_MAX, useProfile } from '@/profile/ProfileProvider';
@@ -379,7 +379,7 @@ function SaveButton({ theme, label, disabled, busy, onPress }: { theme: Theme; l
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 24 },
+  content: { padding: 20, gap: 24 },
   hero: { alignItems: 'center', gap: 6, paddingTop: 8 },
   camera: {
     position: 'absolute',
@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  hello: { fontSize: font.title, fontWeight: '800', marginTop: 8 },
+  hello: { fontFamily: fonts.head, fontSize: font.largeTitle, lineHeight: 36, fontWeight: '800', letterSpacing: -0.6, marginTop: 8 },
   email: { fontSize: font.body },
   cardBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 40, paddingHorizontal: 16, borderRadius: 20, marginTop: 8 },
   cardBtnText: { fontSize: font.body, fontWeight: '700' },

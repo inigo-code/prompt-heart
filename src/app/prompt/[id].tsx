@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ComponentProps, ComponentRef, ReactNode } from 'react';
 import { ActivityIndicator, Keyboard, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -20,7 +21,7 @@ import { applyFormat, formatStamp } from '@/lib/format';
 import type { FormatKind, Selection } from '@/lib/format';
 import { deleteLocalImage, imagesSupported, pickImages } from '@/lib/images';
 import { estimateTokens, extractVariables } from '@/lib/templates';
-import { font, shadow, useTheme, visibleOn } from '@/lib/theme';
+import { font, fonts, paperFor, paperTheme, shadow, useTheme, visibleOn } from '@/lib/theme';
 import { createUndo, textChange } from '@/lib/undo';
 import type { UndoKind } from '@/lib/undo';
 import { useEnabledAiApps, useLaunchApp, useVisibleFolders } from '@/lib/useAiApps';
@@ -284,27 +285,35 @@ function PromptEditor() {
     );
   }
 
+  // Read view: the whole screen takes the folder's paper, ink on colour (DESIGN.md). Editing keeps the plain ground.
+  const paper = !editing && folder ? paperFor(folder.color) : null;
+  const ui = paper ? paperTheme(theme, paper) : theme;
+
   return (
-    <KeyboardSafe style={{ backgroundColor: theme.bg }} onKeyboardShown={followCaret}>
+    <KeyboardSafe style={{ backgroundColor: ui.bg }} onKeyboardShown={followCaret}>
+      {paper && <StatusBar style="dark" />}
       <Stack.Screen
         options={{
+          headerStyle: { backgroundColor: ui.bg },
+          headerTintColor: ui.text,
+          contentStyle: { backgroundColor: ui.bg },
           headerRight: () => (
             <View style={styles.headerActions}>
               <Pressable style={styles.headerBtn} accessibilityLabel={draft.pinned ? 'Unpin' : 'Pin'} onPress={() => change({ pinned: !draft.pinned })}>
-                <Ionicons name={draft.pinned ? 'pin' : 'pin-outline'} size={22} color={draft.pinned ? theme.accentInk : theme.text} />
+                <Ionicons name={draft.pinned ? 'pin' : 'pin-outline'} size={22} color={draft.pinned ? ui.accentInk : ui.text} />
               </Pressable>
               <Pressable style={styles.headerBtn} accessibilityLabel="More" disabled={!id} onPress={() => setMenuOpen(true)}>
-                <Ionicons name="ellipsis-horizontal" size={22} color={id ? theme.text : theme.textMuted} />
+                <Ionicons name="ellipsis-horizontal" size={22} color={id ? ui.text : ui.textMuted} />
               </Pressable>
               <Pressable
                 hitSlop={8}
                 onPress={editing ? finishEditing : startEditing}
                 accessibilityRole="button"
                 accessibilityLabel={editing ? 'Done editing' : 'Edit prompt'}
-                style={({ pressed }) => [styles.editBtn, { backgroundColor: editing ? theme.accent : theme.chip, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+                style={({ pressed }) => [styles.editBtn, { backgroundColor: editing ? ui.accent : ui.chip, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
               >
-                {!editing && <Ionicons name="create-outline" size={16} color={theme.text} />}
-                <Text style={[styles.editText, { color: editing ? theme.accentText : theme.text }]}>{editing ? 'Done' : 'Edit'}</Text>
+                {!editing && <Ionicons name="create-outline" size={16} color={ui.text} />}
+                <Text style={[styles.editText, { color: editing ? ui.accentText : ui.text }]}>{editing ? 'Done' : 'Edit'}</Text>
               </Pressable>
             </View>
           ),
@@ -313,7 +322,7 @@ function PromptEditor() {
 
       {editing && (
         <FormatBar
-          theme={theme}
+          theme={ui}
           canUndo={undoable.canUndo}
           canRedo={undoable.canRedo}
           onUndo={() => stepBack(undo.undo())}
@@ -333,32 +342,32 @@ function PromptEditor() {
             value={draft.title}
             onChangeText={(title) => type({ title: title.replace(/\n/g, ' ') })}
             placeholder="Title"
-            placeholderTextColor={theme.textMuted}
+            placeholderTextColor={ui.textMuted}
             multiline
             scrollEnabled={false}
             submitBehavior="blurAndSubmit"
-            style={[styles.title, { color: theme.text }]}
+            style={[styles.title, { color: ui.text }]}
             autoFocus={params.id === 'new'}
           />
         ) : (
-          <Text selectable accessibilityRole="header" style={[styles.title, { color: draft.title ? theme.text : theme.textMuted }]}>
+          <Text selectable accessibilityRole="header" style={[styles.title, { color: draft.title ? ui.text : ui.textMuted }]}>
             {draft.title || 'Untitled'}
           </Text>
         )}
 
         {editing && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={[styles.row, styles.bleedContent]}>
-            <Chip label="No category" theme={theme} active={draft.folderId === null} onPress={() => change({ folderId: null })} />
+            <Chip label="No category" theme={ui} active={draft.folderId === null} onPress={() => change({ folderId: null })} />
             {folders.map((f) => (
               <Chip
                 key={f.id}
                 label={f.name}
-                theme={theme}
+                theme={ui}
                 active={draft.folderId === f.id}
                 onPress={() => change({ folderId: f.id })}
               />
             ))}
-            <Chip label="+ New category" variant="action" theme={theme} onPress={() => router.push({ pathname: '/categories', params: { new: '1' } })} />
+            <Chip label="+ New category" variant="action" theme={ui} onPress={() => router.push({ pathname: '/categories', params: { new: '1' } })} />
           </ScrollView>
         )}
 
@@ -370,26 +379,26 @@ function PromptEditor() {
             accessibilityLabel={`Copy and open in ${launchApp.label}`}
             style={({ pressed }) => [
               styles.launch,
-              { backgroundColor: theme.card, borderColor: theme.border, opacity: !prompt ? 0.5 : pressed ? 0.75 : 1 },
+              { backgroundColor: ui.card, borderColor: ui.border, opacity: !prompt ? 0.5 : pressed ? 0.75 : 1 },
             ]}
           >
             <AppBadge app={launchApp} size={28} />
             <View style={{ flex: 1 }}>
-              <Text style={[styles.launchTitle, { color: theme.text }]}>Copy & open in {launchApp.label}</Text>
-              <Text style={[styles.launchSub, { color: theme.textMuted }]}>
+              <Text style={[styles.launchTitle, { color: ui.text }]}>Copy & open in {launchApp.label}</Text>
+              <Text style={[styles.launchSub, { color: ui.textMuted }]}>
                 {launchApp.prefills ? 'Opens with this prompt already typed in.' : 'Opens the app; just paste.'}
               </Text>
             </View>
-            <Ionicons name="arrow-forward" size={18} color={theme.text} />
+            <Ionicons name="arrow-forward" size={18} color={ui.text} />
           </Pressable>
         )}
 
         {(editing || draft.tags.length > 0 || folder) && (
           <View style={[styles.row, styles.wrap]}>
             {!editing && folder && (
-              <View style={[styles.tag, styles.category, { backgroundColor: theme.card, borderColor: theme.border }]}>
-                <View style={[styles.categoryDot, { backgroundColor: visibleOn(folder.color, theme.card) }]} />
-                <Text style={[styles.folderName, { color: theme.text }]}>{folder.name}</Text>
+              <View style={[styles.tag, styles.category, { backgroundColor: ui.card, borderColor: ui.border }]}>
+                <View style={[styles.categoryDot, { backgroundColor: visibleOn(folder.color, ui.card) }]} />
+                <Text style={[styles.folderName, { color: ui.text }]}>{folder.name}</Text>
               </View>
             )}
             {draft.tags.map((t) => (
@@ -399,10 +408,10 @@ function PromptEditor() {
                 onPress={() => change({ tags: draft.tags.filter((x) => x !== t) })}
                 accessibilityLabel={editing ? `Remove tag ${t}` : `Tag ${t}`}
                 hitSlop={{ top: 10, bottom: 10 }}
-                style={[styles.tag, { backgroundColor: theme.chip }]}
+                style={[styles.tag, { backgroundColor: ui.chip }]}
               >
-                <Text style={{ color: theme.textMuted, fontSize: font.footnote, fontWeight: '600' }}>#{t}</Text>
-                {editing && <Ionicons name="close" size={13} color={theme.textMuted} />}
+                <Text style={{ color: ui.textMuted, fontSize: font.footnote, fontWeight: '600' }}>#{t}</Text>
+                {editing && <Ionicons name="close" size={13} color={ui.textMuted} />}
               </Pressable>
             ))}
             {editing && (
@@ -412,11 +421,11 @@ function PromptEditor() {
                 onSubmitEditing={addTag}
                 onBlur={addTag}
                 placeholder="+ tag"
-                placeholderTextColor={theme.textMuted}
+                placeholderTextColor={ui.textMuted}
                 autoCapitalize="none"
                 autoCorrect={false}
                 submitBehavior="submit"
-                style={[styles.tagInput, { color: theme.text }]}
+                style={[styles.tagInput, { color: ui.text }]}
               />
             )}
           </View>
@@ -426,7 +435,7 @@ function PromptEditor() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={[styles.row, styles.bleedContent]}>
             {images.map((img) => (
               <Pressable key={img} onPress={() => setViewing(img)} accessibilityLabel="View image">
-                <ImageThumb id={img} theme={theme} size={76} radius={12} />
+                <ImageThumb id={img} theme={ui} size={76} radius={12} />
               </Pressable>
             ))}
             {editing && imagesSupported && (
@@ -434,14 +443,14 @@ function PromptEditor() {
                 onPress={attach}
                 disabled={attaching}
                 accessibilityLabel="Attach image"
-                style={[styles.addImage, { borderColor: theme.border, backgroundColor: theme.chip }]}
+                style={[styles.addImage, { borderColor: ui.border, backgroundColor: ui.chip }]}
               >
                 {attaching ? (
-                  <ActivityIndicator color={theme.textMuted} />
+                  <ActivityIndicator color={ui.textMuted} />
                 ) : (
                   <>
-                    <Ionicons name="image-outline" size={20} color={theme.textMuted} />
-                    <Text style={[styles.addImageText, { color: theme.textMuted }]}>{images.length ? 'Add' : 'Attach image'}</Text>
+                    <Ionicons name="image-outline" size={20} color={ui.textMuted} />
+                    <Text style={[styles.addImageText, { color: ui.textMuted }]}>{images.length ? 'Add' : 'Attach image'}</Text>
                   </>
                 )}
               </Pressable>
@@ -460,72 +469,72 @@ function PromptEditor() {
               if (selection) setSelection(undefined);
             }}
             placeholder={'Write your prompt…\n\nUse {{placeholders}} for parts you fill in later, or {{tone|friendly}} to give one a default.'}
-            placeholderTextColor={theme.textMuted}
-            style={[styles.body, { color: theme.text }]}
+            placeholderTextColor={ui.textMuted}
+            style={[styles.body, { color: ui.text }]}
             multiline
             textAlignVertical="top"
             scrollEnabled={false}
           />
         ) : draft.body ? (
-          <View style={[styles.sheet, { backgroundColor: theme.card, borderColor: theme.border, boxShadow: shadow.subtle }]}>
-            <PromptText body={draft.body} theme={theme} />
+          <View style={paper ? styles.onPaper : [styles.sheet, { backgroundColor: ui.card, borderColor: ui.border, boxShadow: shadow.subtle }]}>
+            <PromptText body={draft.body} theme={ui} />
           </View>
         ) : (
-          <Text style={[styles.emptyBody, { color: theme.textMuted }]}>No text yet. Tap Edit to write this prompt.</Text>
+          <Text style={[styles.emptyBody, { color: ui.textMuted }]}>No text yet. Tap Edit to write this prompt.</Text>
         )}
 
         {prompt && !editing ? (
           // The facts about a prompt sit together in one grouped card, like an info panel, instead of loose lines.
-          <View style={[styles.details, { backgroundColor: theme.card, borderColor: theme.border }]}>
+          <View style={[styles.details, { backgroundColor: ui.card, borderColor: ui.border }]}>
             {variables.length > 0 && (
-              <DetailRow theme={theme} icon="code-slash" label="Blanks">
+              <DetailRow theme={ui} icon="code-slash" label="Blanks">
                 <View style={[styles.row, styles.wrap, styles.detailPills]}>
                   {variables.map((v) => (
-                    <View key={v} style={[styles.blank, { backgroundColor: theme.accentSoft }]}>
-                      <Text style={[styles.blankText, { color: theme.accentInk }]}>{v}</Text>
+                    <View key={v} style={[styles.blank, { backgroundColor: ui.accentSoft }]}>
+                      <Text style={[styles.blankText, { color: ui.accentInk }]}>{v}</Text>
                     </View>
                   ))}
                 </View>
               </DetailRow>
             )}
             <DetailRow
-              theme={theme}
+              theme={ui}
               icon="reader-outline"
               label="Length"
               value={`${words} words · ${draft.body.length} chars`}
             />
             {settings.showTokens && !!draft.body && (
-              <DetailRow theme={theme} icon="cube-outline" label="Tokens" value={`About ${estimateTokens(draft.body)}`} />
+              <DetailRow theme={ui} icon="cube-outline" label="Tokens" value={`About ${estimateTokens(draft.body)}`} />
             )}
             {prompt.copyCount > 0 && (
-              <DetailRow theme={theme} icon="copy-outline" label="Copied" value={prompt.copyCount === 1 ? 'Once' : `${prompt.copyCount} times`} />
+              <DetailRow theme={ui} icon="copy-outline" label="Copied" value={prompt.copyCount === 1 ? 'Once' : `${prompt.copyCount} times`} />
             )}
-            <DetailRow theme={theme} icon="time-outline" label="Created" value={formatStamp(prompt.createdAt)} last={prompt.updatedAt === prompt.createdAt} />
+            <DetailRow theme={ui} icon="time-outline" label="Created" value={formatStamp(prompt.createdAt)} last={prompt.updatedAt === prompt.createdAt} />
             {prompt.updatedAt !== prompt.createdAt && (
-              <DetailRow theme={theme} icon="create-outline" label="Edited" value={formatStamp(prompt.updatedAt)} last />
+              <DetailRow theme={ui} icon="create-outline" label="Edited" value={formatStamp(prompt.updatedAt)} last />
             )}
           </View>
         ) : (
           <>
           {variables.length > 0 && (
             <View style={[styles.row, styles.wrap]}>
-              <Ionicons name="code-slash" size={14} color={theme.textMuted} />
-              <Text style={{ color: theme.textMuted, fontSize: font.footnote }}>Filled in when you copy:</Text>
+              <Ionicons name="code-slash" size={14} color={ui.textMuted} />
+              <Text style={{ color: ui.textMuted, fontSize: font.footnote }}>Filled in when you copy:</Text>
               {variables.map((v) => (
-                <View key={v} style={[styles.tag, { backgroundColor: theme.chip }]}>
-                  <Text style={{ color: theme.text, fontSize: font.footnote }}>{v}</Text>
+                <View key={v} style={[styles.tag, { backgroundColor: ui.chip }]}>
+                  <Text style={{ color: ui.text, fontSize: font.footnote }}>{v}</Text>
                 </View>
               ))}
             </View>
           )}
 
           {prompt && (
-            <Text style={[styles.footer, { color: theme.textMuted }]}>
+            <Text style={[styles.footer, { color: ui.textMuted }]}>
               Created {formatStamp(prompt.createdAt)}
               {prompt.updatedAt !== prompt.createdAt ? ` · Edited ${formatStamp(prompt.updatedAt)}` : ''}
             </Text>
           )}
-          <Text style={[styles.footer, { color: theme.textMuted }]}>
+          <Text style={[styles.footer, { color: ui.textMuted }]}>
             {words} words · {draft.body.length} chars
             {settings.showTokens && draft.body ? ` · ~${estimateTokens(draft.body)} tokens` : ''}
             {prompt && prompt.copyCount > 0 ? ` · copied ${prompt.copyCount}×` : ''}
@@ -536,15 +545,15 @@ function PromptEditor() {
 
       {/* Copying is what a prompt is for, so it waits under the thumb rather than as a small icon up top. */}
       {prompt && !editing && (
-        <View style={[styles.dock, { paddingBottom: insets.bottom + 12, backgroundColor: theme.bg, borderTopColor: theme.border }]}>
+        <View style={[styles.dock, { paddingBottom: insets.bottom + 12, backgroundColor: ui.bg, borderTopColor: paper ? 'transparent' : ui.border }]}>
           <Pressable
             onPress={() => copy(prompt)}
             accessibilityRole="button"
-            accessibilityLabel="Copy prompt"
-            style={({ pressed }) => [styles.copyBtn, { backgroundColor: theme.accent, transform: [{ scale: pressed ? 0.98 : 1 }] }]}
+            accessibilityLabel={variables.length > 0 ? 'Fill the blanks and copy' : 'Copy prompt'}
+            style={({ pressed }) => [styles.copyBtn, { backgroundColor: ui.primary, transform: [{ scale: pressed ? 0.98 : 1 }] }]}
           >
-            <Ionicons name="copy-outline" size={20} color={theme.accentText} />
-            <Text style={[styles.copyText, { color: theme.accentText }]}>Copy prompt</Text>
+            <Ionicons name={variables.length > 0 ? 'color-wand-outline' : 'copy-outline'} size={21} color={ui.primaryText} />
+            <Text style={[styles.copyText, { color: ui.primaryText }]}>{variables.length > 0 ? 'Fill the blanks' : 'Copy prompt'}</Text>
           </Pressable>
         </View>
       )}
@@ -648,18 +657,18 @@ const styles = StyleSheet.create({
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   headerBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   dock: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
-  copyBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, height: 52, borderRadius: 26 },
+  copyBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, height: 58, borderRadius: 29 },
   copyText: { fontSize: font.headline, fontWeight: '700' },
   editBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 36, paddingHorizontal: 14, borderRadius: 18, marginLeft: 4 },
   editText: { fontSize: font.body, fontWeight: '700' },
   content: { paddingHorizontal: 20, paddingTop: 4, gap: 12 },
-  title: { fontSize: font.largeTitle, fontWeight: '800', paddingVertical: 6, letterSpacing: -0.5 },
+  title: { fontFamily: fonts.head, fontSize: font.display, lineHeight: 39, fontWeight: '800', paddingVertical: 6, letterSpacing: -0.8 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   wrap: { flexWrap: 'wrap' },
   // Sideways rows (categories, images) scroll to the screen's edges instead of being cut off at the margin.
   bleed: { marginHorizontal: -20 },
   bleedContent: { paddingHorizontal: 20 },
-  tag: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, height: 28, borderRadius: 14 },
+  tag: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 11, height: 30, borderRadius: 15 },
   tagInput: { minWidth: 80, fontSize: font.body, height: 28, paddingVertical: 0 },
   launch: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth },
   launchTitle: { fontSize: font.body, fontWeight: '700' },
@@ -679,7 +688,9 @@ const styles = StyleSheet.create({
   folderName: { fontSize: font.footnote, fontWeight: '600' },
   category: { borderWidth: StyleSheet.hairlineWidth, gap: 7 },
   categoryDot: { width: 8, height: 8, borderRadius: 4 },
-  sheet: { borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 18, paddingVertical: 10, marginTop: 4 },
+  sheet: { borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 18, paddingVertical: 10, marginTop: 4 },
+  // On paper the text sits straight on the colour, like a card's.
+  onPaper: { marginTop: 2 },
   details: { borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, marginTop: 8 },
   detailRow: { paddingVertical: 13, gap: 10 },
   detailHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },

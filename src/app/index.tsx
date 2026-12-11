@@ -2,16 +2,15 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack, router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, BackHandler, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, BackHandler, FlatList, Image, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text, TextInput } from '@/components/AppText';
 import { ActionSheet } from '@/components/ActionSheet';
 import { AppBadge } from '@/components/AppBadge';
 import { Avatar } from '@/components/Avatar';
-import { BrandTitle } from '@/components/BrandTitle';
 import { Chip } from '@/components/Chip';
-import { PinnedCard } from '@/components/PinnedCard';
+import { PinnedStack } from '@/components/PinnedStack';
 import { PromptCard } from '@/components/PromptCard';
 import { TagSheet } from '@/components/TagSheet';
 import { Tap } from '@/components/Tap';
@@ -19,8 +18,7 @@ import { TipCard } from '@/components/TipCard';
 import { useToast } from '@/components/Toast';
 import { aiAppForFolder } from '@/lib/ai';
 import type { AiApp } from '@/lib/ai';
-import { APP_NAME } from '@/lib/app';
-import { font, shadow, useTheme } from '@/lib/theme';
+import { font, fonts, shadow, useTheme, visibleOn } from '@/lib/theme';
 import { openAiApp } from '@/lib/launch';
 import { useEnabledAiApps, useVisibleFolders } from '@/lib/useAiApps';
 import { canShare, useCopyPrompt, useSharePrompt } from '@/lib/useCopyPrompt';
@@ -68,6 +66,16 @@ const SYNC_ICON: Record<SyncStatus, keyof typeof Ionicons.glyphMap> = {
 };
 
 const ALL: Filter = { kind: 'all' };
+// The companion: the note from the app icon (DESIGN.md).
+const NOTE = require('../../assets/brand/note.png');
+
+/** "Good morning, Maya", by the phone's clock, with the first name when there is one. */
+function greeting(name: string): string {
+  const h = new Date().getHours();
+  const part = h >= 5 && h < 12 ? 'Good morning' : h >= 12 && h < 18 ? 'Good afternoon' : 'Good evening';
+  const first = name.trim().split(/\s+/)[0];
+  return first ? `${part}, ${first}` : part;
+}
 const filterKey = (f: Filter) => (f.kind === 'folder' ? `folder:${f.id}` : f.kind === 'tag' ? `tag:${f.tag}` : f.kind);
 const sameFilter = (a: Filter, b: Filter) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -248,9 +256,9 @@ export default function HomeScreen() {
           </View>
         )}
         <View style={[styles.titleRow, selecting && styles.hidden]}>
-          <View style={styles.titleBlock}>
-            <BrandTitle theme={theme} />
-          </View>
+          <Text style={[styles.greeting, { color: theme.textMuted }]} numberOfLines={1}>
+            {greeting(profile.displayName)}
+          </Text>
           <View style={styles.headerActions}>
             <Pressable
               onPress={() => sync(false)}
@@ -280,7 +288,11 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        <View style={[styles.search, { backgroundColor: theme.chip }]}>
+        <Text accessibilityRole="header" style={[styles.bigTitle, { color: theme.text }, selecting && styles.hidden]} numberOfLines={1}>
+          Your prompts
+        </Text>
+
+        <View style={[styles.search, { backgroundColor: theme.card }]}>
           <Ionicons name="search" size={18} color={theme.textMuted} />
           <TextInput
             value={query}
@@ -327,7 +339,12 @@ export default function HomeScreen() {
           {chip('Recently copied', { kind: 'copied' })}
           {folders.map((f) => {
             const app = aiAppForFolder(f.id);
-            return chip(f.name, { kind: 'folder', id: f.id }, app ? <AppBadge app={app} size={24} /> : undefined);
+            const active = sameFilter(filter, { kind: 'folder', id: f.id });
+            return chip(
+              f.name,
+              { kind: 'folder', id: f.id },
+              app ? <AppBadge app={app} size={24} /> : <View style={[styles.chipDot, { backgroundColor: visibleOn(f.color, active ? theme.chipActive : theme.card) }]} />,
+            );
           })}
           {allTags.map((t) => chip(`#${t}`, { kind: 'tag', tag: t }))}
           <Chip
@@ -368,18 +385,18 @@ export default function HomeScreen() {
             {settings.showAiBar && aiApps.length > 0 && (
               <View>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.aiBar}>
-                <Text style={[styles.aiBarLabel, { color: theme.textMuted }]}>Open</Text>
+                <Text style={[styles.aiBarLabel, { color: theme.text }]}>Open in</Text>
                 {aiApps.map((app) => (
-                  <Pressable
+                  <Tap
                     key={app.key}
+                    scale={0.9}
                     onPress={() => openAiApp(app).catch(() => toast(`Couldn't open ${app.label}`))}
+                    accessibilityRole="button"
                     accessibilityLabel={`Open ${app.label}`}
-                    hitSlop={{ top: 7, bottom: 7 }}
-                    style={({ pressed }) => [styles.aiPill, { backgroundColor: theme.card, borderColor: theme.border, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+                    hitSlop={4}
                   >
-                    <AppBadge app={app} size={22} />
-                    <Text style={[styles.aiPillText, { color: theme.text }]}>{app.label}</Text>
-                  </Pressable>
+                    <AppBadge app={app} size={40} />
+                  </Tap>
                 ))}
                 </ScrollView>
               </View>
@@ -445,31 +462,18 @@ export default function HomeScreen() {
             </View>
 
             {shelf.length > 0 && (
-              <View style={styles.shelf}>
-                <Text accessibilityRole="header" style={[styles.sectionLabel, { color: theme.text }]}>Pinned</Text>
-                {shelf.length === 1 ? (
-                  <View style={styles.shelfOne}>
-                    <PinnedCard wide prompt={shelf[0]} folder={visibleFolder(shelf[0].folderId)} theme={theme} onOpen={openPrompt} onCopy={copy} onLongPress={setMenuFor} />
-                  </View>
-                ) : (
-                  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.shelfRow}>
-                    {shelf.map((p) => (
-                      <PinnedCard
-                        key={p.id}
-                        prompt={p}
-                        folder={visibleFolder(p.folderId)}
-                        theme={theme}
-                        onOpen={openPrompt}
-                        onCopy={copy}
-                        onLongPress={setMenuFor}
-                      />
-                    ))}
-                  </ScrollView>
-                )}
-                {listed.length > 0 && (
-                  <Text accessibilityRole="header" style={[styles.sectionLabel, styles.sectionNext, { color: theme.text }]}>All prompts</Text>
-                )}
-              </View>
+              <PinnedStack
+                prompts={shelf}
+                folderFor={visibleFolder}
+                theme={theme}
+                haptics={settings.haptics}
+                onOpen={openPrompt}
+                onCopy={copy}
+                onLongPress={setMenuFor}
+              />
+            )}
+            {shelf.length > 0 && listed.length > 0 && (
+              <Text accessibilityRole="header" style={[styles.sectionLabel, { color: theme.text }]}>All prompts</Text>
             )}
           </View>
         }
@@ -492,13 +496,14 @@ export default function HomeScreen() {
         ListEmptyComponent={
           ready && visible.length === 0 ? (
             <View style={styles.empty}>
+              {!query && filter.kind === 'all' && <Image source={NOTE} style={styles.emptyNote} accessibilityIgnoresInvertColors accessible={false} />}
               <Text style={[styles.emptyTitle, { color: theme.text }]}>
-                {query || filter.kind !== 'all' ? 'Nothing matches' : 'No prompts yet'}
+                {query || filter.kind !== 'all' ? 'Nothing matches' : 'Your first prompt goes here'}
               </Text>
               <Text style={[styles.emptyText, { color: theme.textMuted }]}>
                 {query || filter.kind !== 'all'
                   ? 'Try a different search or filter.'
-                  : 'Tap + to write one, or share text to ' + APP_NAME + ' from any app.'}
+                  : 'Save one that worked, then copy it in one tap whenever you need it.'}
               </Text>
               {(query || filter.kind !== 'all') && (
                 <Pressable
@@ -507,7 +512,7 @@ export default function HomeScreen() {
                     setFilter(ALL);
                   }}
                   accessibilityRole="button"
-                  style={({ pressed }) => [styles.emptyBtn, { backgroundColor: theme.chip, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+                  style={({ pressed }) => [styles.emptyBtn, styles.emptyGhost, { borderColor: theme.border, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
                 >
                   <Text style={[styles.emptyBtnText, { color: theme.text }]}>
                     {query && filter.kind !== 'all' ? 'Clear search and filter' : query ? 'Clear search' : 'Show all prompts'}
@@ -515,20 +520,31 @@ export default function HomeScreen() {
                 </Pressable>
               )}
               {!query && filter.kind === 'all' && (
-                <Pressable
-                  onPress={() => router.push('/library')}
-                  accessibilityRole="button"
-                  style={({ pressed }) => [styles.emptyBtn, { backgroundColor: theme.accent, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
-                >
-                  <Text style={[styles.emptyBtnText, { color: theme.accentText }]}>Browse the prompt library</Text>
-                </Pressable>
+                <>
+                  <Pressable
+                    onPress={() => router.push({ pathname: '/prompt/[id]', params: { id: 'new' } })}
+                    accessibilityRole="button"
+                    style={({ pressed }) => [styles.emptyBtn, { backgroundColor: theme.primary, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+                  >
+                    <Ionicons name="add" size={22} color={theme.primaryText} />
+                    <Text style={[styles.emptyBtnText, { color: theme.primaryText }]}>Write a prompt</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => router.push('/library')}
+                    accessibilityRole="button"
+                    style={({ pressed }) => [styles.emptyBtn, styles.emptyGhost, { borderColor: theme.border, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+                  >
+                    <Text style={[styles.emptyBtnText, { color: theme.text }]}>Browse the library</Text>
+                  </Pressable>
+                </>
               )}
             </View>
           ) : undefined
         }
       />
 
-      {!selecting && (
+      {/* The empty Home has its own "Write a prompt" button, so the + steps aside there. */}
+      {!selecting && !(ready && visible.length === 0 && !query && filter.kind === 'all') && (
       <Tap
         scale={0.92}
         accessibilityLabel="New prompt"
@@ -536,9 +552,9 @@ export default function HomeScreen() {
           const folderId = filter.kind === 'folder' ? filter.id : undefined;
           router.push({ pathname: '/prompt/[id]', params: { id: 'new', ...(folderId ? { folderId } : {}) } });
         }}
-        style={[styles.fab, { backgroundColor: theme.accent, bottom: insets.bottom + 24 }]}
+        style={[styles.fab, { backgroundColor: theme.primary, bottom: insets.bottom + 24 }]}
       >
-        <Ionicons name="add" size={28} color={theme.accentText} />
+        <Ionicons name="add" size={32} color={theme.primaryText} />
       </Tap>
       )}
 
@@ -695,18 +711,18 @@ function IconButton({ theme, icon, label, tint, onPress }: {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  top: { paddingHorizontal: 16, gap: 14 },
+  top: { paddingHorizontal: 20, gap: 14 },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  titleBlock: { flex: 1, minWidth: 0 },
+  greeting: { flex: 1, minWidth: 0, fontSize: font.body - 1, fontWeight: '500' },
+  bigTitle: { fontFamily: fonts.head, fontSize: font.display, lineHeight: 38, fontWeight: '800', letterSpacing: -0.9, marginTop: -10 },
+  chipDot: { width: 10, height: 10, borderRadius: 5, marginLeft: 7 },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 2, flexShrink: 0, marginRight: -6 },
   iconBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, height: 48, borderRadius: 24 },
   searchInput: { flex: 1, fontSize: font.body, height: '100%' },
-  aiBar: { gap: 8, paddingHorizontal: 16, paddingTop: 12, alignItems: 'center' },
-  aiPill: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 4, paddingRight: 12, height: 34, borderRadius: 17, borderWidth: StyleSheet.hairlineWidth },
-  aiPillText: { fontSize: font.footnote, fontWeight: '700' },
-  chips: { gap: 8, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 6 },
-  toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 16, paddingVertical: 6 },
+  aiBar: { gap: 10, paddingHorizontal: 20, paddingTop: 10, alignItems: 'center' },
+  chips: { gap: 8, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 6 },
+  toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 20, paddingVertical: 6 },
   hidden: { display: 'none' },
   progress: { marginHorizontal: 16, marginTop: 10, padding: 10, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, gap: 8 },
   progressRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
@@ -733,29 +749,27 @@ const styles = StyleSheet.create({
   toolbarRight: { flexDirection: 'row', alignItems: 'center', gap: 12, flexShrink: 0 },
   toolBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 32 },
   toolBtnShrink: { flexShrink: 1, minWidth: 0 },
-  aiBarLabel: { fontSize: font.footnote, fontWeight: '600', marginRight: 2 },
+  aiBarLabel: { fontSize: font.body - 1, fontWeight: '700', marginRight: 4 },
   toolbarText: { fontSize: font.footnote, fontWeight: '600', flexShrink: 1 },
-  list: { paddingHorizontal: 16, gap: 12, paddingTop: 4 },
+  list: { paddingHorizontal: 20, gap: 10, paddingTop: 4 },
   // The list's padding is for the cards; the bars in its header run edge to edge like the filters above them.
-  listTop: { marginHorizontal: -16, gap: 4 },
-  listTip: { paddingHorizontal: 16 },
-  shelf: { gap: 10, paddingBottom: 2 },
-  shelfRow: { gap: 12, paddingHorizontal: 16 },
-  shelfOne: { paddingHorizontal: 16 },
-  sectionLabel: { fontSize: font.title, fontWeight: '800', letterSpacing: -0.4, paddingHorizontal: 16 },
-  sectionNext: { marginTop: 14 },
+  listTop: { marginHorizontal: -20, gap: 4 },
+  listTip: { paddingHorizontal: 20 },
+  sectionLabel: { fontFamily: fonts.head, fontSize: font.title, fontWeight: '800', letterSpacing: -0.4, paddingHorizontal: 20, paddingBottom: 4 },
   gridRow: { gap: 12 },
-  empty: { alignItems: 'center', gap: 6, paddingTop: 64, paddingHorizontal: 32 },
-  emptyTitle: { fontSize: font.headline, fontWeight: '700' },
-  emptyText: { fontSize: font.body, textAlign: 'center', lineHeight: 22 },
-  emptyBtn: { alignItems: 'center', justifyContent: 'center', height: 44, paddingHorizontal: 20, borderRadius: 22, marginTop: 12 },
-  emptyBtnText: { fontSize: font.body, fontWeight: '700' },
+  empty: { alignItems: 'center', gap: 8, paddingTop: 40, paddingHorizontal: 12 },
+  emptyNote: { width: 150, height: 168, marginBottom: 14 },
+  emptyTitle: { fontFamily: fonts.head, fontSize: font.largeTitle - 2, lineHeight: 32, fontWeight: '800', letterSpacing: -0.6, textAlign: 'center' },
+  emptyText: { fontSize: font.body, textAlign: 'center', lineHeight: 23, paddingHorizontal: 12 },
+  emptyBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, alignSelf: 'stretch', height: 54, paddingHorizontal: 20, borderRadius: 27, marginTop: 10 },
+  emptyGhost: { borderWidth: 2 },
+  emptyBtnText: { fontSize: font.headline - 1, fontWeight: '700' },
   fab: {
     position: 'absolute',
-    right: 16,
-    width: 56,
-    height: 56,
-    borderRadius: 16,
+    right: 20,
+    width: 62,
+    height: 62,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
     boxShadow: shadow.raised,

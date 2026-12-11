@@ -28,10 +28,11 @@ export const SUPPORT_EMAIL = 'inigo@tosstheworld.org';
  * new id and its own lines, so people always see what changed. A fresh install never shows it.
  */
 export const WHATS_NEW = {
-  id: '2026-12-04-mint-chip',
+  id: '2026-12-11-colour-blocks',
   items: [
-    'The A Heart App label on the About page is in your accent colour now, mint unless you picked another',
-    'Prompt Heart has a new logo: a mint-green note on ink, so it’s easy to tell apart from Watch Heart on your phone',
-    'The app’s colour is now mint, to match the new logo. Prefer the old amber? Pick it in Settings under Accent colour',
+    'Prompt Heart has a new look: each folder has its own paper colour, so your prompts are easy to tell apart at a glance',
+    'Pinned prompts sit in a little stack on Home. Swipe the top one away, or tap Shuffle, to see the next',
+    'Fill the blanks now asks for one blank at a time and shows what you’ll copy as you type',
+    'The library opens on a set of colourful categories, and your Profile shows your numbers in big, bright tiles',
   ],
 };
