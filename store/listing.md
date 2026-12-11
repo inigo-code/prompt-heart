@@ -10,7 +10,7 @@ Prompt Heart: AI Prompt Notes
 
 ## Short description (80 max; one sentence takes no full stop, and it shouldn't repeat the feature graphic)
 
-Keep your AI prompts organised and private, with 100 ready-made ones to start
+Keep your AI prompts organised and private, with over 100 ready-made ones to start
 
 ## Full description (4000 max; short, no ALL CAPS, no lists of brand names)
 
@@ -26,7 +26,7 @@ One tap to your AI app
 • Choose which AI apps you use in Settings
 • Share a prompt to any other app from its menu
 
-Start with 100 prompts
+Start with over 100 prompts
 • Ready-made prompts for images, writing, work, coding, research, learning and careers
 • Use one as it is, or save it and make it your own
 

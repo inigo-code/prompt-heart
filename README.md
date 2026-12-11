@@ -89,7 +89,7 @@ Save them in seconds, fill in the blanks when you need them, and copy or launch 
   <tr>
     <td colspan="3" valign="top">
       <h4>Prompt library</h4>
-      100 ready-made prompts for image generation, productivity, business, marketing, writing, coding, research, learning, careers and better prompting itself. Copy one as it is, or save it to your prompts and make it your own.
+      117 ready-made prompts for image generation, productivity, business, marketing, writing, coding, research, learning, careers and better prompting itself. Copy one as it is, or save it to your prompts and make it your own.
     </td>
   </tr>
 </table>
@@ -97,7 +97,7 @@ Save them in seconds, fill in the blanks when you need them, and copy or launch 
 <br/>
 
 <p align="center">
-  <img src="docs/gallery.png" alt="Screens: home, filling in the blanks, a prompt with Copy and open in Claude, the prompt library, version history, bulk select" width="100%" />
+  <img src="docs/gallery.png" alt="Screens: home, filling in the blanks, a prompt with Copy and open in ChatGPT, the prompt library, your numbers on the profile, and the grid by night" width="100%" />
 </p>
 
 ### New in 1.8.0
