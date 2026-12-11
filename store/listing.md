@@ -10,7 +10,7 @@ Prompt Heart: AI Prompt Notes
 
 ## Short description (80 max; one sentence takes no full stop, and it shouldn't repeat the feature graphic)
 
-Keep your AI prompts organised and private, with over 100 ready-made ones to start
+Keep your AI prompts organised and private, with 117 ready-made ones to start
 
 ## Full description (4000 max; short, no ALL CAPS, no lists of brand names)
 
