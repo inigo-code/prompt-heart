@@ -92,7 +92,7 @@ export function PromptText({ body, theme }: { body: string; theme: Theme }) {
             </View>
           )}
           {b.kind === 'quote' && (
-            <View style={[styles.quote, { borderColor: theme.accent }]}>
+            <View style={[styles.quote, { borderColor: theme.accentInk }]}>
               <Text selectable style={[styles.p, { color: theme.textMuted }]}>{inline(b.text, theme)}</Text>
             </View>
           )}

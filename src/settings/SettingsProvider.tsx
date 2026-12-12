@@ -5,11 +5,16 @@ import type { ReactNode } from 'react';
 import { defaultAiApps } from '@/lib/ai';
 import { readWithRetries } from '@/lib/readRetry';
 import { SETTINGS_STORAGE_KEY } from '@/lib/storageKeys';
+import { withMintAccent } from '@/settings/accent';
+import type { AccentKey } from '@/settings/accent';
+
+export type { AccentKey } from '@/settings/accent';
+export { withMintAccent } from '@/settings/accent';
 
 const STORAGE_KEY = SETTINGS_STORAGE_KEY;
 
 export type ThemeMode = 'system' | 'light' | 'dark';
-export type AccentKey = 'mint' | 'amber' | 'blue' | 'green' | 'rose' | 'violet';
+
 export type SortKey = 'recent' | 'most-used' | 'title';
 
 export type Settings = {
@@ -59,14 +64,9 @@ export const DEFAULT_SETTINGS: Settings = {
   seenUpdate: null,
   onboarded: false,
   widgetWhileLocked: false,
-  accentVersion: 2,
+  accentVersion: 3,
 };
 
-/** Moves an accent saved under the old amber default to mint, once. Amber picked after that stays amber. */
-export function withMintAccent<T extends Partial<Pick<Settings, 'accent' | 'accentVersion'>>>(saved: T): T {
-  if ((saved.accentVersion ?? 1) >= 2) return saved;
-  return { ...saved, accent: saved.accent === 'amber' || !saved.accent ? 'mint' : saved.accent, accentVersion: 2 };
-}
 
 type SettingsContext = {
   settings: Settings;

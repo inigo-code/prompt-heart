@@ -66,7 +66,7 @@ export default function HistoryScreen() {
             accessibilityRole="button"
             accessibilityState={{ expanded }}
             accessibilityHint={expanded ? 'Hides this version' : 'Shows this version'}
-            style={[styles.card, { backgroundColor: theme.card, borderColor: expanded ? theme.accent : theme.border }]}
+            style={[styles.card, { backgroundColor: theme.card, borderColor: expanded ? theme.accentInk : theme.border }]}
           >
             <View style={styles.row}>
               <Text style={[styles.time, { color: theme.text }]}>{formatStamp(item.at)}</Text>

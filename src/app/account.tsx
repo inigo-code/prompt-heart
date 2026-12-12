@@ -184,7 +184,7 @@ function SignIn({ theme }: { theme: Theme }) {
       <Ionicons
         name={mode === 'forgot' || mode === 'reset' ? 'key-outline' : mode === 'confirm' ? 'mail-unread-outline' : 'cloud-upload-outline'}
         size={32}
-        color={theme.accent}
+        color={theme.accentInk}
       />
       <Text style={[styles.h, { color: theme.text }]}>{TITLES[mode]}</Text>
       <Text style={[styles.p, { color: theme.textMuted }]}>
@@ -250,7 +250,7 @@ function SignIn({ theme }: { theme: Theme }) {
       )}
       {needsCode && (
         <Pressable onPress={resend} disabled={resendIn > 0 || busy} accessibilityRole="button">
-          <Text style={[styles.switch, { color: resendIn > 0 ? theme.textMuted : theme.accent, fontWeight: '700' }]}>
+          <Text style={[styles.switch, { color: resendIn > 0 ? theme.textMuted : theme.accentInk, fontWeight: '700' }]}>
             {resendIn > 0 ? `Resend code in ${resendIn} s` : 'Resend code'}
           </Text>
         </Pressable>

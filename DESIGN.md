@@ -16,7 +16,8 @@ note come from the icon.
 | `bg` | Paper #F4F3EE | Ink #111418 | Screens |
 | `card` | #FFFFFF | #1C2026 | Cards with no folder, search, chips, sheets |
 | `text` | Ink #111418 | #F2F3F4 | Text |
-| `accent` | #3DB48A (mint) | #7FD8B4 (mint) | Your own things: copy, the "Copied!" sticker, your activity |
+| `accent` | #7FD8B4 (mint) | #7FD8B4 (mint) | Your own things: copy, the "Copied!" sticker, your activity, with ink on it |
+| `accentInk` | #18714F (mint) | #7FD8B4 (mint) | The accent as text, and as thin lines (switches, bars, borders), where the soft fill would be too pale |
 | `primary` / `primaryText` | Ink / mint | Mint / ink | The one main button on a screen, and the + button |
 | `mark` / `markInk` | Mint #BFEBD8 / ink | Mint / ink | A filled blank's marker stroke on plain surfaces |
 
@@ -25,6 +26,10 @@ note come from the icon.
   paper is the card. A paper card looks the same by day and by night, and its text is always ink.
 - On paper, a filled blank's marker stroke is white.
 - Mint is never a paper colour, so mint always means "the app" or "yours".
+- **The accent picker** (Settings) has four soft colours in the family of the logo's mint, each the same by day and
+  at night with ink on top: Mint #7FD8B4 (the default), Amber #F2B84B, Sky #78A6FF and Rose #F2849F. Sky and Rose are
+  a step stronger than the sky and rose papers so "yours" still stands apart. Green and Violet were dropped on
+  2026-12-12 (green was nearly mint; violet is the stock AI-app look); anyone on them moves to Mint once.
 - Purple is only lilac paper, never the accent: purple on black is what most prompt apps look like.
 - The folder's own strong colour is still used for small dots in chips and labels.
 - Screens never hold a colour of their own. They read the theme (`useTheme()`, `paperFor`, `paperTheme`).

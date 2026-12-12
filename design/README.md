@@ -196,3 +196,16 @@ Watered down from the board, and why:
   my accent colour") keeps it.
 
 Not checked: a real phone, TalkBack, the swipe by finger, Android below 10, and the loading and error states.
+
+## Accents (2026-12-12): four soft colours
+
+Inigo: some accents didn't go with the creamy palette. By day the old blue, green, rose and violet were deep colours
+with white text, loudest on the Profile tile, Settings' chosen buttons, switches and "Got it", right next to butter and
+coral paper. Now there are four, in the family of the logo's mint, the same by day and at night, with ink on top: Mint,
+Amber, Sky and Rose. Green (nearly mint) and Violet (the stock AI-app look) were dropped, and move to Mint once.
+
+Checked before and after for Mint, Sky (was Blue), Rose, Amber and Violet: Settings, Profile, Home at night and Fill the
+blanks (`Prompt Heart\design-audit-2026-12-12\acc-*.png`). Nothing lost: text on the accent is ink now (stronger than
+white on the old deep colours), and switches, bars, step bars and borders use the strong `accentInk` by day so they
+don't fade on cream. The logo stays mint for now; `logo-colours.png` in the same folder has six options beside Watch
+Heart and Kural Heart, waiting for Inigo.

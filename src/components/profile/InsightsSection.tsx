@@ -108,7 +108,7 @@ function Bar({ theme, label, value, max, leading }: { theme: Theme; label: strin
         <Text style={[styles.barValue, { color: theme.textMuted }]}>{value.toLocaleString()}</Text>
       </View>
       <View style={[styles.track, { backgroundColor: theme.chip }]}>
-        <View style={[styles.fill, { width: `${Math.max(3, Math.round((value / max) * 100))}%`, backgroundColor: theme.accent }]} />
+        <View style={[styles.fill, { width: `${Math.max(3, Math.round((value / max) * 100))}%`, backgroundColor: theme.accentInk }]} />
       </View>
     </View>
   );

@@ -81,7 +81,7 @@ export function ToggleRow({ theme, icon, leading, label, value, onChange, last }
         <Switch
           value={value}
           onValueChange={onChange}
-          trackColor={{ true: theme.accent, false: theme.dark ? '#3A3733' : '#CFC9BF' }}
+          trackColor={{ true: theme.accentInk, false: theme.dark ? '#3A3733' : '#CFC9BF' }}
           thumbColor="#ffffff"
           // React Native for Web colours the "on" knob with its own prop (it would otherwise be teal).
           {...(Platform.OS === 'web' ? ({ activeThumbColor: '#ffffff' } as object) : {})}

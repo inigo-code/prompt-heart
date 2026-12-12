@@ -123,18 +123,18 @@ type AccentSpec = { label: string; light: [string, string, string]; dark: [strin
 
 // [accent, text on accent, soft tint] for each scheme.
 // Mint is the logo's colour (the card on the app icon) and the default.
+// Four soft accents in the family of the logo's mint, each the same by day and at night, with ink on top, so any of
+// them sits with the paper colours (2026-12-12; green was too close to mint and violet is the stock AI-app look).
 export const ACCENTS: Record<AccentKey, AccentSpec> = {
-  mint: { label: 'Mint', light: ['#3DB48A', '#1C1A17', '#D9F1E6'], dark: ['#7FD8B4', '#111418', '#2A3D34'] },
-  amber: { label: 'Amber', light: ['#D99A1E', '#1C1A17', '#F7E7C4'], dark: ['#F2B84B', '#121110', '#3A2F17'] },
-  blue: { label: 'Blue', light: ['#3467D6', '#FFFFFF', '#DCE6FA'], dark: ['#7AA2FF', '#0E1424', '#1B2640'] },
-  green: { label: 'Green', light: ['#1F7F52', '#FFFFFF', '#D5EFE2'], dark: ['#52C98F', '#0C1A13', '#163327'] },
-  rose: { label: 'Rose', light: ['#C93D70', '#FFFFFF', '#F7DCE6'], dark: ['#F27CA5', '#22101A', '#3A1B28'] },
-  violet: { label: 'Violet', light: ['#6E52D9', '#FFFFFF', '#E5DFFA'], dark: ['#A693FF', '#16112B', '#29224A'] },
+  mint: { label: 'Mint', light: ['#7FD8B4', INK, '#DDF3EA'], dark: ['#7FD8B4', INK, '#2A3D34'] },
+  amber: { label: 'Amber', light: ['#F2B84B', INK, '#F9E8C4'], dark: ['#F2B84B', INK, '#3A2F17'] },
+  blue: { label: 'Sky', light: ['#78A6FF', INK, '#DFE9FC'], dark: ['#78A6FF', INK, '#1B2640'] },
+  rose: { label: 'Rose', light: ['#F2849F', INK, '#FBE1EA'], dark: ['#F2849F', INK, '#3A1B28'] },
 };
 
-// The light-theme accents as text, each 4.5:1 or better on the light backgrounds. Mint, amber, green and rose are too
-// pale on the cream ground at their fill colour.
-const INK_ON_LIGHT: Record<AccentKey, string> = { mint: '#18714F', amber: '#8F5E00', blue: '#3467D6', green: '#1E7A50', rose: '#BF3768', violet: '#6E52D9' };
+// The light-theme accents as text, and for thin lines (switches, bars, borders), each 4.5:1 or better on the light
+// backgrounds: the soft fills are too pale on the cream ground for those.
+const INK_ON_LIGHT: Record<AccentKey, string> = { mint: '#18714F', amber: '#8F5E00', blue: '#2F5FC4', rose: '#BF3768' };
 
 export function buildTheme(isDark: boolean, accent: AccentKey): Theme {
   const base = isDark ? dark : light;

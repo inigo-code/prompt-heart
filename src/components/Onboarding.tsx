@@ -74,7 +74,7 @@ function FillDemo({ theme }: { theme: Theme }) {
         placeholderTextColor={theme.textMuted}
         accessibilityLabel="Topic"
         returnKeyType="done"
-        style={[styles.input, { color: theme.text, backgroundColor: theme.card, borderColor: ready ? theme.accent : theme.border }]}
+        style={[styles.input, { color: theme.text, backgroundColor: theme.card, borderColor: ready ? theme.accentInk : theme.border }]}
       />
       <View style={[styles.preview, { backgroundColor: theme.card, borderColor: theme.border }]}>
         <Text style={[styles.previewText, { color: theme.text }]}>
@@ -121,7 +121,7 @@ function ChooseApps({ theme }: { theme: Theme }) {
               accessibilityRole="switch"
               accessibilityState={{ checked: on }}
               accessibilityLabel={app.label}
-              style={[styles.app, { backgroundColor: theme.card, borderColor: on ? theme.accent : theme.border }]}
+              style={[styles.app, { backgroundColor: theme.card, borderColor: on ? theme.accentInk : theme.border }]}
             >
               <AppBadge app={app} size={28} />
               <Text style={[styles.appText, { color: theme.text }]} numberOfLines={1}>

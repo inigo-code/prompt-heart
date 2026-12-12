@@ -106,7 +106,7 @@ export function FillTemplateSheet({ prompt, variables, initialValues, verb = 'Co
                 accessibilityRole="button"
                 accessibilityLabel={`Blank ${i + 1}: ${blankLabel(v)}${isFilled(v) ? ', filled' : ''}`}
                 accessibilityState={{ selected: i === step }}
-                style={[styles.stepBar, { backgroundColor: i === step ? theme.text : isFilled(v) ? theme.accent : theme.chip }]}
+                style={[styles.stepBar, { backgroundColor: i === step ? theme.text : isFilled(v) ? theme.accentInk : theme.chip }]}
               />
             ))}
           </View>

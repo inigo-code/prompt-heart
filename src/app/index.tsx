@@ -318,13 +318,13 @@ export default function HomeScreen() {
       {progress && progress.total > 0 && (
         <View style={[styles.progress, { backgroundColor: theme.card, borderColor: theme.border }]} accessibilityLiveRegion="polite">
           <View style={styles.progressRow}>
-            <ActivityIndicator size="small" color={theme.accent} />
+            <ActivityIndicator size="small" color={theme.accentInk} />
             <Text style={[styles.progressText, { color: theme.text }]}>
               {progress.label} · {Math.min(progress.done + 1, progress.total)} of {progress.total}
             </Text>
           </View>
           <View style={[styles.progressTrack, { backgroundColor: theme.chip }]}>
-            <View style={[styles.progressFill, { backgroundColor: theme.accent, width: `${Math.round((progress.done / progress.total) * 100)}%` }]} />
+            <View style={[styles.progressFill, { backgroundColor: theme.accentInk, width: `${Math.round((progress.done / progress.total) * 100)}%` }]} />
           </View>
         </View>
       )}
@@ -377,8 +377,8 @@ export default function HomeScreen() {
           <RefreshControl
             refreshing={pulling}
             onRefresh={() => sync(true)}
-            tintColor={theme.accent}
-            colors={[theme.accent]}
+            tintColor={theme.accentInk}
+            colors={[theme.accentInk]}
             progressBackgroundColor={theme.card}
           />
         }

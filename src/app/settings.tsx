@@ -139,7 +139,7 @@ export default function SettingsScreen() {
                   onPress={() => update({ accent: key })}
                   accessibilityLabel={`${ACCENTS[key].label} accent`}
                   accessibilityState={{ selected: active }}
-                  style={[styles.swatchRing, { borderColor: active ? color : 'transparent' }]}
+                  style={[styles.swatchRing, { borderColor: active ? theme.text : 'transparent' }]}
                 >
                   <View style={[styles.swatch, { backgroundColor: color }]}>
                     {active && <Ionicons name="checkmark" size={20} color={ACCENTS[key][theme.dark ? 'dark' : 'light'][1]} />}
