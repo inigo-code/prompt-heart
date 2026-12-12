@@ -67,8 +67,9 @@ note come from the icon.
   plain toast.
 - **Empty Home:** the note, "Your first prompt goes here", a line that also says you can share text in from any
   app, a primary "Write a prompt" button and "Browse the library".
-- **Library:** the search pill, the folder chips, the folder tiles, then every prompt. Well down the list, a raised
-  round "Back to top" button with an up arrow fades in at the bottom right. The list leaves room below the last card
+- **Library:** the search pill, the folder chips, the folder tiles, then every prompt. Well down the list, a solid
+  "Back to top" button with an up arrow fades in at the bottom right, filled like the + button on Home (ink with an
+  accent arrow by day, the accent at night). The list leaves room below the last card
   so the button never covers it. It doesn't show at the top or on a short list, such as one folder.
 - **Profile:** copies on the wide accent tile (with how many prompts, and how many have blanks), then active days in
   the last year and the most days in a row on paper tiles.

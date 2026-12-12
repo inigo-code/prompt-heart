@@ -198,9 +198,9 @@ export default function LibraryScreen() {
             accessibilityRole="button"
             accessibilityLabel="Back to top"
             onPress={() => list.current?.scrollToOffset({ offset: 0, animated: !reduced })}
-            style={[styles.toTopBtn, { backgroundColor: theme.elevated, borderColor: theme.border }]}
+            style={[styles.toTopBtn, { backgroundColor: theme.primary }]}
           >
-            <Ionicons name="arrow-up" size={24} color={theme.text} />
+            <Ionicons name="arrow-up" size={28} color={theme.primaryText} />
           </Tap>
         </Animated.View>
       )}
@@ -288,10 +288,9 @@ const styles = StyleSheet.create({
   // A quiet second button, not the ink + from Home: white by day, raised at night, the same rounded square.
   toTop: { position: 'absolute', right: 20 },
   toTopBtn: {
-    width: 52,
-    height: 52,
-    borderRadius: 18,
-    borderWidth: StyleSheet.hairlineWidth,
+    width: 56,
+    height: 56,
+    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
     boxShadow: shadow.raised,

@@ -28,8 +28,8 @@ export const SUPPORT_EMAIL = 'inigo@tosstheworld.org';
  * new id and its own lines, so people always see what changed. A fresh install never shows it.
  */
 export const WHATS_NEW = {
-  id: '2026-12-12-library-top',
+  id: '2026-12-12-library-top-2',
   items: [
-    'In the prompt library, a button at the bottom right takes you back to the top once you are well down the list',
+    'In the prompt library, the Back to top button is filled in now, like the + button, so it is easy to spot',
   ],
 };
