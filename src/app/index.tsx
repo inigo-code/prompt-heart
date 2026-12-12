@@ -333,7 +333,8 @@ export default function HomeScreen() {
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
           <Chip
             label="Library"
-            variant="action"
+            variant="feature"
+            leading={<Ionicons name="library-outline" size={18} color={theme.accentInk} />}
             theme={theme}
             accessibilityLabel="Browse the prompt library"
             onPress={() => router.push('/library')}

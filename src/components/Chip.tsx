@@ -10,8 +10,12 @@ type Props = {
   active?: boolean;
   /** Shown before the label, e.g. an AI app's badge. */
   leading?: ReactNode;
-  /** "action" chips (like "+ New category") are outlined so they don't read as filters. Only a chosen filter is filled. */
-  variant?: 'filter' | 'action';
+  /**
+   * "action" chips (like "+ New category") are outlined so they don't read as filters. Only a chosen filter is filled.
+   * "feature" is a shortcut worth spotting (the Library): a soft accent fill with an accent edge, never the solid
+   * fill of a chosen filter.
+   */
+  variant?: 'filter' | 'action' | 'feature';
   theme: Theme;
   onPress: () => void;
   onLongPress?: () => void;
@@ -19,7 +23,7 @@ type Props = {
 };
 
 export function Chip({ label, active, leading, variant = 'filter', theme, onPress, onLongPress, accessibilityLabel }: Props) {
-  const action = variant === 'action';
+  const action = variant !== 'filter';
   return (
     <Pressable
       onPress={onPress}
@@ -32,10 +36,12 @@ export function Chip({ label, active, leading, variant = 'filter', theme, onPres
       accessibilityState={action ? undefined : { selected: !!active }}
       style={({ pressed }) => [
         styles.chip,
-        action
-          ? { backgroundColor: 'transparent', borderWidth: 1, borderColor: `${theme.textMuted}66` }
-          : { backgroundColor: active ? theme.chipActive : theme.card },
-        leading ? styles.withLeading : null,
+        variant === 'feature'
+          ? { backgroundColor: theme.accentSoft, borderWidth: 1.5, borderColor: theme.accentInk }
+          : action
+            ? { backgroundColor: 'transparent', borderWidth: 1, borderColor: `${theme.textMuted}66` }
+            : { backgroundColor: active ? theme.chipActive : theme.card },
+        leading ? (variant === 'feature' ? styles.withIcon : styles.withLeading) : null,
         pressed && { opacity: 0.75 },
       ]}
     >
@@ -59,5 +65,6 @@ const styles = StyleSheet.create({
     borderRadius: 18,
   },
   withLeading: { paddingLeft: 5 },
+  withIcon: { paddingLeft: 12 },
   label: { fontSize: font.body - 1, fontWeight: '600' },
 });

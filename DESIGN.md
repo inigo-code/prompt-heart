@@ -50,7 +50,8 @@ note come from the icon.
 ## The parts
 
 - **Home:** the app icon and a greeting line with the sync, profile and settings buttons; a big "Your prompts" title;
-  the search pill; filter chips; the Open in row, where each AI app is a chip with its badge and its name; the pinned
+  the search pill; filter chips, led by the Library shortcut (a soft accent fill with an accent edge and a library icon,
+  so it is easy to find but never looks like a chosen filter); the Open in row, where each AI app is a chip with its badge and its name; the pinned
   stack; then the list.
 - **The pinned stack:** up to three pinned prompts as a tilted stack, like the cards in the icon. Swipe the top card
   sideways to send it to the back. Tap it to open it, or tap its round button to copy. With more than three pinned,
