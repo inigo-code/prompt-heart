@@ -28,9 +28,8 @@ export const SUPPORT_EMAIL = 'inigo@tosstheworld.org';
  * new id and its own lines, so people always see what changed. A fresh install never shows it.
  */
 export const WHATS_NEW = {
-  id: '2026-12-12-soft-accents',
+  id: '2026-12-12-library-top',
   items: [
-    'The accent colours are softer, so they sit with the paper colours by day as well as at night: Mint, Amber, Sky and Rose',
-    'Green and Violet are gone. If you had one of them, Prompt Heart is mint now; pick another in Settings under Accent colour',
+    'In the prompt library, a button at the bottom right takes you back to the top once you are well down the list',
   ],
 };

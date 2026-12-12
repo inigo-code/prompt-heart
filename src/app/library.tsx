@@ -1,17 +1,19 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text, TextInput } from '@/components/AppText';
 import { Chip } from '@/components/Chip';
 import { MarkedPreview } from '@/components/MarkedPreview';
+import { Tap } from '@/components/Tap';
 import { useToast } from '@/components/Toast';
 import { LIBRARY_CATEGORIES, LIBRARY_ID_PREFIX, LIBRARY_PROMPTS } from '@/library/prompts';
 import type { LibraryCategory, LibraryPrompt } from '@/library/prompts';
 import { extractVariables } from '@/lib/templates';
-import { font, fonts, paperFor, paperTheme, useTheme, visibleOn } from '@/lib/theme';
+import { font, fonts, paperFor, paperTheme, shadow, useTheme, visibleOn } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useCopyPrompt } from '@/lib/useCopyPrompt';
 import { usePromptStore } from '@/store/PromptStore';
@@ -47,6 +49,10 @@ export default function LibraryScreen() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const reduced = useReducedMotion();
+  const list = useRef<FlatList<LibraryPrompt>>(null);
+  // "Back to top" shows once the category tiles have scrolled away, so it's there only when the top is far off.
+  const [farDown, setFarDown] = useState(false);
 
   // A library prompt counts as saved while one of your prompts has the same text.
   const savedBodies = useMemo(() => new Set(prompts.map((p) => p.body.trim())), [prompts]);
@@ -115,8 +121,15 @@ export default function LibraryScreen() {
       <FlatList
         data={visible}
         keyExtractor={(p) => p.id}
-        contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + 32 }]}
+        ref={list}
+        // Room at the end so the last card can scroll clear of the back to top button.
+        contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + 96 }]}
         keyboardShouldPersistTaps="handled"
+        onScroll={(e) => {
+          const far = e.nativeEvent.contentOffset.y > 900;
+          if (far !== farDown) setFarDown(far);
+        }}
+        scrollEventThrottle={64}
         ListHeaderComponent={
           <View style={styles.head}>
             <Text style={[styles.intro, { color: theme.textMuted }]}>
@@ -173,6 +186,24 @@ export default function LibraryScreen() {
           </View>
         }
       />
+
+      {farDown && (
+        <Animated.View
+          entering={FadeIn.duration(160)}
+          exiting={FadeOut.duration(140)}
+          style={[styles.toTop, { bottom: insets.bottom + 24 }]}
+        >
+          <Tap
+            scale={0.92}
+            accessibilityRole="button"
+            accessibilityLabel="Back to top"
+            onPress={() => list.current?.scrollToOffset({ offset: 0, animated: !reduced })}
+            style={[styles.toTopBtn, { backgroundColor: theme.elevated, borderColor: theme.border }]}
+          >
+            <Ionicons name="arrow-up" size={24} color={theme.text} />
+          </Tap>
+        </Animated.View>
+      )}
     </View>
   );
 }
@@ -254,6 +285,17 @@ const LibraryCard = memo(function LibraryCard({
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  // A quiet second button, not the ink + from Home: white by day, raised at night, the same rounded square.
+  toTop: { position: 'absolute', right: 20 },
+  toTopBtn: {
+    width: 52,
+    height: 52,
+    borderRadius: 18,
+    borderWidth: StyleSheet.hairlineWidth,
+    alignItems: 'center',
+    justifyContent: 'center',
+    boxShadow: shadow.raised,
+  },
   top: { paddingHorizontal: 20, paddingTop: 10 },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, height: 48, borderRadius: 24 },
   searchInput: { flex: 1, fontSize: font.body, height: '100%' },
