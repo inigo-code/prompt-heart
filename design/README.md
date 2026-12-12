@@ -208,4 +208,4 @@ Checked before and after for Mint, Sky (was Blue), Rose, Amber and Violet: Setti
 blanks (`Prompt Heart\design-audit-2026-12-12\acc-*.png`). Nothing lost: text on the accent is ink now (stronger than
 white on the old deep colours), and switches, bars, step bars and borders use the strong `accentInk` by day so they
 don't fade on cream. The logo stays mint for now; `logo-colours.png` in the same folder has six options beside Watch
-Heart and Kural Heart, waiting for Inigo.
+Heart and Kural Heart. Inigo, 2026-12-12: keep the logo mint on ink.
