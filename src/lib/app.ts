@@ -18,7 +18,7 @@ export const LINKS = {
 /** Prompt Heart is one of the Heart Apps. Wording matches the Heart Apps site and Watch Heart (~/.claude/heart-apps.md). */
 export const HEART_APPS = {
   name: 'Heart Apps',
-  line: 'Free Android apps by Inigo. No ads, no tracking, nothing to buy.',
+  line: 'Free Android apps by Inigo. No ads, no tracking.',
   home: 'https://heartapps.github.io/',
 };
 export const SUPPORT_EMAIL = 'inigo@tosstheworld.org';
