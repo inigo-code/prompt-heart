@@ -28,14 +28,12 @@ export const SUPPORT_EMAIL = 'inigo@tosstheworld.org';
  * new id and its own lines, so people always see what changed. A fresh install never shows it.
  */
 export const WHATS_NEW = {
-  id: '2026-12-18-power-prompts',
+  id: '2026-12-18-badges',
   /** Shown to everyone. */
-  items: [] as string[],
+  items: ['The Library button on Home has its own little shelf of 3D books'],
   /** Shown only where Premium is sold (the Google Play version). */
   premiumItems: [
-    'Power packs: 72 new prompts. One pack each for Claude, ChatGPT, Gemini, Grok and Perplexity, built around what that AI does best, and one for any AI',
-    'Prompt cards now carry the whole prompt, every step of a chain included, on a Paper or Ink ground',
-    'A new look for the prompt book: a proper cover, a page for each category, and your prompts as cards',
-    'A proper welcome when you join Premium or leave a thank-you',
+    'If you have a Supporter, Patron or Grand Patron badge, it now sits under your name on Profile',
+    'Your badge can go on prompt cards and the cover of your prompt book too: turn on “Show my badge” when you make one',
   ],
 };
