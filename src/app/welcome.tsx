@@ -34,7 +34,7 @@ const KINDS: WelcomeKind[] = ['monthly', 'yearly', 'lifetime', 'supporter', 'pat
 
 /** Where Premium starts: the extras that live on screens of their own. */
 const START: { icon: keyof typeof Ionicons.glyphMap; title: string; note: string; href: Href }[] = [
-  { icon: 'albums-outline', title: 'Prompt packs', note: 'Sets made for one job, and a new one each month', href: '/library' },
+  { icon: 'albums-outline', title: 'Prompt packs', note: 'Power packs for Claude, ChatGPT, Gemini and more', href: '/library' },
   { icon: 'color-palette-outline', title: 'Papers and app icons', note: 'Chalk, Riso and Midnight, and the note on new grounds', href: '/papers' },
   { icon: 'book-outline', title: 'Your prompt book', note: 'Every prompt in a PDF worth keeping', href: '/book' },
   { icon: 'sparkles-outline', title: 'A smart category', note: 'One that fills itself from a rule', href: '/smart' },

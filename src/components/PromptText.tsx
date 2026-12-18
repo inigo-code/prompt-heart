@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/AppText';
-import { parseBlank } from '@/lib/templates';
+import { blankInline, parseBlank } from '@/lib/templates';
 import { font, fonts } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 
@@ -72,7 +72,7 @@ function inline(text: string, theme: Theme): ReactNode[] {
           </Text>
         ) : (
           <Text key={key} accessibilityLabel={`Blank: ${label}`} style={[styles.variable, styles.empty, { color: theme.text }]}>
-            {blank.label.toLowerCase()}
+            {blankInline(blank.label)}
           </Text>
         ),
       );

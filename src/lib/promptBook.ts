@@ -1,7 +1,7 @@
 // Premium: your prompts as a PDF book. A cover, a contents page, then a section for each category on its own paper,
 // each prompt as a card. Made on the phone (expo-print) and shared like an export; nothing leaves the phone otherwise.
 import { paperFor } from '@/lib/paper';
-import { PLACEHOLDER, parseBlank } from '@/lib/templates';
+import { PLACEHOLDER, blankInline, parseBlank } from '@/lib/templates';
 import type { Folder, Prompt } from '@/store/types';
 
 /** `key` is the category's id, or null for prompts with none. */
@@ -16,7 +16,7 @@ export function printText(body: string): string {
   for (const m of body.matchAll(PLACEHOLDER)) {
     out += inline(body.slice(last, m.index));
     const b = parseBlank(m[1], m[2]);
-    out += b.fallback && b.kind !== 'choice' && b.kind !== 'optional' ? `<span class="mark">${esc(b.fallback)}</span>` : `<span class="blank">${esc(b.label.toLowerCase())}</span>`;
+    out += b.fallback && b.kind !== 'choice' && b.kind !== 'optional' ? `<span class="mark">${esc(b.fallback)}</span>` : `<span class="blank">${esc(blankInline(b.label))}</span>`;
     last = m.index + m[0].length;
   }
   return out + inline(body.slice(last));

@@ -62,7 +62,7 @@ export const PREMIUM_EXTRAS: PremiumExtra[] = [
   { key: 'compare', title: 'Compare versions', body: 'See what changed between any two versions, put back one change, and give a version a name. Version history stays free.' },
   { key: 'smart', title: 'Smart categories', body: 'Categories that fill themselves from rules you read as a sentence, and categories inside categories. Tags and search stay free.' },
   { key: 'links', title: 'Share as a link', body: 'A prompt or a whole category as a page anyone can read, copy or save to their own Prompt Heart. Turn the link off any time.' },
-  { key: 'packs', title: 'Prompt packs', body: 'AI power prompts that make any AI think harder and check itself, and sets made for one job, like a job hunt, a small shop or thesis season. A new pack each month. The whole library stays free.' },
+  { key: 'packs', title: 'Prompt packs', body: 'Power packs written for Claude, ChatGPT, Gemini, Grok and Perplexity, each around what that AI does best, and sets made for one job, like a job hunt or a small shop. A new pack each month. The whole library stays free.' },
   { key: 'cards', title: 'Prompt cards and the prompt book', body: 'The whole prompt as a picture worth posting, on the paper you pick, and your prompts as a designed PDF book with a cover and a page for each category. Backup and export stay free.' },
   { key: 'widgets', title: 'More widgets', body: 'A category widget on its own paper, and a grid of small cards that copy in one tap. The pinned widget stays free.' },
   { key: 'papers', title: 'Papers and app icons', body: 'Other sets of card papers, Chalk, Riso and Midnight, and the note icon on other grounds. Light, dark and the four accents stay free.' },

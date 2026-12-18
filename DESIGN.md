@@ -107,7 +107,9 @@ note come from the icon.
     cards, a gold rule and the title; a page on how to read the blanks; contents; then for each category an opening
     page on its paper (big number, name, its prompts, its 3D object) and its prompts as cards on a light wash of the
     paper; an ink back cover with the app's address.
-  - *Packs:* the AI power-prompt packs lead; every prompt is our own writing, with at least one blank.
+  - *Packs:* the power packs lead, a row to swipe with one for each AI (its badge, a 3D object, its name) and one for
+    any AI; then the job packs. A power prompt uses what that AI alone does well, has a one-line tip (what to switch on
+    or attach, or why it works) and opens in its AI. Every prompt is our own writing, with at least one blank.
   - *Welcome:* when a purchase goes through, a full screen: the gold seal drops in and lands, one gold ring spreads,
     papers fall; then the thank-you and "Start here" (packs, papers, the book, a smart category). Badges and chais
     get the same screen with their own words.

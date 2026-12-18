@@ -33,7 +33,7 @@ export const WHATS_NEW = {
   items: [] as string[],
   /** Shown only where Premium is sold (the Google Play version). */
   premiumItems: [
-    'AI power prompts: 27 new prompts in two packs. Make any AI ask first, check its own facts, argue back, or write better prompts for you',
+    'Power packs: 72 new prompts. One pack each for Claude, ChatGPT, Gemini, Grok and Perplexity, built around what that AI does best, and one for any AI',
     'Prompt cards now carry the whole prompt, every step of a chain included, on a Paper or Ink ground',
     'A new look for the prompt book: a proper cover, a page for each category, and your prompts as cards',
     'A proper welcome when you join Premium or leave a thank-you',

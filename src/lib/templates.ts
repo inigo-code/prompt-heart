@@ -54,6 +54,9 @@ export function blankLabel(name: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+/** A blank's label as it reads inside a sentence: lower case, but “I” stays “I” ("what I need to do"). */
+export const blankInline = (label: string) => label.toLowerCase().replace(/(^|\s)i(?=$|[\s’'])/g, '$1I');
+
 /** Each blank once, in the order it first appears. A name used twice takes its first spelling's kind and default. */
 export function extractBlanks(body: string): Blank[] {
   const seen = new Map<string, Blank>();
@@ -81,7 +84,7 @@ export function extractDefaults(body: string): Record<string, string> {
 export const plainBlanks = (body: string) =>
   body.replace(PLACEHOLDER, (_, name: string, rest?: string) => {
     const b = parseBlank(name, rest);
-    return b.fallback || `[${b.label.toLowerCase()}]`;
+    return b.fallback || `[${blankInline(b.label)}]`;
   });
 
 // Where a switched-off line was, until the tidy below removes it.

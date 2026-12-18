@@ -195,7 +195,7 @@ export function CopyPromptProvider({ children }: { children: ReactNode }) {
             variables={pending.variables}
             initialValues={pending.initialValues}
             verb={pending.share ? 'Share' : 'Copy'}
-            actionLabel={pending.options?.openIn ? `Copy & open in ${pending.options.openIn.label}` : undefined}
+            actionLabel={pending.options?.openIn ? `Open in ${pending.options.openIn.label}` : undefined}
             onClose={() => setPending(null)}
             sets={pending.sets}
             onSaveSet={(set) => setBlanks(saveAnswerSet(blanks.current, pending.prompt.id, set, Date.now()))}

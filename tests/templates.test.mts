@@ -80,4 +80,7 @@ assert.equal(formatBlankDate(new Date(2027, 0, 4), now), 'Monday 4 January 2027'
 assert.deepEqual(quickDates(now).map((q) => `${q.label}=${q.date.getDate()}`), ['Today=18', 'Tomorrow=19', 'Next Monday=21', 'In a week=25', 'End of the month=31']);
 assert.equal(quickDates(new Date(2026, 11, 21)).find((q) => q.label === 'Next Monday')!.date.getDate(), 28, 'on a Monday, next Monday is a week on');
 
+// Inside a sentence a blank reads in lower case, but “I” stays a capital.
+assert.equal(plainBlanks('To {{what I need}}, by {{Ian or I}}, {{ID}}'), 'To [what I need], by [ian or I], [id]');
+
 console.log('templates: all cases pass');

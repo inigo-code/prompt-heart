@@ -1,4 +1,4 @@
-import { PLACEHOLDER, parseBlank, plainBlanks } from '@/lib/templates';
+import { PLACEHOLDER, blankInline, parseBlank, plainBlanks } from '@/lib/templates';
 
 // Markdown formatting for the prompt editor. Prompts stay plain text (that's what gets copied, and AI
 // apps read Markdown), so formatting just inserts or removes the markers around the selection.
@@ -123,7 +123,7 @@ export function previewParts(text: string): PreviewPart[] {
   const flat = stripMarkdown(body.trim() ? body : text)
     .replace(PLACEHOLDER, (_, name: string, rest?: string) => {
       const blank = parseBlank(name, rest);
-      return `\u0001${blank.fallback ? 'f' : 'e'}${blank.fallback || blank.label.toLowerCase()}\u0002`;
+      return `\u0001${blank.fallback ? 'f' : 'e'}${blank.fallback || blankInline(blank.label)}\u0002`;
     })
     .replace(/\[([^\]\n]+)\]\([^)\n]+\)/g, '$1')
     .replace(/^\s*(?:[-*]|\d+\.) /gm, '')

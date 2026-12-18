@@ -1,20 +1,22 @@
 import { router } from 'expo-router';
 import { memo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { AppBadge } from '@/components/AppBadge';
 import { Text } from '@/components/AppText';
 import { Object3D } from '@/components/Object3D';
 import { PremiumBadge } from '@/components/Premium';
 import type { ExtraAccess } from '@/components/PremiumGate';
-import { monthName, packsInOrder } from '@/library/packs';
+import { monthName, packsInOrder, powerPacks } from '@/library/packs';
 import type { Pack } from '@/library/packs';
+import { aiApp } from '@/lib/ai';
 import { paper } from '@/lib/paper';
 import { font, fonts, paperTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 
 /**
- * Premium: the packs at the top of the library, one big cover for the newest and small tiles for the rest (the board's
- * drawing, after SiriusXM and Numo). Each cover is its own paper, ink on colour, like a category's cards.
+ * Premium: the packs at the top of the library. First the power packs, a row with one for each AI; then the job packs,
+ * one big cover for the newest and small tiles for the rest (the board's drawing, after SiriusXM and Numo). Each cover is its own paper, ink on colour, like a category's cards.
  */
 export const PacksShelf = memo(function PacksShelf({ theme, access }: { theme: Theme; access: ExtraAccess }) {
   const [first, ...rest] = packsInOrder();
@@ -25,10 +27,38 @@ export const PacksShelf = memo(function PacksShelf({ theme, access }: { theme: T
     <View style={styles.shelf}>
       <View style={styles.headRow}>
         <Text accessibilityRole="header" style={[styles.section, { color: theme.text }]}>
-          Prompt packs
+          Power packs
         </Text>
         {access === 'locked' && <PremiumBadge theme={theme} />}
       </View>
+      <Text style={[styles.sub, { color: theme.textMuted }]}>Each made for one AI, around what it does best</Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.powerRow} contentContainerStyle={styles.powerContent}>
+        {powerPacks().map((p) => {
+          const t = paperTheme(theme, paper(p.paper));
+          const app = aiApp(p.app);
+          return (
+            <Pressable
+              key={p.id}
+              onPress={() => open(p)}
+              accessibilityRole="button"
+              accessibilityLabel={`${p.title}. ${p.prompts.length} prompts`}
+              style={({ pressed }) => [styles.power, { backgroundColor: paper(p.paper) }, pressed && styles.pressed]}
+            >
+              {app && <AppBadge app={app} size={30} />}
+              <Object3D name={p.object} size={96} style={styles.powerObject} />
+              <View style={styles.powerText}>
+                <Text style={[styles.tileTitle, { color: t.text }]} numberOfLines={2}>
+                  {app?.label ?? 'Any AI'}
+                </Text>
+                <Text style={[styles.count, styles.powerCount, { color: t.textMuted }]}>{p.prompts.length} prompts</Text>
+              </View>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+      <Text accessibilityRole="header" style={[styles.section, styles.second, { color: theme.text }]}>
+        Prompt packs
+      </Text>
       <Pressable
         onPress={() => open(first)}
         accessibilityRole="button"
@@ -71,6 +101,15 @@ const styles = StyleSheet.create({
   shelf: { gap: 10, marginTop: 6 },
   headRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   section: { fontFamily: fonts.head, fontSize: font.title, fontWeight: '800', letterSpacing: -0.3 },
+  sub: { fontSize: font.footnote, lineHeight: 19, marginTop: -6 },
+  second: { marginTop: 10 },
+  // Runs to the screen's edges, past the list's own 20.
+  powerRow: { marginHorizontal: -20 },
+  powerContent: { paddingHorizontal: 20, gap: 10 },
+  power: { width: 138, minHeight: 172, borderRadius: 22, padding: 14, overflow: 'hidden' },
+  powerObject: { position: 'absolute', top: 26, right: -6 },
+  powerText: { flex: 1, justifyContent: 'flex-end', marginTop: 64 },
+  powerCount: { marginTop: 0 },
   feature: { flexDirection: 'row', alignItems: 'center', borderRadius: 26, padding: 20, paddingRight: 8, minHeight: 168, overflow: 'hidden' },
   featureText: { flex: 1, gap: 4 },
   kicker: { fontSize: font.footnote, fontWeight: '700' },
