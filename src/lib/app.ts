@@ -28,7 +28,7 @@ export const SUPPORT_EMAIL = 'inigo@tosstheworld.org';
  * new id and its own lines, so people always see what changed. A fresh install never shows it.
  */
 export const WHATS_NEW = {
-  id: '2026-12-18-premium',
+  id: '2026-12-18-premium-on',
   /** Shown to everyone. */
   items: [
     'Blanks now show their name or their default in your prompts, without the marks you typed',

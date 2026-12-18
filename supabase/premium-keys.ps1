@@ -62,4 +62,4 @@ if ($key -notmatch '^goog_[A-Za-z0-9]+$') { Write-Host "That isn't a goog_ key. 
 npx eas-cli@latest env:create --name EXPO_PUBLIC_REVENUECAT_KEY --value $key --environment production --visibility plaintext --force --non-interactive
 $key = $null
 Write-Host ''
-Write-Host 'Done. The next production build (the first Premium build) will pick the key up.' -ForegroundColor Green
+Write-Host 'Done. Tell Claude: an update to 1.9.0 (ota.py prompt-heart) now carries the key into the app.' -ForegroundColor Green
