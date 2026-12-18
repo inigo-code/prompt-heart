@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { readWithRetries } from '@/lib/readRetry';
 
 import { usePromptStore } from './PromptStore';
-import { MAX_VERSIONS, mergeHistory, parseHistory, pruneHistory } from './versions';
+import { MAX_VERSIONS, capHistory, mergeHistory, parseHistory, pruneHistory } from './versions';
 import type { History, Version } from './versions';
 
 export type { Version };
@@ -53,7 +53,7 @@ export function HistoryProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!loaded.current) return;
-    const t = setTimeout(() => AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(history)).catch(() => {}), 400);
+    const t = setTimeout(() => AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(capHistory(history))).catch(() => {}), 400);
     return () => clearTimeout(t);
   }, [history]);
 
@@ -65,9 +65,12 @@ export function HistoryProvider({ children }: { children: ReactNode }) {
   // versions with it, so its text doesn't stay on the phone. Prompts in Trash keep theirs.
   useEffect(() => {
     if (!storeReady || !pruneSafe || !ready) return;
-    const known = new Set([...prompts, ...trash].map((p) => p.id));
-    // Async, as it reacts to a change in the prompt store (like the profile's reaction to the account).
-    void Promise.resolve().then(() => setHistory((h) => pruneHistory(h, (id) => known.has(id))));
+    // Once the edits settle, not on every letter typed.
+    const t = setTimeout(() => {
+      const known = new Set([...prompts, ...trash].map((p) => p.id));
+      setHistory((h) => pruneHistory(h, (id) => known.has(id)));
+    }, 800);
+    return () => clearTimeout(t);
   }, [storeReady, pruneSafe, ready, prompts, trash]);
 
   const snapshot = useCallback(

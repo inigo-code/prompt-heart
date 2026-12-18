@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text, TextInput } from '@/components/AppText';
 import { Sheet } from '@/components/Sheet';
-import { font, useTheme } from '@/lib/theme';
+import { font, fonts, useTheme } from '@/lib/theme';
 import { normalizeTag } from '@/store/PromptStore';
 
 type Props = {
@@ -55,9 +55,9 @@ export function TagSheet({ visible, title, existingTags, onAdd, onClose }: Props
           accessibilityRole="button"
           accessibilityLabel={tag ? `Add tag ${tag}` : 'Add tag'}
           accessibilityState={{ disabled: !tag }}
-          style={[styles.addBtn, { backgroundColor: theme.accent, opacity: tag ? 1 : 0.5 }]}
+          style={[styles.addBtn, { backgroundColor: tag ? theme.primary : theme.chip }]}
         >
-          <Text style={[styles.addText, { color: theme.accentText }]}>Add</Text>
+          <Text style={[styles.addText, { color: tag ? theme.primaryText : theme.textMuted }]}>Add</Text>
         </Pressable>
       </View>
       {existingTags.length > 0 && (
@@ -86,10 +86,10 @@ export function TagSheet({ visible, title, existingTags, onAdd, onClose }: Props
 const styles = StyleSheet.create({
   grabber: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2 },
   sheet: { flexShrink: 1, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 16, paddingTop: 8, gap: 12 },
-  title: { fontSize: font.headline, fontWeight: '800' },
+  title: { fontFamily: fonts.head, fontSize: font.title, fontWeight: '800', letterSpacing: -0.3 },
   inputRow: { flexDirection: 'row', gap: 8 },
-  input: { flex: 1, fontSize: font.body, height: 46, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 12 },
-  addBtn: { height: 46, paddingHorizontal: 16, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  input: { flex: 1, fontSize: font.body, height: 46, borderRadius: 23, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 18 },
+  addBtn: { height: 46, paddingHorizontal: 20, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
   addText: { fontSize: font.body, fontWeight: '700' },
   label: { fontSize: font.footnote, fontWeight: '600' },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

@@ -104,7 +104,7 @@ export function ActionSheet({ visible, title, actions, quick, onClose }: Props) 
 }
 
 const styles = StyleSheet.create({
-  sheet: { borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 8, paddingHorizontal: 10 },
+  sheet: { borderTopLeftRadius: 30, borderTopRightRadius: 30, paddingTop: 8, paddingHorizontal: 10 },
   handle: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, marginBottom: 6 },
   title: { fontSize: font.footnote, fontWeight: '600', lineHeight: 20, paddingHorizontal: 12, paddingTop: 4, paddingBottom: 6 },
   quick: { gap: 8, paddingTop: 4, paddingBottom: 8 },
@@ -124,6 +124,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 52, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 12 },
   icon: { width: 24, textAlign: 'center' },
   rowText: { flex: 1, fontSize: font.body, fontWeight: '600' },
-  cancel: { marginTop: 8, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  cancel: { marginTop: 8, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   cancelText: { fontSize: font.body, fontWeight: '700' },
 });

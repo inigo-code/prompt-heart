@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/AppText';
 import { LONG_TOAST_MS, useToast } from '@/components/Toast';
-import { font, useTheme } from '@/lib/theme';
+import { font, fonts, useTheme } from '@/lib/theme';
 import { useAppLock } from '@/lock/AppLockProvider';
 import { useSettings } from '@/settings/SettingsProvider';
 import { usePromptStore } from '@/store/PromptStore';
@@ -70,10 +70,10 @@ function Unreadable({ retry }: { retry: () => Promise<void> }) {
         onPress={() => void tryAgain()}
         disabled={busy}
         accessibilityRole="button"
-        style={({ pressed }) => [styles.button, { backgroundColor: theme.accent, opacity: busy ? 0.6 : pressed ? 0.85 : 1 }]}
+        style={({ pressed }) => [styles.button, { backgroundColor: theme.primary, opacity: busy ? 0.6 : pressed ? 0.85 : 1 }]}
       >
-        {busy ? <ActivityIndicator size="small" color={theme.accentText} /> : <Ionicons name="refresh" size={18} color={theme.accentText} />}
-        <Text style={[styles.buttonText, { color: theme.accentText }]}>Try again</Text>
+        {busy ? <ActivityIndicator size="small" color={theme.primaryText} /> : <Ionicons name="refresh" size={18} color={theme.primaryText} />}
+        <Text style={[styles.buttonText, { color: theme.primaryText }]}>Try again</Text>
       </Pressable>
       {tries > 0 && !busy && (
         <Text style={[styles.body, { color: theme.textMuted }]} accessibilityLiveRegion="polite">
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
   screen: { alignItems: 'center', justifyContent: 'center', padding: 32, gap: 20 },
   icon: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center' },
   texts: { alignItems: 'center', gap: 6 },
-  title: { fontSize: font.title, fontWeight: '800', textAlign: 'center' },
+  title: { fontFamily: fonts.head, fontSize: font.title, fontWeight: '800', textAlign: 'center' },
   body: { fontSize: font.body, textAlign: 'center', lineHeight: 22 },
   button: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 48, paddingHorizontal: 28, borderRadius: 24, marginTop: 8 },
   buttonText: { fontSize: font.headline, fontWeight: '700' },

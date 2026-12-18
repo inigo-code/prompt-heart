@@ -5,7 +5,7 @@ import { AppState, Image, Modal, Platform, Pressable, StyleSheet, View } from 'r
 
 import { Text } from '@/components/AppText';
 import { useOpeningGone, useSplashGone } from '@/components/SplashOverlay';
-import { font, useTheme } from '@/lib/theme';
+import { font, fonts, useTheme } from '@/lib/theme';
 import { useSettings } from '@/settings/SettingsProvider';
 
 import { AppPrivacy } from '../../modules/app-privacy';
@@ -151,10 +151,10 @@ function LockScreen({ confirm, onUnlocked, unread }: { confirm: (reason: string)
         onPress={() => void unlock()}
         accessibilityRole="button"
         accessibilityLabel="Unlock Prompt Heart"
-        style={({ pressed }) => [styles.button, { backgroundColor: theme.accent, opacity: pressed ? 0.85 : 1 }]}
+        style={({ pressed }) => [styles.button, { backgroundColor: theme.primary, opacity: pressed ? 0.85 : 1 }]}
       >
-        <Ionicons name="lock-open-outline" size={18} color={theme.accentText} />
-        <Text style={[styles.buttonText, { color: theme.accentText }]}>Unlock</Text>
+        <Ionicons name="lock-open-outline" size={18} color={theme.primaryText} />
+        <Text style={[styles.buttonText, { color: theme.primaryText }]}>Unlock</Text>
       </Pressable>
       {message && <Text style={[styles.message, { color: theme.danger }]}>{message}</Text>}
     </View>
@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32, gap: 20 },
   icon: { width: 88, height: 88, borderRadius: 22 },
   texts: { alignItems: 'center', gap: 6 },
-  title: { fontSize: font.title, fontWeight: '800' },
+  title: { fontFamily: fonts.head, fontSize: font.title, fontWeight: '800' },
   body: { fontSize: font.body, textAlign: 'center', lineHeight: 22 },
   button: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 48, paddingHorizontal: 28, borderRadius: 24, marginTop: 8 },
   buttonText: { fontSize: font.headline, fontWeight: '700' },

@@ -22,7 +22,7 @@ import { usePromptStore } from '@/store/PromptStore';
 import type { Prompt } from '@/store/types';
 
 type CopyOptions = { openIn?: AiApp };
-type CopyFn = (prompt: Prompt, options?: CopyOptions) => void;
+type CopyFn = (prompt: Prompt, options?: CopyOptions) => Promise<boolean>;
 type ShareFn = (prompt: Prompt) => void;
 
 const CopyCtx = createContext<CopyFn | null>(null);
@@ -94,8 +94,12 @@ export function CopyPromptProvider({ children }: { children: ReactNode }) {
   // Trash keep theirs, and so do library prompts, which aren't saved as prompts.
   useEffect(() => {
     if (!ready || !pruneSafe || !blanksLoaded) return;
-    const known = new Set([...prompts, ...trash].map((p) => p.id));
-    setBlanks(forgetBlanks(blanks.current, (id) => id.startsWith(LIBRARY_ID_PREFIX) || known.has(id)));
+    // Once the edits settle, not on every letter typed.
+    const t = setTimeout(() => {
+      const known = new Set([...prompts, ...trash].map((p) => p.id));
+      setBlanks(forgetBlanks(blanks.current, (id) => id.startsWith(LIBRARY_ID_PREFIX) || known.has(id)));
+    }, 800);
+    return () => clearTimeout(t);
   }, [ready, pruneSafe, blanksLoaded, prompts, trash, setBlanks]);
 
   // Saved even if the saved values couldn't be read, since removing them is the point.
@@ -113,7 +117,7 @@ export function CopyPromptProvider({ children }: { children: ReactNode }) {
       } catch {
         // Nothing was copied, so nothing is counted and no app opens.
         toast("Couldn't copy that. Try again.");
-        return;
+        return false;
       }
       if (settings.haptics && Platform.OS !== 'web') {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
@@ -136,6 +140,7 @@ export function CopyPromptProvider({ children }: { children: ReactNode }) {
       } else {
         toast('Copied to clipboard');
       }
+      return true;
     },
     [recordCopy, logCopy, toast, settings.haptics],
   );
@@ -152,7 +157,7 @@ export function CopyPromptProvider({ children }: { children: ReactNode }) {
   );
 
   const start = useCallback(
-    (prompt: Prompt, finish: (text: string) => void, extra: Pick<Pending, 'options' | 'share'>) => {
+    (prompt: Prompt, finish: (text: string) => unknown, extra: Pick<Pending, 'options' | 'share'>) => {
       const variables = extractVariables(prompt.body);
       if (variables.length === 0) {
         finish(prompt.body);
@@ -164,8 +169,13 @@ export function CopyPromptProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  // True once it's on the clipboard, or when the blanks sheet opened; false only if the phone wouldn't copy.
   const copy = useCallback<CopyFn>(
-    (prompt, options) => start(prompt, (text) => writeClipboard(prompt, text, options), { options }),
+    async (prompt, options) => {
+      let done = Promise.resolve(true);
+      start(prompt, (text) => (done = writeClipboard(prompt, text, options)), { options });
+      return done;
+    },
     [start, writeClipboard],
   );
 

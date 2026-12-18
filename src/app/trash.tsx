@@ -6,9 +6,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/AppText';
 import { ActionSheet } from '@/components/ActionSheet';
+import { Object3D } from '@/components/Object3D';
 import { useToast } from '@/components/Toast';
 import { deleteLocalImage } from '@/lib/images';
-import { font, useTheme } from '@/lib/theme';
+import { font, fonts, useTheme } from '@/lib/theme';
 import { TRASH_DAYS, usePromptStore } from '@/store/PromptStore';
 import type { Prompt } from '@/store/types';
 import { previewText } from '@/lib/format';
@@ -81,6 +82,7 @@ export default function TrashScreen() {
         )}
         ListEmptyComponent={
           <View style={styles.empty}>
+            <Object3D name="bin" size={190} style={styles.emptyObject} />
             <Text style={[styles.emptyTitle, { color: theme.text }]}>Trash is empty</Text>
             <Text style={[styles.emptyText, { color: theme.textMuted }]}>
               Prompts you delete wait here for {TRASH_DAYS} days, so you can bring them back.
@@ -120,14 +122,15 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   list: { padding: 16, gap: 10 },
   note: { fontSize: font.footnote, marginBottom: 4 },
-  card: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 16, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth },
-  title: { fontSize: font.body, fontWeight: '700' },
+  card: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 16, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth },
+  title: { fontFamily: fonts.head, fontSize: font.headline - 1, lineHeight: 22, fontWeight: '800', letterSpacing: -0.2 },
   body: { fontSize: font.footnote, lineHeight: 20 },
   days: { fontSize: font.caption, fontWeight: '600', marginTop: 2 },
   btn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  empty: { alignItems: 'center', gap: 8, paddingTop: 96, paddingHorizontal: 24 },
-  emptyTitle: { fontSize: font.headline, fontWeight: '700' },
+  emptyObject: { marginBottom: -18 },
+  empty: { alignItems: 'center', gap: 8, paddingTop: 48, paddingHorizontal: 24 },
+  emptyTitle: { fontFamily: fonts.head, fontSize: font.largeTitle - 2, lineHeight: 32, fontWeight: '800', letterSpacing: -0.6 },
   emptyText: { fontSize: font.body, lineHeight: 22, textAlign: 'center', maxWidth: 300 },
-  emptyBtn: { marginTop: 12, height: 44, paddingHorizontal: 20, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  emptyBtn: { marginTop: 12, height: 48, paddingHorizontal: 24, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   emptyBtnText: { fontSize: font.body, fontWeight: '700' },
 });

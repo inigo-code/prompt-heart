@@ -27,8 +27,10 @@ export { newId };
 
 export const normalizeTag = (tag: string) => tag.trim().replace(/^#+/, '').toLowerCase().replace(/\s+/g, '-');
 
-const addIds = (list: string[], ids: string[]) => (ids.length ? [...new Set([...list, ...ids])] : list);
-const removeIds = (list: string[], ids: string[]) => (ids.length ? list.filter((id) => !ids.includes(id)) : list);
+// Both give back the same list when nothing changes, so typing in a prompt that already waits to sync doesn't look
+// like a change to everything that watches the queue.
+const addIds = (list: string[], ids: string[]) => (ids.some((id) => !list.includes(id)) ? [...new Set([...list, ...ids])] : list);
+const removeIds = (list: string[], ids: string[]) => (ids.some((id) => list.includes(id)) ? list.filter((id) => !ids.includes(id)) : list);
 
 /** Applies a local change and marks the touched records as waiting to sync. */
 function local(
@@ -38,22 +40,25 @@ function local(
   folderIds: string[] = [],
   images: { upload?: string[]; remove?: string[] } = {},
 ): StoreData {
-  return {
-    ...d,
-    ...next,
-    sync: {
-      ...d.sync,
-      pendingPrompts: addIds(d.sync.pendingPrompts, promptIds),
-      pendingFolders: addIds(d.sync.pendingFolders, folderIds),
-      pendingImageUploads: removeIds(addIds(d.sync.pendingImageUploads, images.upload ?? []), images.remove ?? []),
-      pendingImageDeletes: removeIds(addIds(d.sync.pendingImageDeletes, images.remove ?? []), images.upload ?? []),
-    },
-  };
+  const s = d.sync;
+  const pendingPrompts = addIds(s.pendingPrompts, promptIds);
+  const pendingFolders = addIds(s.pendingFolders, folderIds);
+  const pendingImageUploads = removeIds(addIds(s.pendingImageUploads, images.upload ?? []), images.remove ?? []);
+  const pendingImageDeletes = removeIds(addIds(s.pendingImageDeletes, images.remove ?? []), images.upload ?? []);
+  const same =
+    pendingPrompts === s.pendingPrompts &&
+    pendingFolders === s.pendingFolders &&
+    pendingImageUploads === s.pendingImageUploads &&
+    pendingImageDeletes === s.pendingImageDeletes;
+  return { ...d, ...next, sync: same ? s : { ...s, pendingPrompts, pendingFolders, pendingImageUploads, pendingImageDeletes } };
 }
 
-/** Image ids no longer referenced by any prompt that still has content (live or in Trash). */
+/**
+ * Image ids no longer used by any prompt (live or in Trash). A prompt can be nothing but pictures, so this doesn't
+ * ask for text; one deleted for good has an empty list.
+ */
 function orphanedImages(prompts: Prompt[], candidates: string[]): string[] {
-  const used = new Set(prompts.filter((p) => p.title || p.body).flatMap((p) => p.images));
+  const used = new Set(prompts.flatMap((p) => p.images));
   return candidates.filter((id) => !used.has(id));
 }
 
@@ -131,6 +136,8 @@ export type SyncStoreApi = {
 };
 
 const Ctx = createContext<PromptStore | null>(null);
+/** Only whether the prompts are in, for the parts around the screens: they don't redraw with every edit. */
+const StatusCtx = createContext<{ ready: boolean; loadFailed: boolean }>({ ready: false, loadFailed: false });
 
 export function PromptStoreProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<StoreData>(seedData);
@@ -516,9 +523,12 @@ export function PromptStoreProvider({ children }: { children: ReactNode }) {
     [data.sync, localRevision, getSnapshot, applyRemote, markPushed, markImagesSynced, resetForUser, forgetAccount],
   );
 
+  // Each list only changes when its own records do: typing in a prompt leaves the categories alone.
+  const prompts = useMemo(() => data.prompts.filter((p) => p.deletedAt === null), [data.prompts]);
+  const folders = useMemo(() => data.folders.filter((f) => f.deletedAt === null), [data.folders]);
+  const status = useMemo(() => ({ ready, loadFailed }), [ready, loadFailed]);
+
   const value = useMemo<PromptStore>(() => {
-    const prompts = data.prompts.filter((p) => p.deletedAt === null);
-    const folders = data.folders.filter((f) => f.deletedAt === null);
     const cutoff = openedAt - TRASH_DAYS * 24 * 60 * 60 * 1000;
     const trash = data.prompts
       .filter((p) => p.deletedAt !== null && p.deletedAt > cutoff && !isPurged(p))
@@ -568,7 +578,9 @@ export function PromptStoreProvider({ children }: { children: ReactNode }) {
       sync,
     };
   }, [
-    data,
+    data.prompts,
+    prompts,
+    folders,
     ready,
     loadFailed,
     read,
@@ -599,8 +611,26 @@ export function PromptStoreProvider({ children }: { children: ReactNode }) {
     sync,
   ]);
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <StatusCtx.Provider value={status}>
+      <Ctx.Provider value={value}>{children}</Ctx.Provider>
+    </StatusCtx.Provider>
+  );
 }
+
+/**
+ * Holds the screens inside still while `paused` (Home, when another screen covers it): they keep the prompts they had,
+ * and catch up in one go on the way back. Without it every letter typed in the editor redrew the whole list below.
+ */
+export function PausedPromptStore({ paused, children }: { paused: boolean; children: ReactNode }) {
+  const live = usePromptStore();
+  const [held, setHeld] = useState(live);
+  if (!paused && held !== live) setHeld(live);
+  return <Ctx.Provider value={paused ? held : live}>{children}</Ctx.Provider>;
+}
+
+/** Whether the saved prompts have been read, without following every edit. */
+export const useStoreStatus = () => useContext(StatusCtx);
 
 export function usePromptStore() {
   const ctx = useContext(Ctx);

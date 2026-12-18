@@ -66,9 +66,10 @@ note come from the icon.
   blanks left)" while some are still empty.
 - **Copied:** a mint "Copied!" sticker with the note, tilted, popping in over the screen. Other messages keep the
   plain toast.
+- **Nothing matches** (Home and library): the magnifier, then the words.
 - **Empty Home:** the note, "Your first prompt goes here", a line that also says you can share text in from any
   app, a primary "Write a prompt" button and "Browse the library".
-- **Library:** the search pill, the folder chips, the folder tiles, then every prompt. Well down the list, a solid
+- **Library:** the search pill, the folder chips, the folder tiles (each with its 3D object), then every prompt. Well down the list, a solid
   "Back to top" button with an up arrow fades in at the bottom right, filled like the + button on Home (ink with an
   accent arrow by day, the accent at night). The list leaves room below the last card
   so the button never covers it. It doesn't show at the top or on a short list, such as one folder.
@@ -77,16 +78,31 @@ note come from the icon.
 
 ## The companion
 
-The note from the icon (`assets/android-icon-foreground.png`), flat and in its own colours. It appears only on the
-"Copied!" sticker, on the empty Home and in onboarding. It never talks and has no name on screen.
+The note from the icon, in its own colours and, since 2026-12-18, solid: three thick cards with raised ink marks
+(`assets/3d/note*.webp`). The icon itself stays flat. The note appears only on the "Copied!" sticker, on the empty Home
+and in onboarding. On those last two you can turn it with a finger and it swings back. It never talks and has no name on
+screen, and it is the only thing in the app with a face.
+
+## 3D objects
+
+- One small solid object for each library category (picture, tick, briefcase, megaphone, pencil, terminal, magnifier,
+  graduation cap, badge, sparkle), plus a bin for the empty Trash. They sit on the category's paper, never in a box.
+- They are all shot in one studio (`Heart Apps/Tools/expo/prompt-heart-3d`): soft matte material, rounded edges, one key
+  light from the upper left, a soft shadow falling to the lower right. Their colours come from the papers, ink and mint.
+- They mark a place or an empty screen. They never replace a button's icon, never repeat down a list, and never carry
+  meaning that the words beside them don't. Screen readers skip them.
 
 ## Motion
 
 - **The marker swipe:** a blank's mark grows in from the left when you type its first letter (about 220 ms).
-- **The shuffle:** the top pinned card follows the finger, tilts, and springs to the back of the stack. A light haptic
-  tick goes with each card.
-- **The sticker:** "Copied!" pops in from a small, more tilted size with a spring.
-- With reduced motion on, all three become a plain fade.
+- **The shuffle:** the top pinned card follows the finger and turns in depth as it goes, while the cards under it rise
+  into the next place, so the one you're about to get is already there when you let go. The Shuffle button makes the
+  same move. A light haptic tick goes with each card.
+- **The sticker:** "Copied!" pops in from a small, more tilted size with a spring, and the note swings round to face you.
+- **The note:** swings round once when it appears, and turns under your finger.
+- **The objects:** settle in one after another the first time the library opens, and lift a little while their tile is
+  pressed. Nothing loops and nothing moves on its own after it has arrived.
+- With reduced motion on, all of these become a plain fade, and the note doesn't turn.
 
 ## Voice
 

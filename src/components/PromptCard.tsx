@@ -28,7 +28,8 @@ type Props = {
   selecting?: boolean;
   selected?: boolean;
   onOpen: (prompt: Prompt) => void;
-  onCopy: (prompt: Prompt) => void;
+  /** Gives back false when the phone wouldn't copy, so the tick doesn't show. */
+  onCopy: (prompt: Prompt) => void | Promise<boolean>;
   onLongPress: (prompt: Prompt) => void;
 };
 
@@ -63,9 +64,9 @@ export const PromptCard = memo(function PromptCard({
   useEffect(() => () => {
     if (tick.current) clearTimeout(tick.current);
   }, []);
-  const copy = () => {
-    onCopy(prompt);
-    if (vars > 0) return;
+  const copy = async () => {
+    const done = await onCopy(prompt);
+    if (vars > 0 || done === false) return;
     setCopied(true);
     if (tick.current) clearTimeout(tick.current);
     tick.current = setTimeout(() => setCopied(false), 1200);

@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'reac
 import { Text, TextInput } from '@/components/AppText';
 import { KeyboardSafe } from '@/components/KeyboardSafe';
 import { SignOutSheet } from '@/components/SignOutSheet';
-import { font, useTheme } from '@/lib/theme';
+import { font, fonts, useTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useSync } from '@/sync/SyncProvider';
 import type { SyncStatus } from '@/sync/SyncProvider';
@@ -50,8 +50,9 @@ function Button({ theme, label, onPress, busy, disabled, kind = 'primary' }: {
   disabled?: boolean;
   kind?: 'primary' | 'secondary' | 'danger';
 }) {
-  const bg = kind === 'primary' ? theme.accent : theme.chip;
-  const fg = kind === 'primary' ? theme.accentText : kind === 'danger' ? theme.danger : theme.text;
+  const off = disabled && kind === 'primary';
+  const bg = off ? theme.chip : kind === 'primary' ? theme.primary : theme.chip;
+  const fg = off ? theme.textMuted : kind === 'primary' ? theme.primaryText : kind === 'danger' ? theme.danger : theme.text;
   return (
     <Pressable
       onPress={onPress}
@@ -59,7 +60,7 @@ function Button({ theme, label, onPress, busy, disabled, kind = 'primary' }: {
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled: disabled || busy, busy }}
-      style={[styles.btn, { backgroundColor: bg, opacity: disabled ? 0.5 : 1 }]}
+      style={[styles.btn, { backgroundColor: bg, opacity: disabled && !off ? 0.5 : 1 }]}
     >
       {busy ? <ActivityIndicator color={fg} /> : <Text style={[styles.btnText, { color: fg }]}>{label}</Text>}
     </Pressable>
@@ -353,13 +354,13 @@ const styles = StyleSheet.create({
   code: { fontSize: font.title, letterSpacing: 6, textAlign: 'center', fontWeight: '700' },
   codeEmpty: { textAlign: 'center' },
   content: { padding: 16, gap: 12 },
-  card: { padding: 16, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, gap: 12 },
-  h: { fontSize: font.headline, fontWeight: '800' },
+  card: { padding: 18, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, gap: 12 },
+  h: { fontFamily: fonts.head, fontSize: font.title, lineHeight: 27, fontWeight: '800', letterSpacing: -0.3 },
   p: { fontSize: font.body, lineHeight: 22 },
   label: { fontSize: font.footnote, fontWeight: '600', marginBottom: -8 },
-  input: { fontSize: font.headline, height: 48, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16 },
+  input: { fontSize: font.headline, height: 48, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16 },
   switch: { fontSize: font.body, textAlign: 'center', paddingVertical: 4 },
-  btn: { height: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  btn: { height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   btnText: { fontSize: font.body, fontWeight: '700' },
   error: { fontSize: font.footnote },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },

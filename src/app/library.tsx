@@ -1,13 +1,14 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import { memo, useCallback, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, FadeOut, cubicBezier, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text, TextInput } from '@/components/AppText';
 import { Chip } from '@/components/Chip';
 import { MarkedPreview } from '@/components/MarkedPreview';
+import { Object3D, hasObject } from '@/components/Object3D';
 import { Tap } from '@/components/Tap';
 import { useToast } from '@/components/Toast';
 import { LIBRARY_CATEGORIES, LIBRARY_ID_PREFIX, LIBRARY_PROMPTS } from '@/library/prompts';
@@ -47,24 +48,31 @@ export default function LibraryScreen() {
   const copy = useCopyPrompt();
   const { prompts, createPrompt } = usePromptStore();
   const [query, setQuery] = useState('');
+  const search = useDeferredValue(query);
   const [category, setCategory] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const reduced = useReducedMotion();
   const list = useRef<FlatList<LibraryPrompt>>(null);
   // "Back to top" shows once the category tiles have scrolled away, so it's there only when the top is far off.
   const [farDown, setFarDown] = useState(false);
+  // The objects settle in once, when the library opens; coming back from a category they're simply there.
+  const [arrived, setArrived] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setArrived(true), 1100);
+    return () => clearTimeout(t);
+  }, []);
 
   // A library prompt counts as saved while one of your prompts has the same text.
   const savedBodies = useMemo(() => new Set(prompts.map((p) => p.body.trim())), [prompts]);
 
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = search.trim().toLowerCase();
     return LIBRARY_PROMPTS.filter(
       (p) =>
         (!category || p.category === category) &&
         (!q || p.title.toLowerCase().includes(q) || p.body.toLowerCase().includes(q) || CATEGORY[p.category].label.toLowerCase().includes(q)),
     );
-  }, [query, category]);
+  }, [search, category]);
 
   const save = useCallback(
     (p: LibraryPrompt) => {
@@ -78,6 +86,12 @@ export default function LibraryScreen() {
   );
   const copyItem = useCallback((p: LibraryPrompt) => copy(asPrompt(p)), [copy]);
   const toggle = useCallback((id: string) => setExpanded((cur) => (cur === id ? null : id)), []);
+  const renderCard = useCallback(
+    ({ item }: { item: LibraryPrompt }) => (
+      <LibraryCard item={item} theme={theme} saved={savedBodies.has(item.body.trim())} expanded={expanded === item.id} onToggle={toggle} onCopy={copyItem} onSave={save} />
+    ),
+    [theme, savedBodies, expanded, toggle, copyItem, save],
+  );
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.bg }]}>
@@ -140,26 +154,9 @@ export default function LibraryScreen() {
             {!category && !query.trim() && (
               <>
                 <View style={styles.bento}>
-                  {LIBRARY_CATEGORIES.map((c) => {
-                    const tt = paperTheme(theme, paperFor(c.color));
-                    return (
-                    <Pressable
-                      key={c.key}
-                      onPress={() => setCategory(c.key)}
-                      accessibilityRole="button"
-                      accessibilityLabel={`Show ${c.label} prompts, ${COUNT[c.key] ?? 0}`}
-                      style={({ pressed }) => [styles.tile, { backgroundColor: paperFor(c.color), transform: [{ scale: pressed ? 0.97 : 1 }] }]}
-                    >
-                      <Ionicons name={c.icon as keyof typeof Ionicons.glyphMap} size={26} color={tt.text} />
-                      <View>
-                        <Text style={[styles.tileTitle, { color: tt.text }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
-                          {c.label}
-                        </Text>
-                        <Text style={[styles.tileCount, { color: tt.textMuted }]}>{COUNT[c.key] ?? 0} prompts</Text>
-                      </View>
-                    </Pressable>
-                    );
-                  })}
+                  {LIBRARY_CATEGORIES.map((c, i) => (
+                    <Tile key={c.key} category={c} theme={theme} arrive={arrived ? null : i} onPress={setCategory} />
+                  ))}
                 </View>
                 <Text accessibilityRole="header" style={[styles.section, { color: theme.text }]}>
                   Every prompt
@@ -168,20 +165,12 @@ export default function LibraryScreen() {
             )}
           </View>
         }
-        renderItem={({ item }) => (
-          <LibraryCard
-            item={item}
-            theme={theme}
-            saved={savedBodies.has(item.body.trim())}
-            expanded={expanded === item.id}
-            onToggle={toggle}
-            onCopy={copyItem}
-            onSave={save}
-          />
-        )}
+        renderItem={renderCard}
+        initialNumToRender={4}
+        windowSize={7}
         ListEmptyComponent={
           <View style={styles.empty}>
-            <Ionicons name="search" size={28} color={theme.textMuted} />
+            <Object3D name="research" size={150} style={styles.emptyObject} />
             <Text style={[styles.emptyText, { color: theme.textMuted }]}>No library prompts match. Try another word or category.</Text>
           </View>
         }
@@ -207,6 +196,57 @@ export default function LibraryScreen() {
     </View>
   );
 }
+
+const EASE_OUT = cubicBezier(0.23, 1, 0.32, 1);
+
+/** A category as a block of its paper, with its 3D object, which lifts a little while the tile is pressed. */
+const Tile = memo(function Tile({ category, theme, arrive, onPress }: {
+  category: LibraryCategory;
+  theme: Theme;
+  /** Its turn to settle in, or null once they have. */
+  arrive: number | null;
+  onPress: (key: string) => void;
+}) {
+  const reduced = useReducedMotion();
+  const [down, setDown] = useState(false);
+  const paper = paperFor(category.color);
+  const t = paperTheme(theme, paper);
+  const count = COUNT[category.key] ?? 0;
+  const lifted = down && !reduced;
+  return (
+    <Pressable
+      onPress={() => onPress(category.key)}
+      onPressIn={() => setDown(true)}
+      onPressOut={() => setDown(false)}
+      accessibilityRole="button"
+      accessibilityLabel={`Show ${category.label} prompts, ${count}`}
+      style={({ pressed }) => [styles.tile, { backgroundColor: paper, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+    >
+      <Animated.View
+        pointerEvents="none"
+        entering={arrive === null ? undefined : reduced ? FadeIn.duration(180) : FadeInDown.springify().duration(520).dampingRatio(0.65).delay(60 + arrive * 35)}
+        style={styles.tileObject}
+      >
+        <Animated.View
+          style={{
+            transform: [{ translateY: lifted ? -3 : 0 }, { scale: lifted ? 1.09 : 1 }, { rotate: lifted ? '-5deg' : '0deg' }],
+            transitionProperty: 'transform',
+            transitionDuration: 150,
+            transitionTimingFunction: EASE_OUT,
+          }}
+        >
+          {hasObject(category.key) && <Object3D name={category.key} size={TILE_OBJECT} />}
+        </Animated.View>
+      </Animated.View>
+      <View>
+        <Text style={[styles.tileTitle, { color: t.text }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
+          {category.label}
+        </Text>
+        <Text style={[styles.tileCount, { color: t.textMuted }]}>{count} prompts</Text>
+      </View>
+    </Pressable>
+  );
+});
 
 const LibraryCard = memo(function LibraryCard({
   item,
@@ -283,6 +323,8 @@ const LibraryCard = memo(function LibraryCard({
   );
 });
 
+const TILE_OBJECT = 82;
+
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   // A quiet second button, not the ink + from Home: white by day, raised at night, the same rounded square.
@@ -304,7 +346,9 @@ const styles = StyleSheet.create({
   head: { gap: 14, marginBottom: 2 },
   intro: { fontSize: font.body, lineHeight: 22 },
   bento: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  tile: { flexGrow: 1, flexBasis: '40%', minHeight: 112, borderRadius: 24, padding: 14, justifyContent: 'space-between', gap: 10 },
+  tile: { flexGrow: 1, flexBasis: '40%', minHeight: 112, borderRadius: 24, padding: 14, paddingTop: 58, justifyContent: 'flex-end', overflow: 'hidden' },
+  // The picture holds a margin for its shadow, so the object itself sits inside the corner.
+  tileObject: { position: 'absolute', top: -8, right: -5 },
   tileTitle: { fontFamily: fonts.head, fontSize: font.headline - 1, lineHeight: 21, fontWeight: '800', letterSpacing: -0.4 },
   tileCount: { fontSize: font.caption, fontWeight: '600', marginTop: 2 },
   section: { fontFamily: fonts.head, fontSize: font.title, fontWeight: '800', letterSpacing: -0.4, marginTop: 8 },
@@ -316,6 +360,7 @@ const styles = StyleSheet.create({
   btn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 40, paddingHorizontal: 18, borderRadius: 20 },
   btnOutline: { borderWidth: 1.5, backgroundColor: 'transparent' },
   btnText: { fontSize: font.body, fontWeight: '700' },
-  empty: { alignItems: 'center', gap: 10, paddingTop: 60, paddingHorizontal: 32 },
+  emptyObject: { marginBottom: -14 },
+  empty: { alignItems: 'center', gap: 10, paddingTop: 20, paddingHorizontal: 32 },
   emptyText: { fontSize: font.body, textAlign: 'center', lineHeight: 22 },
 });

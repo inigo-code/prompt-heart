@@ -18,8 +18,8 @@ export function useWidgetSync() {
 
   useEffect(() => {
     if (!ready || !settingsReady) return;
-    const data = widgetData(prompts, folders, settings);
     const draw = () => {
+      const data = widgetData(prompts, folders, settings);
       requestWidgetUpdate({ widgetName: WIDGET_NAME, renderWidget: (info) => promptsWidget(data, info.height) }).catch(() => {});
     };
     const t = setTimeout(draw, 800);

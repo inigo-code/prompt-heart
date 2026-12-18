@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, memo, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -75,8 +75,8 @@ function inline(text: string, theme: Theme): ReactNode[] {
 }
 
 /** A prompt's text, read-only, with its Markdown shown as formatting. Text stays selectable. */
-export function PromptText({ body, theme }: { body: string; theme: Theme }) {
-  const blocks = parse(body);
+export const PromptText = memo(function PromptText({ body, theme }: { body: string; theme: Theme }) {
+  const blocks = useMemo(() => parse(body), [body]);
   const text = { color: theme.text };
   return (
     <View style={styles.wrap}>
@@ -105,7 +105,7 @@ export function PromptText({ body, theme }: { body: string; theme: Theme }) {
       ))}
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   wrap: { paddingVertical: 8, minHeight: 120 },

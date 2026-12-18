@@ -39,16 +39,33 @@ export function localImageUri(id: string): string | null {
   return f.exists ? f.uri : null;
 }
 
+/** Removes a copy the phone made for us. Only ever touches the app's own cache; if it can't go now, Android clears it in time. */
+export function dropTemp(file: File) {
+  try {
+    if (file.uri.startsWith(Paths.cache.uri) && file.exists) file.delete();
+  } catch {}
+}
+
 /** Copies any picked/shared image into the images folder as a resized JPEG; returns its new id. */
 export async function saveImage(sourceUri: string): Promise<string> {
   const id = newId();
-  const probe = await ImageManipulator.manipulate(sourceUri).renderAsync();
-  const ctx = ImageManipulator.manipulate(sourceUri);
-  if (probe.width > MAX_WIDTH) ctx.resize({ width: MAX_WIDTH });
-  const rendered = await ctx.renderAsync();
-  const saved = await rendered.saveAsync({ format: SaveFormat.JPEG, compress: JPEG_QUALITY });
-  await new File(saved.uri).copy(imageFile(id));
-  return id;
+  // A full-size photo is 50 to 200 MB once decoded, so it's decoded once (the resize works from the decoded one) and
+  // each piece is let go straight away instead of waiting for the garbage collector.
+  const held: { release: () => void }[] = [];
+  const hold = <T extends { release: () => void }>(x: T): T => {
+    held.push(x);
+    return x;
+  };
+  try {
+    let image = hold(await hold(ImageManipulator.manipulate(sourceUri)).renderAsync());
+    if (image.width > MAX_WIDTH) image = hold(await hold(ImageManipulator.manipulate(image).resize({ width: MAX_WIDTH })).renderAsync());
+    const saved = new File((await image.saveAsync({ format: SaveFormat.JPEG, compress: JPEG_QUALITY })).uri);
+    await saved.copy(imageFile(id));
+    dropTemp(saved);
+    return id;
+  } finally {
+    held.forEach((x) => x.release());
+  }
 }
 
 /** Opens the photo library; returns ids of the saved copies (empty if cancelled). */
@@ -63,7 +80,17 @@ export async function pickImages(limit = 6): Promise<string[]> {
   );
   if (result.canceled || !result.assets) return [];
   const ids: string[] = [];
-  for (const asset of result.assets) ids.push(await saveImage(asset.uri));
+  let failure: unknown = null;
+  for (const asset of result.assets) {
+    // One unreadable picture doesn't cost you the others.
+    try {
+      ids.push(await saveImage(asset.uri));
+    } catch (e) {
+      failure = e;
+    }
+    dropTemp(new File(asset.uri));
+  }
+  if (ids.length === 0 && failure) throw failure;
   return ids;
 }
 

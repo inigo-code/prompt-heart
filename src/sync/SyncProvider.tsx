@@ -438,6 +438,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     meta.pendingImageDeletes.length +
     Math.max(0, meta.pendingImageUploads.length - heldBackImages);
 
+  const pendingCount = meta.pendingPrompts.length + meta.pendingFolders.length + meta.pendingImageUploads.length;
   const value = useMemo<SyncContext>(
     () => ({
       status: !supabase
@@ -455,7 +456,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       updateEmail,
       updatePassword,
       deleteAccount,
-      pendingCount: meta.pendingPrompts.length + meta.pendingFolders.length + meta.pendingImageUploads.length,
+      pendingCount,
       unsentCount,
       nextSyncAt: userId ? nextSyncAt : null,
       imagesVersion,
@@ -470,7 +471,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       resetPassword,
       signOut,
     }),
-    [userId, session, state, meta, unsentCount, nextSyncAt, imagesVersion, progress, imageUsage, syncNow, signIn, signUp, confirmSignUp, resendSignUpCode, sendPasswordReset, resetPassword, signOut, updateProfile, updateEmail, updatePassword, deleteAccount],
+    [userId, session, state, pendingCount, unsentCount, nextSyncAt, imagesVersion, progress, imageUsage, syncNow, signIn, signUp, confirmSignUp, resendSignUpCode, sendPasswordReset, resetPassword, signOut, updateProfile, updateEmail, updatePassword, deleteAccount],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

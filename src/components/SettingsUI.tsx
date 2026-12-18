@@ -148,7 +148,7 @@ export function ControlRow({ theme, label, value, children, last }: {
 const styles = StyleSheet.create({
   section: { gap: 10 },
   sectionTitle: { fontSize: font.footnote, fontWeight: '700', paddingHorizontal: 4 },
-  group: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  group: { borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
   footer: { fontSize: font.caption, paddingHorizontal: 4, lineHeight: 18 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 16, minHeight: 56, paddingVertical: 8 },
   icon: { width: 24, textAlign: 'center' },

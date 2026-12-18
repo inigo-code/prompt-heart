@@ -11,7 +11,7 @@ import { useToast } from '@/components/Toast';
 import { APP_NAME, APP_TAGLINE, DEVELOPER, HEART_APPS, LINKS, SUPPORT_EMAIL } from '@/lib/app';
 import { OTHER_HEART_APPS } from '@/lib/heartAppsList';
 import { reportProblem } from '@/lib/problemReport';
-import { font, useTheme } from '@/lib/theme';
+import { font, fonts, useTheme } from '@/lib/theme';
 
 const HEART_APPS_TILE = require('../../assets/brand/heart-apps-tile.png');
 
@@ -150,11 +150,11 @@ export default function AboutScreen() {
 const styles = StyleSheet.create({
   content: { padding: 16, gap: 24 },
   hero: { alignItems: 'center', gap: 6, paddingTop: 12 },
-  appName: { fontSize: font.title2, fontWeight: '800', letterSpacing: -0.5, marginTop: 10 },
+  appName: { fontFamily: fonts.head, fontSize: font.title2, fontWeight: '800', letterSpacing: -0.5, marginTop: 10 },
   tagline: { fontSize: font.body },
   family: { flexDirection: 'row', alignItems: 'center', marginTop: 6, height: 30, paddingHorizontal: 14, borderRadius: 15, borderWidth: 1 },
   familyText: { fontSize: font.caption, fontWeight: '800', letterSpacing: 1.5 },
-  heartApps: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, padding: 16, gap: 12 },
+  heartApps: { borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, padding: 16, gap: 12 },
   heartAppsHead: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   heartAppsTile: { width: 48, height: 48, borderRadius: 12 },
   heartAppsName: { fontSize: font.caption, fontWeight: '800', letterSpacing: 0.5 },

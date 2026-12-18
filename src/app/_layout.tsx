@@ -31,7 +31,7 @@ import { ActivityProvider } from '@/profile/ActivityProvider';
 import { ProfileProvider } from '@/profile/ProfileProvider';
 import { SettingsProvider, useSettings } from '@/settings/SettingsProvider';
 import { HistoryProvider } from '@/store/HistoryProvider';
-import { PromptStoreProvider, usePromptStore } from '@/store/PromptStore';
+import { PromptStoreProvider, useStoreStatus } from '@/store/PromptStore';
 import { SyncProvider } from '@/sync/SyncProvider';
 import { useWidgetSync } from '@/widget/sync';
 
@@ -89,14 +89,19 @@ export default function RootLayout() {
 
 const styles = StyleSheet.create({ root: { flex: 1 } });
 
+/** Work that follows every change to the prompts, kept out of the Navigator so the screens don't redraw with it. */
+function Background() {
+  useEnsureAiFolders();
+  useWidgetSync();
+  return null;
+}
+
 function Navigator() {
   const theme = useTheme();
   const pathname = usePathname();
   const { hasShareIntent } = useShareIntentContext();
-  useEnsureAiFolders();
-  useWidgetSync();
   const { settings, ready, loadFailed: settingsFailed } = useSettings();
-  const { ready: promptsReady, loadFailed } = usePromptStore();
+  const { ready: promptsReady, loadFailed } = useStoreStatus();
   // If the fonts can't load the app goes on in the phone's own font rather than waiting.
   const [fontsLoaded, fontError] = useFonts(FONT_FACES);
   const fontsReady = fontsLoaded || !!fontError;
@@ -123,6 +128,7 @@ function Navigator() {
   return (
     <>
       <StatusBar style={theme.dark ? 'light' : 'dark'} />
+      <Background />
       {!loadFailed && <UpdatePrompt />}
       <Stack
         screenOptions={{

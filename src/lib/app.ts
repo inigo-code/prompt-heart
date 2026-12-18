@@ -28,9 +28,11 @@ export const SUPPORT_EMAIL = 'inigo@tosstheworld.org';
  * new id and its own lines, so people always see what changed. A fresh install never shows it.
  */
 export const WHATS_NEW = {
-  id: '2026-12-12-library-chip',
+  id: '2026-12-18-solid-note',
   items: [
-    'The Library shortcut at the start of the chips on Home stands out now, with a touch of your accent colour and an icon',
-    'In the prompt library, the Back to top button is filled in, like the + button, so it is easy to spot',
+    'The note from the app icon is a solid little object now. It swings round on an empty Home, and you can turn it with a finger',
+    'Each category in the prompt library has its own small 3D object, and the Copied sticker swings in with the note',
+    'Swipe the top pinned card away to shuffle: the next one rises up as you drag, and the Shuffle button does the same',
+    'Typing in a prompt is smoother, and a picture or a half-typed tag is no longer lost in a few rare cases',
   ],
 };

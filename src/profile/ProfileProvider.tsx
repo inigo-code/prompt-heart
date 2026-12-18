@@ -5,7 +5,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
-import { IMAGE_BUCKET, imagesSupported } from '@/lib/images';
+import { IMAGE_BUCKET, dropTemp, imagesSupported } from '@/lib/images';
 import { readWithRetries } from '@/lib/readRetry';
 import { stepOut } from '@/lock/trips';
 import { avatarAction, type PendingRemoval } from '@/profile/avatarSync';
@@ -202,9 +202,17 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     const result = await stepOut(() => ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 1 }));
     if (result.canceled || !result.assets?.[0]) return false;
     const ctx = ImageManipulator.manipulate(result.assets[0].uri).resize({ width: AVATAR_SIZE, height: AVATAR_SIZE });
-    const saved = await (await ctx.renderAsync()).saveAsync({ format: SaveFormat.JPEG, compress: 0.85 });
+    const rendered = await ctx.renderAsync();
     const version = Date.now();
-    await new File(saved.uri).copy(avatarFile(version));
+    try {
+      const saved = new File((await rendered.saveAsync({ format: SaveFormat.JPEG, compress: 0.85 })).uri);
+      await saved.copy(avatarFile(version));
+      dropTemp(saved);
+      dropTemp(new File(result.assets[0].uri));
+    } finally {
+      rendered.release();
+      ctx.release();
+    }
     deleteAvatarFiles(version);
     setProfile((p) => ({ ...p, avatarVersion: version, avatarSyncedFor: null, avatarRemoval: null }));
     // Without a connection the new photo still shows here, and uploads the next time the app syncs the profile.

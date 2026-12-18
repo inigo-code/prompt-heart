@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -47,7 +47,12 @@ export default function CategoriesScreen() {
     setName('');
   };
 
-  const countFor = (id: string) => prompts.filter((p) => p.folderId === id).length;
+  const counts = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const p of prompts) if (p.folderId) n.set(p.folderId, (n.get(p.folderId) ?? 0) + 1);
+    return n;
+  }, [prompts]);
+  const countFor = (id: string) => counts.get(id) ?? 0;
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.bg }]}>
@@ -64,9 +69,9 @@ export default function CategoriesScreen() {
         <Pressable
           onPress={add}
           disabled={!name.trim()}
-          style={[styles.addBtn, { backgroundColor: theme.accent, opacity: name.trim() ? 1 : 0.5 }]}
+          style={[styles.addBtn, { backgroundColor: name.trim() ? theme.primary : theme.chip }]}
         >
-          <Text style={[styles.addText, { color: theme.accentText }]}>Add category</Text>
+          <Text style={[styles.addText, { color: name.trim() ? theme.primaryText : theme.textMuted }]}>Add category</Text>
         </Pressable>
       </View>
 
@@ -116,7 +121,7 @@ export default function CategoriesScreen() {
 
       <ActionSheet
         visible={menuFor !== null}
-        title={menuFor ? `${menuFor.name} — prompts will be kept as uncategorised` : undefined}
+        title={menuFor?.name}
         onClose={() => setMenuFor(null)}
         actions={
           menuFor
@@ -148,9 +153,9 @@ export default function CategoriesScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  newBox: { margin: 16, padding: 16, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, gap: 12 },
-  input: { fontSize: font.headline, paddingVertical: 4 },
-  addBtn: { height: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  newBox: { margin: 16, padding: 16, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, gap: 12 },
+  input: { fontSize: font.headline, paddingVertical: 4, paddingHorizontal: 4 },
+  addBtn: { height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   addText: { fontSize: font.body, fontWeight: '700' },
   // Rows form one grouped card: outer edges and rounded corners on the first and last row, dividers between.
   row: {
@@ -162,8 +167,8 @@ const styles = StyleSheet.create({
     borderLeftWidth: StyleSheet.hairlineWidth,
     borderRightWidth: StyleSheet.hairlineWidth,
   },
-  first: { borderTopWidth: StyleSheet.hairlineWidth, borderTopLeftRadius: 16, borderTopRightRadius: 16 },
-  last: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 },
+  first: { borderTopWidth: StyleSheet.hairlineWidth, borderTopLeftRadius: 22, borderTopRightRadius: 22 },
+  last: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomLeftRadius: 22, borderBottomRightRadius: 22 },
   countText: { fontSize: font.body, fontVariant: ['tabular-nums'] },
   more: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -10 },
   rowName: { flex: 1, fontSize: font.headline, fontWeight: '600' },

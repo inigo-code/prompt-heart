@@ -82,8 +82,12 @@ export default function HistoryScreen() {
               <View style={styles.actions}>
                 <Pressable
                   onPress={async () => {
-                    await Clipboard.setStringAsync(item.body);
-                    toast('Copied this version');
+                    try {
+                      await Clipboard.setStringAsync(item.body);
+                      toast('Copied this version');
+                    } catch {
+                      toast("Couldn't copy that. Try again.");
+                    }
                   }}
                   accessibilityRole="button"
                   style={({ pressed }) => [styles.btn, { backgroundColor: theme.chip, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
@@ -94,10 +98,10 @@ export default function HistoryScreen() {
                 <Pressable
                   onPress={() => restore(item)}
                   accessibilityRole="button"
-                  style={({ pressed }) => [styles.btn, styles.primary, { backgroundColor: theme.accent, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+                  style={({ pressed }) => [styles.btn, styles.primary, { backgroundColor: theme.primary, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
                 >
-                  <Ionicons name="arrow-undo-outline" size={16} color={theme.accentText} />
-                  <Text style={[styles.btnText, { color: theme.accentText }]}>Restore this version</Text>
+                  <Ionicons name="arrow-undo-outline" size={16} color={theme.primaryText} />
+                  <Text style={[styles.btnText, { color: theme.primaryText }]}>Restore this version</Text>
                 </Pressable>
               </View>
             )}
@@ -113,13 +117,13 @@ const styles = StyleSheet.create({
   current: { paddingHorizontal: 4, paddingBottom: 8, gap: 2 },
   label: { fontSize: font.footnote, fontWeight: '700' },
   meta: { fontSize: font.footnote },
-  card: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, padding: 16, gap: 6 },
+  card: { borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, padding: 16, gap: 6 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   time: { flex: 1, fontSize: font.footnote, fontWeight: '700' },
   title: { fontSize: font.body, fontWeight: '700' },
   body: { fontSize: font.body, lineHeight: 22 },
   actions: { flexDirection: 'row', gap: 8, marginTop: 6 },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, height: 44, borderRadius: 12 },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, height: 44, borderRadius: 22 },
   primary: { flex: 1, justifyContent: 'center' },
   btnText: { fontSize: font.body, fontWeight: '700' },
   empty: { alignItems: 'center', gap: 10, paddingTop: 50, paddingHorizontal: 24 },

@@ -1,7 +1,7 @@
 // Tests version history: reading saved data, adding versions kept while it loaded, and dropping deleted prompts.
 import assert from 'node:assert/strict';
 
-const { MAX_VERSIONS, mergeHistory, parseHistory, pruneHistory } = await import('@/store/versions');
+const { MAX_VERSIONS, capHistory, mergeHistory, parseHistory, pruneHistory } = await import('@/store/versions');
 
 const v = (at: number, body = `text ${at}`) => ({ at, title: 'T', body });
 
@@ -33,3 +33,8 @@ assert.deepEqual(Object.keys(pruneHistory(h, (id) => id !== 'b')), ['a', 'c']);
 assert.deepEqual(pruneHistory(h, () => false), {});
 assert.deepEqual(pruneHistory({}, () => false), {});
 console.log('version history: all cases pass');
+
+// Kept within the size the phone can read back: the oldest go first, and each prompt's newest goes last.
+const big = { a: [v(9, 'x'.repeat(500)), v(1, 'x'.repeat(500))], b: [v(2, 'x'.repeat(500)), v(0, 'x'.repeat(500))] };
+assert.equal(capHistory(big), big, 'small enough: untouched');
+assert.deepEqual(Object.values(capHistory(big, 1200)).map((l) => l.map((x) => x.at)), [[9], [2]]);

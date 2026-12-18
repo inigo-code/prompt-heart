@@ -1,7 +1,7 @@
 // Tests the copy-stats merge rules.
 import assert from 'node:assert/strict';
 
-const { mergePrompts, clearPending, promptVersion } = await import('@/store/merge');
+const { mergePrompts, mergeRecords, clearPending, promptVersion } = await import('@/store/merge');
 
 const P = (o: object) => ({ id: 'a', title: 't', body: 'b', folderId: null, tags: [], pinned: false, images: [], copyCount: 0, createdAt: 0, updatedAt: 0, lastCopiedAt: null, modifiedAt: 0, deletedAt: null, ...o });
 
@@ -40,4 +40,11 @@ const P = (o: object) => ({ id: 'a', title: 't', body: 'b', folderId: null, tags
 {
   assert.deepEqual(clearPending(['f'], [{ id: 'f', modifiedAt: 3 }], { f: 3 }), []);
 }
-console.log('merge: all 6 cases pass');
+// 7. A sync that brings back only what's already here gives the same list, so nothing redraws.
+{
+  const local = [P({ modifiedAt: 5, copyCount: 3, lastCopiedAt: 7 }), P({ id: 'b' })];
+  assert.equal(mergePrompts(local, [P({ modifiedAt: 5, copyCount: 2, lastCopiedAt: 7 })]), local);
+  assert.equal(mergeRecords(local, [P({ modifiedAt: 5 })]), local);
+  assert.equal(mergeRecords(local, [P({ id: 'c' })]).length, 3);
+}
+console.log('merge: all 7 cases pass');

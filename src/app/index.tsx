@@ -1,8 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Stack, router } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Stack, router, useIsFocused } from 'expo-router';
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, BackHandler, FlatList, Image, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, BackHandler, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text, TextInput } from '@/components/AppText';
@@ -11,6 +11,8 @@ import { AppBadge } from '@/components/AppBadge';
 import { Avatar } from '@/components/Avatar';
 import { AppMark } from '@/components/BrandTitle';
 import { Chip } from '@/components/Chip';
+import { Note3D } from '@/components/Note3D';
+import { Object3D } from '@/components/Object3D';
 import { PinnedStack } from '@/components/PinnedStack';
 import { PromptCard } from '@/components/PromptCard';
 import { TagSheet } from '@/components/TagSheet';
@@ -27,7 +29,7 @@ import { LIBRARY_PROMPTS } from '@/library/prompts';
 import { useProfile } from '@/profile/ProfileProvider';
 import { useSettings } from '@/settings/SettingsProvider';
 import type { SortKey } from '@/settings/SettingsProvider';
-import { usePromptStore } from '@/store/PromptStore';
+import { PausedPromptStore, usePromptStore } from '@/store/PromptStore';
 import type { Prompt } from '@/store/types';
 import { useSync } from '@/sync/SyncProvider';
 import type { SyncStatus } from '@/sync/SyncProvider';
@@ -67,8 +69,6 @@ const SYNC_ICON: Record<SyncStatus, keyof typeof Ionicons.glyphMap> = {
 };
 
 const ALL: Filter = { kind: 'all' };
-// The companion: the note from the app icon (DESIGN.md).
-const NOTE = require('../../assets/brand/note.png');
 
 /** "Good morning, Maya", by the phone's clock, with the first name when there is one. */
 function greeting(name: string): string {
@@ -80,7 +80,17 @@ function greeting(name: string): string {
 const filterKey = (f: Filter) => (f.kind === 'folder' ? `folder:${f.id}` : f.kind === 'tag' ? `tag:${f.tag}` : f.kind);
 const sameFilter = (a: Filter, b: Filter) => JSON.stringify(a) === JSON.stringify(b);
 
+/** Home stays in memory under the editor; while it's covered it holds still instead of redrawing with every letter. */
 export default function HomeScreen() {
+  const focused = useIsFocused();
+  return (
+    <PausedPromptStore paused={!focused}>
+      <Home />
+    </PausedPromptStore>
+  );
+}
+
+const Home = memo(function Home() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const toast = useToast();
@@ -106,6 +116,8 @@ export default function HomeScreen() {
   const visibleFolder = useCallback((id: string | null) => folders.find((f) => f.id === id), [folders]);
 
   const [query, setQuery] = useState('');
+  // The box shows each letter at once; the list follows a moment later if the phone is busy.
+  const search = useDeferredValue(query);
   const [chosenFilter, setFilter] = useState<Filter>(ALL);
   // A category or tag that's been deleted can't stay selected, or the list looks empty with no way to tell why.
   const filterGone =
@@ -121,7 +133,7 @@ export default function HomeScreen() {
   const grid = settings.layout === 'grid';
 
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase().replace(/^#/, '');
+    const q = search.trim().toLowerCase().replace(/^#/, '');
     // Typing a category's name finds its prompts (only categories that show on the cards).
     const categoryMatches = new Set(q ? folders.filter((f) => f.name.toLowerCase().includes(q)).map((f) => f.id) : []);
     const list = prompts.filter((p) => {
@@ -144,13 +156,13 @@ export default function HomeScreen() {
       if (settings.sort === 'title') return (a.title || 'Untitled').localeCompare(b.title || 'Untitled');
       return b.updatedAt - a.updatedAt;
     });
-  }, [prompts, folders, query, filter, settings.sort]);
+  }, [prompts, folders, search, filter, settings.sort]);
 
   // With no search or filter on, pinned prompts ride on their own shelf above the list, as bigger cards. Selecting
   // puts them back in the list so every prompt can be ticked.
   const shelf = useMemo(
-    () => (filter.kind === 'all' && !query.trim() && !selecting ? visible.filter((p) => p.pinned) : []),
-    [visible, filter.kind, query, selecting],
+    () => (filter.kind === 'all' && !search.trim() && !selecting ? visible.filter((p) => p.pinned) : []),
+    [visible, filter.kind, search, selecting],
   );
   const listed = useMemo(() => (shelf.length ? visible.filter((p) => !p.pinned) : visible), [visible, shelf.length]);
 
@@ -190,7 +202,8 @@ export default function HomeScreen() {
     setSelected(null);
     setBulkSheet(null);
   }, []);
-  const allVisibleSelected = count > 0 && visible.every((p) => selected?.includes(p.id));
+  const picked = useMemo(() => new Set(selected ?? []), [selected]);
+  const allVisibleSelected = count > 0 && visible.every((p) => picked.has(p.id));
 
   // Android back button leaves select mode instead of the app.
   useEffect(() => {
@@ -209,7 +222,7 @@ export default function HomeScreen() {
     exitSelect();
     toast(`Moved ${plural(ids.length)} to Trash`, { label: 'Undo', onPress: () => restorePrompts(ids) });
   };
-  const selectedPrompts = prompts.filter((p) => selected?.includes(p.id));
+  const selectedPrompts = selecting ? prompts.filter((p) => picked.has(p.id)) : [];
   const allPinned = selectedPrompts.length > 0 && selectedPrompts.every((p) => p.pinned);
   const moveTo = (folderId: string | null, name: string) => {
     movePrompts(selected ?? [], folderId);
@@ -234,6 +247,26 @@ export default function HomeScreen() {
       // Long-press a category to manage categories.
       onLongPress={f.kind === 'folder' ? () => router.push('/categories') : undefined}
     />
+  );
+
+  const renderPrompt = useCallback(
+    ({ item }: { item: Prompt }) => (
+      <PromptCard
+        prompt={item}
+        folder={visibleFolder(item.folderId)}
+        theme={theme}
+        variant={settings.layout}
+        previewLines={grid ? Math.min(settings.previewLines, 4) : settings.previewLines}
+        launchApp={launchAppFor(item.folderId)}
+        onLaunch={launch}
+        selecting={selecting}
+        selected={picked.has(item.id)}
+        onOpen={selecting ? toggleSelected : openPrompt}
+        onCopy={copy}
+        onLongPress={selecting ? toggleSelected : setMenuFor}
+      />
+    ),
+    [visibleFolder, theme, settings.layout, settings.previewLines, grid, launchAppFor, launch, selecting, picked, toggleSelected, openPrompt, copy],
   );
 
   return (
@@ -480,26 +513,11 @@ export default function HomeScreen() {
             )}
           </View>
         }
-        renderItem={({ item }) => (
-          <PromptCard
-            prompt={item}
-            folder={visibleFolder(item.folderId)}
-            theme={theme}
-            variant={settings.layout}
-            previewLines={grid ? Math.min(settings.previewLines, 4) : settings.previewLines}
-            launchApp={launchAppFor(item.folderId)}
-            onLaunch={launch}
-            selecting={selecting}
-            selected={!!selected?.includes(item.id)}
-            onOpen={selecting ? toggleSelected : openPrompt}
-            onCopy={copy}
-            onLongPress={selecting ? toggleSelected : setMenuFor}
-          />
-        )}
+        renderItem={renderPrompt}
         ListEmptyComponent={
           ready && visible.length === 0 ? (
             <View style={styles.empty}>
-              {!query && filter.kind === 'all' && <Image source={NOTE} style={styles.emptyNote} accessibilityIgnoresInvertColors accessible={false} />}
+              {!query && filter.kind === 'all' ? <Note3D height={230} style={styles.emptyNote} /> : <Object3D name="research" size={150} style={styles.emptyObject} />}
               <Text style={[styles.emptyTitle, { color: theme.text }]}>
                 {query || filter.kind !== 'all' ? 'Nothing matches' : 'Your first prompt goes here'}
               </Text>
@@ -636,7 +654,7 @@ export default function HomeScreen() {
       />
     </View>
   );
-}
+});
 
 function BulkButton({ theme, icon, label, onPress, disabled, danger }: {
   theme: ReturnType<typeof useTheme>;
@@ -728,14 +746,14 @@ const styles = StyleSheet.create({
   chips: { gap: 8, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 6 },
   toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 20, paddingVertical: 6 },
   hidden: { display: 'none' },
-  progress: { marginHorizontal: 16, marginTop: 10, padding: 10, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, gap: 8 },
+  progress: { marginHorizontal: 16, marginTop: 10, padding: 12, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, gap: 8 },
   progressRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   progressText: { fontSize: font.footnote, fontWeight: '700' },
   progressTrack: { height: 4, borderRadius: 2, overflow: 'hidden' },
   progressFill: { height: 4, borderRadius: 2 },
   selectHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 56 },
   selectClose: { width: 44, height: 44, marginLeft: -10, alignItems: 'center', justifyContent: 'center' },
-  selectCount: { flex: 1, fontSize: font.title, fontWeight: '800' },
+  selectCount: { flex: 1, fontFamily: fonts.head, fontSize: font.title, fontWeight: '800' },
   selectAll: { fontSize: font.body, fontWeight: '700' },
   bulkBar: {
     position: 'absolute',
@@ -744,7 +762,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     paddingVertical: 8,
-    borderRadius: 20,
+    borderRadius: 26,
     borderWidth: StyleSheet.hairlineWidth,
     boxShadow: shadow.floating,
   },
@@ -762,7 +780,9 @@ const styles = StyleSheet.create({
   sectionLabel: { fontFamily: fonts.head, fontSize: font.title, fontWeight: '800', letterSpacing: -0.4, paddingHorizontal: 20, paddingBottom: 4 },
   gridRow: { gap: 12 },
   empty: { alignItems: 'center', gap: 8, paddingTop: 40, paddingHorizontal: 12 },
-  emptyNote: { width: 150, height: 168, marginBottom: 14 },
+  // Both pictures hold a margin for the shadow, taken back here.
+  emptyNote: { marginTop: -31, marginBottom: -17 },
+  emptyObject: { marginTop: -30, marginBottom: -14 },
   emptyTitle: { fontFamily: fonts.head, fontSize: font.largeTitle - 2, lineHeight: 32, fontWeight: '800', letterSpacing: -0.6, textAlign: 'center' },
   emptyText: { fontSize: font.body, textAlign: 'center', lineHeight: 23, paddingHorizontal: 12 },
   emptyBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, alignSelf: 'stretch', height: 54, paddingHorizontal: 20, borderRadius: 27, marginTop: 10 },
@@ -773,7 +793,7 @@ const styles = StyleSheet.create({
     right: 20,
     width: 56,
     height: 56,
-    borderRadius: 20,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
     boxShadow: shadow.raised,

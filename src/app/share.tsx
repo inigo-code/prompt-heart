@@ -11,8 +11,8 @@ import { Chip } from '@/components/Chip';
 import { useToast } from '@/components/Toast';
 import { APP_NAME } from '@/lib/app';
 import { shownError } from '@/lib/errors';
-import { saveImage } from '@/lib/images';
-import { font, useTheme } from '@/lib/theme';
+import { deleteLocalImage, saveImage } from '@/lib/images';
+import { font, fonts, useTheme } from '@/lib/theme';
 import { useVisibleFolders } from '@/lib/useAiApps';
 import { usePromptStore } from '@/store/PromptStore';
 
@@ -64,14 +64,16 @@ export default function ShareScreen() {
 
   const save = async () => {
     setSaving(true);
+    const images: string[] = [];
     try {
-      const images: string[] = [];
       for (const f of sharedImages) images.push(await saveImage(f.path));
       const prompt = createPrompt({ title: title.trim(), body, folderId, images });
       resetShareIntent();
       toast('Saved to ' + APP_NAME);
       router.replace({ pathname: '/prompt/[id]', params: { id: prompt.id } });
     } catch (e) {
+      // Trying again saves them all afresh.
+      images.forEach(deleteLocalImage);
       toast(shownError(e, "Couldn't save it. Try again."));
       setSaving(false);
     }
@@ -154,9 +156,9 @@ export default function ShareScreen() {
             accessibilityRole="button"
             accessibilityLabel="Save prompt"
             accessibilityState={{ disabled: saving || blocked, busy: saving }}
-            style={({ pressed }) => [styles.primary, { backgroundColor: theme.accent, opacity: blocked ? 0.5 : pressed ? 0.8 : 1 }]}
+            style={({ pressed }) => [styles.primary, { backgroundColor: theme.primary, opacity: blocked ? 0.5 : pressed ? 0.8 : 1 }]}
           >
-            {saving ? <ActivityIndicator color={theme.accentText} /> : <Text style={[styles.btnText, { color: theme.accentText }]}>Save prompt</Text>}
+            {saving ? <ActivityIndicator color={theme.primaryText} /> : <Text style={[styles.btnText, { color: theme.primaryText }]}>Save prompt</Text>}
           </Pressable>
         </View>
       </ScrollView>
@@ -168,13 +170,13 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 32 },
   muted: { fontSize: font.body, textAlign: 'center' },
   content: { padding: 20, gap: 16 },
-  title: { fontSize: font.title2, fontWeight: '800', letterSpacing: -0.4 },
+  title: { fontFamily: fonts.head, fontSize: font.title2, fontWeight: '800', letterSpacing: -0.5 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   thumb: { width: 96, height: 96, borderRadius: 12 },
-  body: { minHeight: 200, fontSize: font.body, lineHeight: 22, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, padding: 16 },
+  body: { minHeight: 200, fontSize: font.body, lineHeight: 22, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, padding: 16 },
   actions: { flexDirection: 'row', gap: 10 },
-  homeBtn: { height: 50, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
-  secondary: { flex: 1, height: 50, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
-  primary: { flex: 2, height: 50, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  homeBtn: { height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
+  secondary: { flex: 1, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
+  primary: { flex: 2, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center' },
   btnText: { fontSize: font.body, fontWeight: '700' },
 });

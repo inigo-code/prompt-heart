@@ -6,7 +6,7 @@ import { Platform } from 'react-native';
 
 import { shownError } from '@/lib/errors';
 import { APP_NAME, APP_SLUG } from '@/lib/app';
-import { imageBase64, imagesSupported, writeImageBase64 } from '@/lib/images';
+import { dropTemp, imageBase64, imagesSupported, writeImageBase64 } from '@/lib/images';
 import { parseImport, toCsv } from '@/lib/importFiles';
 import type { ParsedFile } from '@/lib/importFiles';
 import { stepOut } from '@/lock/trips';
@@ -37,8 +37,9 @@ async function share(name: string, contents: string, mimeType: string) {
     URL.revokeObjectURL(url);
     return;
   }
+  // Earlier exports (with every picture in them) would otherwise pile up here, one for each day.
+  for (const old of Paths.cache.list()) if (old instanceof File && old.name.startsWith(`${APP_SLUG}-`)) dropTemp(old);
   const file = new File(Paths.cache, name);
-  if (file.exists) file.delete();
   file.create();
   await file.write(contents);
   await stepOut(() => Sharing.shareAsync(file.uri, { mimeType, dialogTitle: `Save ${APP_NAME} backup` }));
@@ -81,7 +82,15 @@ export async function exportCsv(prompts: Prompt[], folders: Folder[]) {
   await share(`${APP_SLUG}-prompts-${stamp()}.csv`, '﻿' + toCsv(prompts, folders), 'text/csv');
 }
 
-const readText = async (uri: string) => (Platform.OS === 'web' ? (await fetch(uri)).text() : new File(uri).text());
+async function readText(uri: string) {
+  if (Platform.OS === 'web') return (await fetch(uri)).text();
+  const file = new File(uri);
+  try {
+    return await file.text();
+  } finally {
+    dropTemp(file); // the picker's copy in the cache; your file stays where it is
+  }
+}
 
 /**
  * Lets the user pick one or more files exported by other apps (CSV, JSON, Markdown or text) and reads
@@ -113,7 +122,7 @@ export async function pickBackup(): Promise<Backup | null> {
   const res = await stepOut(() => DocumentPicker.getDocumentAsync({ type: ['application/json', 'text/plain', '*/*'], copyToCacheDirectory: true }));
   if (res.canceled || !res.assets?.[0]) return null;
   const asset = res.assets[0];
-  const text = Platform.OS === 'web' ? await (await fetch(asset.uri)).text() : await new File(asset.uri).text();
+  const text = await readText(asset.uri);
 
   let data: Backup;
   try {

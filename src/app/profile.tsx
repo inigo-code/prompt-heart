@@ -184,9 +184,9 @@ export default function ProfileScreen() {
                       accessibilityRole="button"
                       accessibilityLabel="Save name and bio"
                       hitSlop={{ top: 7, bottom: 7 }}
-                      style={[styles.nameSave, { backgroundColor: theme.accent }]}
+                      style={[styles.nameSave, { backgroundColor: theme.primary }]}
                     >
-                      <Text style={[styles.nameSaveText, { color: theme.accentText }]}>Save</Text>
+                      <Text style={[styles.nameSaveText, { color: theme.primaryText }]}>Save</Text>
                     </Tap>
                   </View>
                 )}
@@ -371,9 +371,9 @@ function SaveButton({ theme, label, disabled, busy, onPress }: { theme: Theme; l
     <Pressable
       onPress={onPress}
       disabled={disabled || busy}
-      style={[styles.save, { backgroundColor: theme.accent, opacity: disabled ? 0.5 : 1 }]}
+      style={[styles.save, { backgroundColor: disabled ? theme.chip : theme.primary }]}
     >
-      {busy ? <ActivityIndicator color={theme.accentText} /> : <Text style={[styles.saveText, { color: theme.accentText }]}>{label}</Text>}
+      {busy ? <ActivityIndicator color={theme.primaryText} /> : <Text style={[styles.saveText, { color: disabled ? theme.textMuted : theme.primaryText }]}>{label}</Text>}
     </Pressable>
   );
 }
@@ -405,11 +405,11 @@ const styles = StyleSheet.create({
   nameSaveText: { fontSize: font.body, fontWeight: '800' },
   aboutActions: { flexDirection: 'row', gap: 8 },
   who: { alignItems: 'center', gap: 4 },
-  editor: { alignSelf: 'stretch', borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden', marginTop: 8 },
+  editor: { alignSelf: 'stretch', borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden', marginTop: 8 },
   editChip: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 40, paddingHorizontal: 16, borderRadius: 20, marginTop: 10 },
   editChipText: { fontSize: font.body, fontWeight: '700' },
   form: { padding: 16, gap: 10, borderBottomWidth: StyleSheet.hairlineWidth },
-  formInput: { fontSize: font.body, height: 46, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 12 },
-  save: { height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  formInput: { fontSize: font.body, height: 46, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 12 },
+  save: { height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   saveText: { fontSize: font.body, fontWeight: '700' },
 });

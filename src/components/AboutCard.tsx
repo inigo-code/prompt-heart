@@ -71,10 +71,10 @@ export function AboutCard({ theme }: { theme: Theme }) {
 }
 
 const styles = StyleSheet.create({
-  card: { padding: 16, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, gap: 8 },
+  card: { padding: 16, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, gap: 8 },
   label: { fontSize: font.footnote, fontWeight: '600' },
   line: { fontSize: font.headline, fontWeight: '700' },
   meta: { fontSize: font.footnote },
-  btn: { height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
+  btn: { height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
   btnText: { fontSize: font.body, fontWeight: '700' },
 });

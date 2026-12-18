@@ -7,7 +7,7 @@ import { Text } from '@/components/AppText';
 import { AppMark } from '@/components/BrandTitle';
 import { APP_NAME, WHATS_NEW } from '@/lib/app';
 import { useAppLock } from '@/lock/AppLockProvider';
-import { font, useTheme } from '@/lib/theme';
+import { font, fonts, useTheme } from '@/lib/theme';
 import { useSettings } from '@/settings/SettingsProvider';
 
 // Only real builds receive over-the-air updates; dev, Expo Go and web don't.
@@ -53,7 +53,10 @@ function UpdatePromptInner() {
       if (state !== 'active') return;
       Updates.checkForUpdateAsync()
         .then((r) => (r.isAvailable ? Updates.fetchUpdateAsync() : undefined))
-        .then(() => setDismissed(false))
+        // Only a newer update asks again; after "Later" the same one stays quiet until the app is next opened.
+        .then((r) => {
+          if (r?.isNew) setDismissed(false);
+        })
         .catch(() => {});
     });
     return () => sub.remove();
@@ -83,10 +86,10 @@ function UpdatePromptInner() {
               setRestarting(true);
               Updates.reloadAsync().catch(() => setRestarting(false));
             }}
-            style={[styles.primary, { backgroundColor: theme.accent }]}
+            style={[styles.primary, { backgroundColor: theme.primary }]}
             accessibilityRole="button"
           >
-            {restarting ? <ActivityIndicator color={theme.accentText} /> : <Text style={[styles.primaryText, { color: theme.accentText }]}>Restart now</Text>}
+            {restarting ? <ActivityIndicator color={theme.primaryText} /> : <Text style={[styles.primaryText, { color: theme.primaryText }]}>Restart now</Text>}
           </Pressable>
           <Pressable onPress={() => setDismissed(true)} style={styles.secondary} accessibilityRole="button">
             <Text style={[styles.secondaryText, { color: theme.textMuted }]}>Later</Text>
@@ -118,10 +121,10 @@ export function WhatsNew({ onClose }: { onClose: () => void }) {
           </View>
           <Pressable
             onPress={onClose}
-            style={({ pressed }) => [styles.primary, { backgroundColor: theme.accent, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+            style={({ pressed }) => [styles.primary, { backgroundColor: theme.primary, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
             accessibilityRole="button"
           >
-            <Text style={[styles.primaryText, { color: theme.accentText }]}>Got it</Text>
+            <Text style={[styles.primaryText, { color: theme.primaryText }]}>Got it</Text>
           </Pressable>
         </Animated.View>
       </View>
@@ -131,12 +134,12 @@ export function WhatsNew({ onClose }: { onClose: () => void }) {
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28 },
-  card: { width: '100%', maxWidth: 380, borderRadius: 24, borderWidth: StyleSheet.hairlineWidth, padding: 24, alignItems: 'center', gap: 10 },
-  title: { fontSize: font.title, fontWeight: '800', textAlign: 'center', marginTop: 6, letterSpacing: -0.3 },
+  card: { width: '100%', maxWidth: 380, borderRadius: 30, borderWidth: StyleSheet.hairlineWidth, padding: 24, alignItems: 'center', gap: 10 },
+  title: { fontFamily: fonts.head, fontSize: font.title - 1, lineHeight: 27, fontWeight: '800', textAlign: 'center', marginTop: 6, letterSpacing: -0.4 },
   body: { fontSize: font.body, lineHeight: 22, textAlign: 'center' },
   list: { alignSelf: 'stretch', marginTop: 6 },
   itemText: { fontSize: font.body, lineHeight: 22, paddingVertical: 10 },
-  primary: { alignSelf: 'stretch', height: 50, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginTop: 8 },
+  primary: { alignSelf: 'stretch', height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', marginTop: 8 },
   primaryText: { fontSize: font.headline, fontWeight: '800' },
   secondary: { paddingVertical: 8, paddingHorizontal: 20 },
   secondaryText: { fontSize: font.body, fontWeight: '700' },

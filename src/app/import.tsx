@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -34,7 +34,7 @@ export default function ImportScreen() {
   const [errors, setErrors] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
 
-  const plan = planImport(files, store.prompts, store.folders);
+  const plan = useMemo(() => planImport(files, store.prompts, store.folders), [files, store.prompts, store.folders]);
 
   const choose = async () => {
     setBusy(true);
@@ -68,10 +68,10 @@ export default function ImportScreen() {
         onPress={choose}
         disabled={busy}
         accessibilityRole="button"
-        style={({ pressed }) => [styles.choose, { backgroundColor: theme.accent, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+        style={({ pressed }) => [styles.choose, { backgroundColor: theme.primary, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
       >
-        {busy ? <ActivityIndicator color={theme.accentText} /> : <Ionicons name="folder-open-outline" size={20} color={theme.accentText} />}
-        <Text style={[styles.chooseText, { color: theme.accentText }]}>{files.length ? 'Choose other files' : 'Choose files'}</Text>
+        {busy ? <ActivityIndicator color={theme.primaryText} /> : <Ionicons name="folder-open-outline" size={20} color={theme.primaryText} />}
+        <Text style={[styles.chooseText, { color: theme.primaryText }]}>{files.length ? 'Choose other files' : 'Choose files'}</Text>
       </Pressable>
 
       {(files.length > 0 || errors.length > 0) && (
@@ -180,7 +180,7 @@ const styles = StyleSheet.create({
   lede: { fontSize: font.body, lineHeight: 22 },
   choose: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, height: 52, borderRadius: 26 },
   chooseText: { fontSize: font.headline, fontWeight: '800' },
-  plan: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, padding: 16, gap: 10 },
+  plan: { borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, padding: 16, gap: 10 },
   fileRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   fileName: { flex: 1, fontSize: font.body, fontWeight: '600' },
   fileCount: { fontSize: font.footnote },
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
   add: { height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
   addText: { fontSize: font.body, fontWeight: '800' },
   heading: { fontSize: font.footnote, fontWeight: '700', paddingHorizontal: 4, marginTop: 8 },
-  sources: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth },
+  sources: { borderRadius: 22, borderWidth: StyleSheet.hairlineWidth },
   source: { flexDirection: 'row', gap: 12, padding: 14, alignItems: 'flex-start' },
   sourceIcon: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   sourceName: { fontSize: font.body, fontWeight: '700' },

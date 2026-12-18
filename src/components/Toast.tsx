@@ -7,8 +7,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/AppText';
 import { font, fonts, useTheme } from '@/lib/theme';
 
-// The companion: the note from the app icon (DESIGN.md).
-const NOTE = require('../../assets/brand/note.png');
+// The companion: the note from the app icon, as a solid object (DESIGN.md).
+const NOTE = require('../../assets/3d/note-small.webp');
 
 /** "Copied" messages become the sticker; the words after "Copied —" ride under it. */
 function copiedLine(message: string): string | null {
@@ -34,10 +34,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [action, setAction] = useState<ToastAction | null>(null);
   const [visible, setVisible] = useState(false);
   const [opacity] = useState(() => new Animated.Value(0));
+  // The note on the sticker comes in edge-on and swings round to face you.
+  const [swing] = useState(() => new Animated.Value(1));
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const hide = useCallback(() => {
-    Animated.timing(opacity, { toValue: 0, duration: 200, easing: Easing.bezier(0.23, 1, 0.32, 1), useNativeDriver: true }).start(() => setVisible(false));
+    Animated.timing(opacity, { toValue: 0, duration: 200, easing: Easing.bezier(0.23, 1, 0.32, 1), useNativeDriver: true }).start(({ finished }) => {
+      // Cut short by a new message: that one is on screen now, so it stays.
+      if (finished) setVisible(false);
+    });
   }, [opacity]);
 
   const show = useCallback<ShowToast>(
@@ -47,17 +52,22 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       setVisible(true);
       if (timer.current) clearTimeout(timer.current);
       // The sticker pops in on a spring; with reduced motion everything only fades.
-      if (copiedLine(msg) !== null && !reduced) Animated.spring(opacity, { toValue: 1, speed: 16, bounciness: 9, useNativeDriver: true }).start();
-      else Animated.timing(opacity, { toValue: 1, duration: 180, easing: Easing.bezier(0.23, 1, 0.32, 1), useNativeDriver: true }).start();
+      if (copiedLine(msg) !== null && !reduced) {
+        Animated.spring(opacity, { toValue: 1, speed: 16, bounciness: 9, useNativeDriver: true }).start();
+        swing.setValue(0);
+        Animated.spring(swing, { toValue: 1, speed: 7, bounciness: 13, useNativeDriver: true }).start();
+      } else Animated.timing(opacity, { toValue: 1, duration: 180, easing: Easing.bezier(0.23, 1, 0.32, 1), useNativeDriver: true }).start();
       // Toasts with an action (Undo) stay up longer so there's time to tap it.
       timer.current = setTimeout(hide, duration ?? (act ? 4000 : 1400));
     },
-    [opacity, hide, reduced],
+    [opacity, swing, hide, reduced],
   );
 
   return (
     <ToastCtx.Provider value={show}>
       {children}
+      {/* Keeps the note's picture in memory: read only when the sticker pops, it would miss its own swing. */}
+      <Image source={NOTE} fadeDuration={0} accessible={false} style={[styles.note, styles.warm]} />
       {visible && copiedLine(message) !== null && !action ? (
         // DESIGN.md, "Copied": the note with a tilted mint sticker.
         <Animated.View
@@ -79,7 +89,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           ]}
         >
           <View style={styles.stickerRow}>
-            <Image source={NOTE} style={styles.note} accessible={false} />
+            <Animated.Image
+              source={NOTE}
+              fadeDuration={0}
+              accessible={false}
+              style={[styles.note, { transform: [{ perspective: 500 }, { rotate: '-8deg' }, { rotateY: swing.interpolate({ inputRange: [0, 1], outputRange: ['-86deg', '0deg'] }) }] }]}
+            />
             <View style={[styles.stickerPill, { backgroundColor: theme.accent }]}>
               <Text style={[styles.stickerText, { color: theme.accentText }]}>Copied!</Text>
             </View>
@@ -135,7 +150,9 @@ const styles = StyleSheet.create({
   text: { fontSize: font.body, fontWeight: '600', flexShrink: 1 },
   sticker: { position: 'absolute', alignSelf: 'center', alignItems: 'center', gap: 8, maxWidth: '90%' },
   stickerRow: { flexDirection: 'row', alignItems: 'center' },
-  note: { width: 54, height: 61, marginRight: -10, zIndex: 1, transform: [{ rotate: '-8deg' }] },
+  // The picture has a margin for its shadow; these margins take it back.
+  note: { width: 85, height: 90, marginVertical: -15, marginLeft: -14, marginRight: -22, zIndex: 1 },
+  warm: { position: 'absolute', left: 0, top: 0, opacity: 0, zIndex: -1, pointerEvents: 'none' },
   stickerPill: { paddingLeft: 20, paddingRight: 18, paddingVertical: 7, borderRadius: 14, transform: [{ rotate: '-5deg' }], boxShadow: '0 6px 0 -2px rgba(17,20,24,0.25)' },
   stickerText: { fontFamily: fonts.head, fontSize: font.title2, lineHeight: 32, fontWeight: '800', letterSpacing: -0.4 },
   stickerSub: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 18 },

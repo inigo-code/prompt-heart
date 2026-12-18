@@ -7,11 +7,15 @@ type Versioned = { id: string; modifiedAt: number };
 export function mergeRecords<T extends Versioned>(local: T[], remote: T[]): T[] {
   if (remote.length === 0) return local;
   const byId = new Map(local.map((r) => [r.id, r]));
+  let changed = false;
   for (const r of remote) {
     const mine = byId.get(r.id);
-    if (!mine || r.modifiedAt > mine.modifiedAt) byId.set(r.id, r);
+    if (mine && r.modifiedAt <= mine.modifiedAt) continue;
+    byId.set(r.id, r);
+    changed = true;
   }
-  return [...byId.values()];
+  // A sync reads the last few records again; when they're the ones already here, the list stays the same list.
+  return changed ? [...byId.values()] : local;
 }
 
 /**
@@ -21,18 +25,23 @@ export function mergeRecords<T extends Versioned>(local: T[], remote: T[]): T[] 
 export function mergePrompts(local: Prompt[], remote: Prompt[]): Prompt[] {
   if (remote.length === 0) return local;
   const byId = new Map(local.map((p) => [p.id, p]));
+  let changed = false;
   for (const r of remote) {
     const mine = byId.get(r.id);
     if (!mine) {
       byId.set(r.id, r);
+      changed = true;
       continue;
     }
     const base = r.modifiedAt > mine.modifiedAt ? r : mine;
     const copyCount = Math.max(mine.copyCount, r.copyCount);
     const lastCopiedAt = Math.max(mine.lastCopiedAt ?? 0, r.lastCopiedAt ?? 0) || null;
-    byId.set(r.id, base.copyCount === copyCount && base.lastCopiedAt === lastCopiedAt ? base : { ...base, copyCount, lastCopiedAt });
+    const merged = base.copyCount === copyCount && base.lastCopiedAt === lastCopiedAt ? base : { ...base, copyCount, lastCopiedAt };
+    if (merged === mine) continue;
+    byId.set(r.id, merged);
+    changed = true;
   }
-  return [...byId.values()];
+  return changed ? [...byId.values()] : local;
 }
 
 /** What identifies the uploaded state of a prompt: its text version plus its copy count. */

@@ -1,20 +1,20 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInLeft, FadeInRight, FadeOut, FadeOutLeft, FadeOutRight, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text, TextInput } from '@/components/AppText';
 import { AppBadge } from '@/components/AppBadge';
-import { AppMark } from '@/components/BrandTitle';
 import { KeyboardSafe } from '@/components/KeyboardSafe';
+import { Note3D } from '@/components/Note3D';
 import { Tap } from '@/components/Tap';
 import { AI_APPS } from '@/lib/ai';
 import { APP_NAME, APP_TAGLINE } from '@/lib/app';
 import { fillTemplate } from '@/lib/templates';
-import { font, useTheme } from '@/lib/theme';
+import { font, fonts, useTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useSettings } from '@/settings/SettingsProvider';
 import { useSync } from '@/sync/SyncProvider';
@@ -35,9 +35,7 @@ function StepCount({ step, theme }: { step: number; theme: Theme }) {
 function Welcome({ theme }: { theme: Theme }) {
   return (
     <View style={styles.welcome}>
-      <Animated.View entering={ZoomIn.springify().damping(16).stiffness(180)}>
-        <AppMark size={112} />
-      </Animated.View>
+      <Note3D height={280} style={styles.note} />
       <Text style={[styles.brand, { color: theme.text }]} accessibilityRole="header">
         {APP_NAME}
       </Text>
@@ -54,11 +52,20 @@ function FillDemo({ theme }: { theme: Theme }) {
   const filled = fillTemplate(SAMPLE, { topic: topic.trim() });
   const [before, after] = SAMPLE.split('{{topic}}');
   const ready = topic.trim().length > 0;
+  const tick = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (tick.current) clearTimeout(tick.current);
+  }, []);
 
   const copy = async () => {
-    await Clipboard.setStringAsync(filled);
+    try {
+      await Clipboard.setStringAsync(filled);
+    } catch {
+      return; // nothing was copied, so no tick
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
+    if (tick.current) clearTimeout(tick.current);
+    tick.current = setTimeout(() => setCopied(false), 1600);
   };
 
   return (
@@ -188,9 +195,9 @@ export function Onboarding() {
           <Tap
             onPress={last ? finish : () => go(step + 1)}
             accessibilityRole="button"
-            style={[styles.next, { backgroundColor: theme.accent }]}
+            style={[styles.next, { backgroundColor: theme.primary }]}
           >
-            <Text style={[styles.nextText, { color: theme.accentText }]}>{step === 0 ? 'Get started' : last ? `Start using ${APP_NAME}` : 'Next'}</Text>
+            <Text style={[styles.nextText, { color: theme.primaryText }]}>{step === 0 ? 'Get started' : last ? `Start using ${APP_NAME}` : 'Next'}</Text>
           </Tap>
           {last && sync.status !== 'unconfigured' && (
             <Animated.View entering={FadeIn.duration(220).delay(120)}>
@@ -223,17 +230,19 @@ const styles = StyleSheet.create({
   scroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24, paddingVertical: 16 },
   page: { gap: 16 },
   welcome: { alignItems: 'center', gap: 12 },
-  brand: { fontSize: 34, fontWeight: '800', letterSpacing: -0.8, marginTop: 12 },
+  // The picture holds a margin for the shadow, taken back here.
+  note: { marginTop: -38, marginBottom: -30 },
+  brand: { fontFamily: fonts.head, fontSize: font.display, lineHeight: 40, fontWeight: '800', letterSpacing: -0.9 },
   center: { textAlign: 'center', maxWidth: 300 },
-  title: { fontSize: 28, fontWeight: '800', lineHeight: 34, letterSpacing: -0.6 },
+  title: { fontFamily: fonts.head, fontSize: font.largeTitle, fontWeight: '800', lineHeight: 35, letterSpacing: -0.7 },
   lead: { fontSize: font.headline, lineHeight: 24 },
-  input: { fontSize: font.headline, height: 56, paddingHorizontal: 16, borderRadius: 16, borderWidth: 1.5, marginTop: 8 },
-  preview: { padding: 16, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth },
+  input: { fontSize: font.headline, height: 56, paddingHorizontal: 18, borderRadius: 22, borderWidth: 1.5, marginTop: 8 },
+  preview: { padding: 18, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth },
   previewText: { fontSize: font.body, lineHeight: 22 },
-  demoCopy: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, height: 48, borderRadius: 14 },
+  demoCopy: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, height: 48, borderRadius: 24 },
   demoCopyText: { fontSize: font.body, fontWeight: '700' },
   apps: { gap: 8, marginTop: 8 },
-  app: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingHorizontal: 14, borderRadius: 14, borderWidth: 1 },
+  app: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingHorizontal: 14, borderRadius: 22, borderWidth: 1 },
   appText: { flex: 1, fontSize: font.body, fontWeight: '700' },
   bottom: { paddingHorizontal: 24, paddingTop: 8, gap: 4 },
   next: { height: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center' },

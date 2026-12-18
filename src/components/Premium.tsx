@@ -36,6 +36,6 @@ export function PremiumCard({ theme, title, children, style }: { theme: Theme; t
 const styles = StyleSheet.create({
   badge: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', borderRadius: 6, paddingHorizontal: 7, paddingVertical: 3 },
   badgeText: { fontSize: 11, fontWeight: '800', letterSpacing: 0.8 },
-  card: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 8 },
+  card: { borderRadius: 22, borderWidth: 1, padding: 16, gap: 8 },
   title: { fontSize: font.headline, fontWeight: '800', letterSpacing: -0.2 },
 });

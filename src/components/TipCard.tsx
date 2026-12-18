@@ -34,7 +34,7 @@ export function TipCard({ theme, title, children, onDismiss, action }: Props) {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, paddingTop: 14, paddingHorizontal: 16, paddingBottom: 6, gap: 4, marginBottom: 4 },
+  card: { borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, paddingTop: 14, paddingHorizontal: 16, paddingBottom: 6, gap: 4, marginBottom: 4 },
   title: { fontSize: font.body, fontWeight: '700' },
   body: { fontSize: font.footnote, lineHeight: 20 },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 4, marginRight: -8 },

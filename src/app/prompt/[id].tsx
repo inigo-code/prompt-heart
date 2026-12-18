@@ -197,22 +197,26 @@ function PromptEditor() {
   };
 
   const finishEditing = () => {
+    // The tag field goes away with the editor, before its blur could add what's in it.
+    if (tagInput.trim()) addTag();
     Keyboard.dismiss();
     if (!id) leave();
     else setEditing(false);
   };
 
   // A prompt cleared out completely is removed for good rather than sent to Trash.
-  const latest = useRef({ id, draft, images });
+  const latest = useRef({ id, draft, images, tagInput });
   useEffect(() => {
-    latest.current = { id, draft, images };
+    latest.current = { id, draft, images, tagInput };
   });
   useEffect(
     () => () => {
-      const { id: lastId, draft: d, images: imgs } = latest.current;
+      const { id: lastId, draft: d, images: imgs, tagInput: halfTag } = latest.current;
       // Only a prompt that's still here: one that never existed (an old link) or is already gone has nothing to remove.
       const live = lastId !== null && store.sync.getSnapshot().prompts.some((p) => p.id === lastId && p.deletedAt === null);
       if (live && !d.title.trim() && !d.body.trim() && imgs.length === 0) store.purgePrompt(lastId);
+      // Leaving with a tag still in its box keeps it, like tapping out of the box does.
+      else if (live && normalizeTag(halfTag) && !d.tags.includes(normalizeTag(halfTag))) store.updatePrompt(lastId, { tags: [...d.tags, normalizeTag(halfTag)] });
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
@@ -261,7 +265,11 @@ function PromptEditor() {
       const ids = await pickImages();
       if (ids.length === 0) return;
       if (id) store.attachImages(id, ids);
-      else setId(store.createPrompt({ ...draft, images: ids }).id);
+      else {
+        createdHere.current = true;
+        snapped.current = true;
+        setId(store.createPrompt({ ...draft, images: ids }).id);
+      }
     } catch (e) {
       toast(shownError(e, "Couldn't add that image. Try another one."));
     } finally {
@@ -670,7 +678,7 @@ const styles = StyleSheet.create({
   bleedContent: { paddingHorizontal: 20 },
   tag: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 11, height: 30, borderRadius: 15 },
   tagInput: { minWidth: 80, fontSize: font.body, height: 28, paddingVertical: 0 },
-  launch: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth },
+  launch: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth },
   launchTitle: { fontSize: font.body, fontWeight: '700' },
   launchSub: { fontSize: font.caption, marginTop: 1 },
   addImage: {
@@ -691,13 +699,13 @@ const styles = StyleSheet.create({
   sheet: { borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 18, paddingVertical: 10, marginTop: 4 },
   // On paper the text sits straight on the colour, like a card's.
   onPaper: { marginTop: 2 },
-  details: { borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, marginTop: 8 },
+  details: { borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, marginTop: 8 },
   detailRow: { paddingVertical: 13, gap: 10 },
   detailHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   detailLabel: { fontSize: font.body, fontWeight: '500' },
   detailValue: { flex: 1, fontSize: font.body, fontWeight: '600', textAlign: 'right' },
   detailPills: { paddingLeft: 27 },
-  blank: { paddingHorizontal: 10, height: 28, borderRadius: 8, justifyContent: 'center' },
+  blank: { paddingHorizontal: 10, height: 28, borderRadius: 14, justifyContent: 'center' },
   blankText: { fontSize: font.footnote, fontWeight: '700' },
   footer: { fontSize: font.caption, textAlign: 'right' },
 });

@@ -136,7 +136,19 @@ export const ACCENTS: Record<AccentKey, AccentSpec> = {
 // backgrounds: the soft fills are too pale on the cream ground for those.
 const INK_ON_LIGHT: Record<AccentKey, string> = { mint: '#18714F', amber: '#8F5E00', blue: '#2F5FC4', rose: '#BF3768' };
 
+const built = new Map<string, Theme>();
+
+/** The same look always gives the same object, so a memoised card can tell that nothing changed. */
 export function buildTheme(isDark: boolean, accent: AccentKey): Theme {
+  const key = `${isDark}:${accent}`;
+  const known = built.get(key);
+  if (known) return known;
+  const made = makeTheme(isDark, accent);
+  built.set(key, made);
+  return made;
+}
+
+function makeTheme(isDark: boolean, accent: AccentKey): Theme {
   const base = isDark ? dark : light;
   const [a, aText, aSoft] = ACCENTS[accent][isDark ? 'dark' : 'light'];
   const themed = { ...base, accent: a, accentInk: isDark ? a : INK_ON_LIGHT[accent], accentText: aText, accentSoft: aSoft };
@@ -147,9 +159,15 @@ export function buildTheme(isDark: boolean, accent: AccentKey): Theme {
 
 export { PAPER, paperFor } from '@/lib/paper';
 
+const onPaper = new WeakMap<Theme, Map<string, Theme>>();
+
 /** The theme for things drawn on paper (a prompt's read view, a coloured card): ink on colour, day or night. */
 export function paperTheme(base: Theme, paper: string): Theme {
-  return {
+  let papers = onPaper.get(base);
+  if (!papers) onPaper.set(base, (papers = new Map()));
+  const known = papers.get(paper);
+  if (known) return known;
+  const made: Theme = {
     ...base,
     dark: false,
     bg: paper,
@@ -168,6 +186,8 @@ export function paperTheme(base: Theme, paper: string): Theme {
     chipActive: INK,
     chipActiveText: '#FFFFFF',
   };
+  papers.set(paper, made);
+  return made;
 }
 
 export function useTheme(): Theme {

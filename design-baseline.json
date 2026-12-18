@@ -1,0 +1,39 @@
+{
+  "tool": "mobile-design-review",
+  "version": 1,
+  "date": "2026-12-18",
+  "designDoc": "DESIGN.md",
+  "scope": "Home (pinned stack, empty, no match), prompt library tiles, Trash, onboarding, Copied sticker, and the older screens polished on 2026-12-18 (categories, import, sync, settings, profile, editor)",
+  "passes": ["static", "live: Android emulator (release build, API 36, x86_64)", "live: Expo web at phone width"],
+  "designScore": "A",
+  "slopScore": "A",
+  "categories": {
+    "navigation": "A-",
+    "anatomy": "A-",
+    "typography": "A-",
+    "color": "A",
+    "surfaces": "A",
+    "states": "A",
+    "motion": "A",
+    "forms": "A-",
+    "performance": "A",
+    "copy": "A"
+  },
+  "findings": [
+    { "id": "FINDING-001", "impact": "medium", "category": "anatomy", "summary": "At rest the + button sits over the copy button of the card below the pinned stack (on a 1080x2400 screen); already on Inigo's open list in design/README.md", "status": "open" },
+    { "id": "FINDING-002", "impact": "medium", "category": "navigation", "summary": "The prompt library shows its ten category tiles before the first prompt, so a ready-made prompt is a scroll or a tap away; already on Inigo's open list", "status": "open" },
+    { "id": "FINDING-003", "impact": "medium", "category": "typography", "summary": "Text stops growing at 1.3x (MAX_FONT_SCALE in AppText.tsx), so someone at 200% system text gets 130%", "status": "open" },
+    { "id": "FINDING-004", "impact": "polish", "category": "color", "summary": "A prompt opened at night fills the screen with its bright paper colour; already on Inigo's open list", "status": "open" },
+    { "id": "FINDING-005", "impact": "polish", "category": "surfaces", "summary": "Library tiles use radius 24, which DESIGN.md's radius list doesn't name (list cards 22, pinned 26)", "status": "open" },
+    { "id": "FINDING-006", "impact": "polish", "category": "copy", "tell": 30, "summary": "Home opens with 'Good evening, Maya'; small and personal, but a greeting the content doesn't need", "status": "open" },
+    { "id": "FINDING-007", "impact": "polish", "category": "copy", "tell": 27, "summary": "Empty Trash has a 'Back to prompts' button beside the header's back arrow", "status": "open" },
+    { "id": "FINDING-008", "impact": "medium", "category": "forms", "tell": 34, "summary": "Sync sign-in fields are labelled only by their placeholders (you@example.com, Password), which vanish as you type", "status": "open" }
+  ],
+  "unverified": [
+    "feel and frame rate on a real phone (emulator frame times are not representative)",
+    "haptic timing on hardware",
+    "keyboard behaviour on the sync and editor screens on a device",
+    "Tamil text in the new 3D tiles and stack",
+    "reduced motion on Android (checked in the web build only)"
+  ]
+}
