@@ -55,7 +55,7 @@ note come from the icon.
 ## The parts
 
 - **Home:** the app icon and a greeting line with the sync, profile and settings buttons; a big "Your prompts" title;
-  the search pill; filter chips, led by the Library shortcut (a soft accent fill with an accent edge and a library icon,
+  the search pill; filter chips, led by the Library shortcut (a soft accent fill with an accent edge and three 3D books,
   so it is easy to find but never looks like a chosen filter); the Open in row, where each AI app is a chip with its badge and its name; the pinned
   stack; then the list.
 - **The pinned stack:** up to three pinned prompts as a tilted stack, like the cards in the icon. Swipe the top card
@@ -132,7 +132,8 @@ screen, and it is the only thing in the app with a face.
   gold object). They sit on the category's paper, never in a box.
 - They are all shot in one studio (`Heart Apps/Tools/expo/prompt-heart-3d`): soft matte material, rounded edges, one key
   light from the upper left, a soft shadow falling to the lower right. Their colours come from the papers, ink and mint.
-- They mark a place or an empty screen. They never replace a button's icon, never repeat down a list, and never carry
+- They mark a place or an empty screen. They never replace a button's icon (the Library
+  shortcut on Home is the one exception, Inigo 2026-12-18), never repeat down a list, and never carry
   meaning that the words beside them don't. Screen readers skip them.
 
 ## Motion

@@ -14,6 +14,7 @@ const OBJECTS = {
   career: require('../../assets/3d/career.webp'),
   prompting: require('../../assets/3d/prompting.webp'),
   bin: require('../../assets/3d/bin.webp'),
+  library: require('../../assets/3d/library.webp'),
 };
 
 export type ObjectName = keyof typeof OBJECTS;

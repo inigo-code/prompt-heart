@@ -373,7 +373,7 @@ const Home = memo(function Home() {
           <Chip
             label="Library"
             variant="feature"
-            leading={<Ionicons name="library-outline" size={18} color={theme.accentInk} />}
+            leading={<Object3D name="library" size={36} style={styles.libraryObject} />}
             theme={theme}
             accessibilityLabel="Browse the prompt library"
             onPress={() => router.push('/library')}
@@ -750,6 +750,8 @@ const styles = StyleSheet.create({
   greetingRow: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 10 },
   greeting: { flex: 1, minWidth: 0, fontSize: font.body - 1, fontWeight: '500' },
   bigTitle: { fontFamily: fonts.head, fontSize: font.display, lineHeight: 38, fontWeight: '800', letterSpacing: -0.9, marginTop: -10 },
+  // Taller than the chip's text, with its margins taken back so the chip keeps the height of the others.
+  libraryObject: { marginVertical: -6, marginLeft: -5, marginRight: -3 },
   chipDot: { width: 10, height: 10, borderRadius: 5, marginLeft: 7 },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 2, flexShrink: 0, marginRight: -6 },
   iconBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },

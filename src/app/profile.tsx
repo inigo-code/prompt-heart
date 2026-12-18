@@ -16,6 +16,8 @@ import { Row, Section } from '@/components/SettingsUI';
 import { useToast } from '@/components/Toast';
 import { shownError } from '@/lib/errors';
 import { deleteLocalImage } from '@/lib/images';
+import { PatronBadge, usePatron } from '@/lib/premium';
+import { premiumUi } from '@/lib/premiumSetup';
 import type { Theme } from '@/lib/theme';
 import { font, fonts, useTheme } from '@/lib/theme';
 import { useForgetAllBlanks } from '@/lib/useCopyPrompt';
@@ -52,6 +54,7 @@ export default function ProfileScreen() {
   const sync = useSync();
   const store = usePromptStore();
   const signedIn = !!sync.user;
+  const patron = usePatron().visible;
 
   const activity = useActivity();
   const history = useHistory();
@@ -195,6 +198,8 @@ export default function ProfileScreen() {
           ) : (
             <Animated.View entering={FadeIn.duration(200)} style={styles.who}>
               <Text style={[styles.hello, { color: profile.name ? theme.text : theme.textMuted }]}>{profile.name || 'Add your name'}</Text>
+              {/* Your patron badge, while "Show my badge" is on (Settings › Support Heart Apps). */}
+              <PatronBadge ui={premiumUi(theme)} level={patron} style={styles.patron} />
               {!!profile.bio && <Text style={[styles.bio, { color: theme.text }]}>{profile.bio}</Text>}
               {sync.user?.email && <Text style={[styles.email, { color: theme.textMuted }]}>{sync.user.email}</Text>}
               <Tap
@@ -405,6 +410,7 @@ const styles = StyleSheet.create({
   nameSaveText: { fontSize: font.body, fontWeight: '800' },
   aboutActions: { flexDirection: 'row', gap: 8 },
   who: { alignItems: 'center', gap: 4 },
+  patron: { alignSelf: 'center', marginVertical: 2 },
   editor: { alignSelf: 'stretch', borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden', marginTop: 8 },
   editChip: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 40, paddingHorizontal: 16, borderRadius: 20, marginTop: 10 },
   editChipText: { fontSize: font.body, fontWeight: '700' },
