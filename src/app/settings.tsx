@@ -7,12 +7,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ActionSheet } from '@/components/ActionSheet';
 import { AppBadge } from '@/components/AppBadge';
 import { Avatar } from '@/components/Avatar';
+import { PremiumBadge } from '@/components/Premium';
+import { openPremium, useExtraAccess } from '@/components/PremiumGate';
 import { ControlRow, Row, Section, Segmented, ToggleRow } from '@/components/SettingsUI';
 import { useToast } from '@/components/Toast';
 import { AI_APPS } from '@/lib/ai';
 import { APP_NAME, HEART_APPS } from '@/lib/app';
 import { exportBackup, exportCsv, exportMarkdown, pickBackup, restoreBackupImages } from '@/lib/backup';
 import { shownError } from '@/lib/errors';
+import { PREMIUM_COPY_EN, usePatron, usePremiumState } from '@/lib/premium';
+import { PAPER_SETS } from '@/lib/paper';
 import { ACCENTS, useTheme } from '@/lib/theme';
 import { LIBRARY_PROMPTS } from '@/library/prompts';
 import { useAppLock } from '@/lock/AppLockProvider';
@@ -37,12 +41,15 @@ const SYNC_LABEL = {
 
 export default function SettingsScreen() {
   const theme = useTheme();
+  const access = useExtraAccess();
   const insets = useSafeAreaInsets();
   const toast = useToast();
   const { settings, update, reset } = useSettings();
   const lock = useAppLock();
   const store = usePromptStore();
   const sync = useSync();
+  const premium = usePremiumState();
+  const patron = usePatron();
   const profile = useProfile();
   const [busy, setBusy] = useState<'backup' | 'markdown' | 'csv' | 'import' | null>(null);
   const [resetting, setResetting] = useState(false);
@@ -115,6 +122,27 @@ export default function SettingsScreen() {
         )}
       </Section>
 
+      {/* Only where something can be bought (the Play build), or when the account already has something. */}
+      {(premium.available || premium.premium || !!patron.level) && (
+        <Section theme={theme} title="Premium and support">
+          <Row
+            theme={theme}
+            icon="star-outline"
+            label={`${APP_NAME} Premium`}
+            value={premium.premium ? 'On' : undefined}
+            onPress={() => router.push('/premium')}
+          />
+          <Row
+            theme={theme}
+            icon="heart-outline"
+            label="Support Heart Apps"
+            value={patron.level ? PREMIUM_COPY_EN.levels[patron.level].name : undefined}
+            onPress={() => router.push('/support')}
+            last
+          />
+        </Section>
+      )}
+
       <Section theme={theme} title="Appearance">
         <ControlRow theme={theme} label="Theme">
           <Segmented
@@ -149,6 +177,16 @@ export default function SettingsScreen() {
             })}
           </View>
         </ControlRow>
+        {access !== 'hidden' && (
+          <Row
+            theme={theme}
+            icon="color-palette-outline"
+            label="Papers and app icon"
+            value={access === 'open' ? PAPER_SETS[settings.papers].label : undefined}
+            right={access === 'locked' ? <PremiumBadge theme={theme} /> : undefined}
+            onPress={() => router.push('/papers')}
+          />
+        )}
         <ControlRow theme={theme} label="Home layout">
           <Segmented
             theme={theme}
@@ -274,6 +312,15 @@ export default function SettingsScreen() {
           busy={busy === 'csv'}
           onPress={() => run('csv', async () => (await exportCsv(store.prompts, store.folders), null))}
         />
+        {access !== 'hidden' && (
+          <Row
+            theme={theme}
+            icon="book-outline"
+            label="Prompt book (PDF)"
+            right={access === 'locked' ? <PremiumBadge theme={theme} /> : undefined}
+            onPress={() => (access === 'open' ? router.push('/book') : openPremium())}
+          />
+        )}
         <Row theme={theme} icon="push-outline" label="Import backup" busy={busy === 'import'} onPress={doImport} />
         <Row theme={theme} icon="enter-outline" label="Import from other apps" onPress={() => router.push('/import')} />
         <Row

@@ -30,6 +30,11 @@ note come from the icon.
   at night with ink on top: Mint #7FD8B4 (the default), Amber #F2B84B, Sky #78A6FF and Rose #F2849F. Sky and Rose are
   a step stronger than the sky and rose papers so "yours" still stands apart. Green and Violet were dropped on
   2026-12-12 (green was nearly mint; violet is the stock AI-app look); anyone on them moves to Mint once.
+- **Paper sets** (Premium, Settings → Papers and app icon): Playful (the papers above), Chalk, Riso and Midnight
+  (`PAPER_SETS`). Each set has the same eight papers in the same hues, so a folder lands on the same family in every
+  set. Every paper passes 4.5:1 for ink (a test checks), and none is mint. Screens never name a hex: they use
+  `paperFor`, `paper('butter')` or `paperChoices()`, which follow the set in use. Without Premium, Playful is used and
+  the choice is kept.
 - Purple is only lilac paper, never the accent: purple on black is what most prompt apps look like.
 - The folder's own strong colour is still used for small dots in chips and labels.
 - Screens never hold a colour of their own. They read the theme (`useTheme()`, `paperFor`, `paperTheme`).
@@ -75,6 +80,32 @@ note come from the icon.
   so the button never covers it. It doesn't show at the top or on a short list, such as one folder.
 - **Profile:** copies on the wide accent tile (with how many prompts, and how many have blanks), then active days in
   the last year and the most days in a row on paper tiles.
+
+- **Premium extras** (drawn from the board at `Heart Apps/Tools/expo/premium/board/prompt-heart-extras`). Each
+  extra shows a small gold mark and opens the Premium screen until it's bought; builds without Premium show none of it.
+  - *Smarter blanks:* a choice is a row of chips, a number a stepper, a date has quick picks (Today, Tomorrow, Next
+    Monday), an optional line is a switch; answers you've used come back as "Saved answers". The blank maker sheet adds
+    one from the format bar.
+  - *Chains:* a timeline of numbered dots (ink with a tick when copied). The open step is a card with its text and a
+    bulb note to yourself; the main button reads "Copy step 2". Steps are edited as cards with a number, title, text
+    and note.
+  - *Compare versions:* Before and Now pickers, then Changes/Before/Now. The prompt sits on its paper with new words
+    on the white marker and removed words struck through in the muted ink. Each change is a row with a round put-back
+    button.
+  - *Smart categories:* rules read as one sentence with pills in it ("Prompts in Work or Writing, copied 3 or more
+    times"), with a live count and paper previews. In the list they carry a folder-star icon and the rule as a
+    subtitle. Sub-categories sit indented under their parent with a turn-arrow.
+  - *Share as a link:* a sheet with the paper preview, the short link and Copy, "Show my name" and "Link is on"
+    switches. Opened links show the prompts as cards with Copy, and "Save to my prompts" (free).
+  - *Packs:* in the library, one big cover for the newest pack ("New in December", title in Bricolage, its 3D object on
+    the right), then tiles, each on its own paper with its object. A pack screen has the cover and its prompts.
+  - *Cards and the book:* the card is tilted 1.6° on the page with a soft shadow, as if it could be picked up; three
+    layouts (headline, whole prompt, title), a row of papers to pick, "Book" and "Share card". The book is A5: a fan
+    of the category papers on the cover, a contents page, then a paper band for each category.
+  - *Widgets:* the Category widget is the category's paper with ink rows; Quick copy is a grid of small paper cards on
+    the widget's card colour. A Premium widget without Premium is a quiet paper card that opens Premium.
+  - *Papers and icons:* each set is a row with a fan of five tilted leaves; app icons are the note on ink, butter,
+    coral and lilac, with a ring on the chosen one.
 
 ## The companion
 

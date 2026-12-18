@@ -1,3 +1,4 @@
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack, router, useIsFocused } from 'expo-router';
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
@@ -24,6 +25,7 @@ import type { AiApp } from '@/lib/ai';
 import { font, fonts, shadow, useTheme, visibleOn } from '@/lib/theme';
 import { openAiApp } from '@/lib/launch';
 import { useEnabledAiApps, useVisibleFolders } from '@/lib/useAiApps';
+import { fitsRules, plainFolders, withChildren } from '@/lib/smart';
 import { canShare, useCopyPrompt, useSharePrompt } from '@/lib/useCopyPrompt';
 import { LIBRARY_PROMPTS } from '@/library/prompts';
 import { useProfile } from '@/profile/ProfileProvider';
@@ -136,10 +138,14 @@ const Home = memo(function Home() {
     const q = search.trim().toLowerCase().replace(/^#/, '');
     // Typing a category's name finds its prompts (only categories that show on the cards).
     const categoryMatches = new Set(q ? folders.filter((f) => f.name.toLowerCase().includes(q)).map((f) => f.id) : []);
+    // A smart category shows the prompts that fit its rules; an ordinary one shows its own and those inside it.
+    const picked = filter.kind === 'folder' ? folders.find((f) => f.id === filter.id) : undefined;
+    const inFolder = filter.kind === 'folder' && !picked?.rules ? withChildren(folders, filter.id) : null;
     const list = prompts.filter((p) => {
       if (filter.kind === 'pinned' && !p.pinned) return false;
       if (filter.kind === 'copied' && !p.lastCopiedAt) return false;
-      if (filter.kind === 'folder' && p.folderId !== filter.id) return false;
+      if (picked?.rules && !fitsRules(p, picked.rules, undefined, folders)) return false;
+      if (inFolder && !(p.folderId && inFolder.has(p.folderId))) return false;
       if (filter.kind === 'tag' && !p.tags.includes(filter.tag)) return false;
       if (!q) return true;
       return (
@@ -381,7 +387,14 @@ const Home = memo(function Home() {
             return chip(
               f.name,
               { kind: 'folder', id: f.id },
-              app ? <AppBadge app={app} size={24} /> : <View style={[styles.chipDot, { backgroundColor: visibleOn(f.color, active ? theme.chipActive : theme.card) }]} />,
+              app ? (
+                <AppBadge app={app} size={24} />
+              ) : f.rules ? (
+                // A smart category wears a different mark from an ordinary one (the board's Apple Notes reference).
+                <MaterialCommunityIcons name="folder-star-outline" size={17} color={visibleOn(f.color, active ? theme.chipActive : theme.card)} />
+              ) : (
+                <View style={[styles.chipDot, { backgroundColor: visibleOn(f.color, active ? theme.chipActive : theme.card) }]} />
+              ),
             );
           })}
           {allTags.map((t) => chip(`#${t}`, { kind: 'tag', tag: t }))}
@@ -603,7 +616,7 @@ const Home = memo(function Home() {
         onClose={() => setBulkSheet(null)}
         actions={[
           { label: 'No category', icon: 'remove-circle-outline', onPress: () => moveTo(null, 'No category') },
-          ...folders.map((f) => {
+          ...plainFolders(folders).map((f) => {
             const app = aiAppForFolder(f.id);
             return {
               label: f.name,

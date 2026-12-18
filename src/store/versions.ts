@@ -2,11 +2,13 @@
 
 export const MAX_VERSIONS = 25;
 
-export type Version = { at: number; title: string; body: string };
+/** `name`: given in Compare versions (Premium), like "Before the client call". */
+export type Version = { at: number; title: string; body: string; name?: string };
 export type History = Record<string, Version[]>;
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
-const isVersion = (v: unknown): v is Version => isRecord(v) && typeof v.at === 'number' && typeof v.title === 'string' && typeof v.body === 'string';
+const isVersion = (v: unknown): v is Version =>
+  isRecord(v) && typeof v.at === 'number' && typeof v.title === 'string' && typeof v.body === 'string' && (v.name === undefined || typeof v.name === 'string');
 
 /** Reads saved history, skipping anything that isn't in the expected shape. Unreadable data gives an empty history. */
 export function parseHistory(raw: string | null): History {
@@ -46,6 +48,19 @@ export function mergeHistory(saved: History, recent: History): History {
   return all;
 }
 
+/** Gives a version a name, or takes it away with an empty one. The same object comes back when nothing changes. */
+export function nameVersion(history: History, promptId: string, at: number, name: string): History {
+  const list = history[promptId];
+  const i = list?.findIndex((v) => v.at === at) ?? -1;
+  if (!list || i < 0) return history;
+  const clean = name.replace(/\s+/g, ' ').trim().slice(0, 60);
+  if ((list[i].name ?? '') === clean) return history;
+  const next = { ...list[i] };
+  if (clean) next.name = clean;
+  else delete next.name;
+  return { ...history, [promptId]: list.map((v, j) => (j === i ? next : v)) };
+}
+
 /** Drops the prompts `keep` says no to. Returns the same object when nothing goes, so nothing is saved for nothing. */
 export function pruneHistory(history: History, keep: (promptId: string) => boolean): History {
   const ids = Object.keys(history);
@@ -60,7 +75,7 @@ export function pruneHistory(history: History, keep: (promptId: string) => boole
  */
 export const MAX_HISTORY_CHARS = 600_000;
 
-const size = (v: Version) => v.title.length + v.body.length + 60;
+const size = (v: Version) => v.title.length + v.body.length + (v.name?.length ?? 0) + 60;
 
 /** Lets the oldest versions go, across all prompts, until the rest fits. Each prompt's newest version goes last. */
 export function capHistory(history: History, max = MAX_HISTORY_CHARS): History {
@@ -68,7 +83,8 @@ export function capHistory(history: History, max = MAX_HISTORY_CHARS): History {
   for (const list of Object.values(history)) for (const v of list) total += size(v);
   if (total <= max) return history;
   const all = Object.entries(history).flatMap(([id, list]) => list.map((v, i) => ({ id, v, newest: i === 0 })));
-  all.sort((a, b) => Number(a.newest) - Number(b.newest) || a.v.at - b.v.at);
+  // Named versions were kept on purpose, so they go after the rest.
+  all.sort((a, b) => Number(a.newest) - Number(b.newest) || Number(!!a.v.name) - Number(!!b.v.name) || a.v.at - b.v.at);
   const gone = new Set<Version>();
   for (const { v } of all) {
     if (total <= max) break;

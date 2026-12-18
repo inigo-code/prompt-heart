@@ -11,20 +11,27 @@ import { KeyboardSafe } from '@/components/KeyboardSafe';
 import { ActionSheet } from '@/components/ActionSheet';
 import { AppBadge } from '@/components/AppBadge';
 import { Chip } from '@/components/Chip';
+import { BlankMakerSheet } from '@/components/BlankMakerSheet';
 import { FormatBar } from '@/components/FormatBar';
+import { openPremium, useExtraAccess } from '@/components/PremiumGate';
 import { ImageThumb } from '@/components/ImageThumb';
 import { ImageViewer } from '@/components/ImageViewer';
+import { ChainLabel, ChainSteps } from '@/components/ChainSteps';
 import { PromptText } from '@/components/PromptText';
+import { ShareLinkSheet } from '@/components/ShareLinkSheet';
+import { chainSteps } from '@/lib/chain';
+import { openStep, restartChain, stepCopied, useChainRun } from '@/lib/chainRun';
 import { useToast } from '@/components/Toast';
 import { shownError } from '@/lib/errors';
 import { applyFormat, formatStamp } from '@/lib/format';
 import type { FormatKind, Selection } from '@/lib/format';
 import { deleteLocalImage, imagesSupported, pickImages } from '@/lib/images';
-import { estimateTokens, extractVariables } from '@/lib/templates';
+import { blankLabel, estimateTokens, extractVariables } from '@/lib/templates';
 import { font, fonts, paperFor, paperTheme, shadow, useTheme, visibleOn } from '@/lib/theme';
 import { createUndo, textChange } from '@/lib/undo';
 import type { UndoKind } from '@/lib/undo';
 import { useEnabledAiApps, useLaunchApp, useVisibleFolders } from '@/lib/useAiApps';
+import { plainFolders } from '@/lib/smart';
 import { canShare, useCopyPrompt, useSharePrompt } from '@/lib/useCopyPrompt';
 import { useSettings } from '@/settings/SettingsProvider';
 import { useHistory } from '@/store/HistoryProvider';
@@ -175,6 +182,21 @@ function PromptEditor() {
     }
   };
 
+  // Premium's smart blanks: the maker puts its blank where the cursor was, over any selected words.
+  const access = useExtraAccess();
+  const [maker, setMaker] = useState<{ selected: string } | null>(null);
+  const smartBlank = () => {
+    if (access !== 'open') return openPremium();
+    const { start, end } = selectionRef.current;
+    Keyboard.dismiss();
+    setMaker({ selected: draft.body.slice(start, end) });
+  };
+  const insertBlank = (text: string) => {
+    const { start, end } = selectionRef.current;
+    type({ body: draft.body.slice(0, start) + text + draft.body.slice(end) }, 'action');
+    bodyRef.current?.focus();
+  };
+
   const format = (kind: FormatKind) => {
     const next = applyFormat(draft.body, selectionRef.current, kind);
     type({ body: next.text }, 'action');
@@ -183,7 +205,29 @@ function PromptEditor() {
     bodyRef.current?.focus();
   };
 
+  // A chain shows as its steps, except on phones that don't offer Premium, where it reads as the one prompt it also is.
+  const steps = prompt && access !== 'hidden' ? chainSteps(prompt) : null;
+  const run = useChainRun(steps && id ? id : undefined);
+  const copyStep = () => {
+    if (!prompt || !steps || !id) return;
+    const allDone = steps.every((_, i) => run.copiedAt[i] != null);
+    if (allDone && run.current === steps.length - 1) {
+      restartChain(id);
+      return;
+    }
+    const i = run.current;
+    // Same prompt id, so the steps share their typed answers; the sheet names the step.
+    copy({ ...prompt, title: `Step ${i + 1} of ${steps.length}: ${steps[i].title}`, body: steps[i].body }, { onCopied: () => stepCopied(id, i, steps.length) });
+  };
+
+  const [linking, setLinking] = useState(false);
+
   const startEditing = () => {
+    // A chain is edited step by step on its own screen.
+    if (steps && access === 'open' && id) {
+      router.push({ pathname: '/chain/[id]', params: { id } });
+      return;
+    }
     // Text that arrived from sync while reading is what gets edited, so old undo steps no longer apply.
     if (draft.title !== edited.title || draft.body !== edited.body) {
       undo.reset({ title: draft.title, body: draft.body });
@@ -336,6 +380,8 @@ function PromptEditor() {
           onUndo={() => stepBack(undo.undo())}
           onRedo={() => stepBack(undo.redo())}
           onFormat={format}
+          onSmartBlank={access === 'hidden' ? undefined : smartBlank}
+          smartLocked={access === 'locked'}
         />
       )}
 
@@ -358,15 +404,19 @@ function PromptEditor() {
             autoFocus={params.id === 'new'}
           />
         ) : (
+          <>
+          {steps && <ChainLabel count={steps.length} theme={ui} />}
           <Text selectable accessibilityRole="header" style={[styles.title, { color: draft.title ? ui.text : ui.textMuted }]}>
             {draft.title || 'Untitled'}
           </Text>
+          </>
         )}
 
         {editing && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={[styles.row, styles.bleedContent]}>
             <Chip label="No category" theme={ui} active={draft.folderId === null} onPress={() => change({ folderId: null })} />
-            {folders.map((f) => (
+            {/* Smart categories fill themselves, so a prompt is never filed in one. */}
+            {plainFolders(folders).map((f) => (
               <Chip
                 key={f.id}
                 label={f.name}
@@ -483,6 +533,8 @@ function PromptEditor() {
             textAlignVertical="top"
             scrollEnabled={false}
           />
+        ) : steps && id ? (
+          <ChainSteps steps={steps} run={run} theme={ui} onOpen={(i) => openStep(id, i)} />
         ) : draft.body ? (
           <View style={paper ? styles.onPaper : [styles.sheet, { backgroundColor: ui.card, borderColor: ui.border, boxShadow: shadow.subtle }]}>
             <PromptText body={draft.body} theme={ui} />
@@ -499,7 +551,7 @@ function PromptEditor() {
                 <View style={[styles.row, styles.wrap, styles.detailPills]}>
                   {variables.map((v) => (
                     <View key={v} style={[styles.blank, { backgroundColor: ui.accentSoft }]}>
-                      <Text style={[styles.blankText, { color: ui.accentInk }]}>{v}</Text>
+                      <Text style={[styles.blankText, { color: ui.accentInk }]}>{blankLabel(v)}</Text>
                     </View>
                   ))}
                 </View>
@@ -530,7 +582,7 @@ function PromptEditor() {
               <Text style={{ color: ui.textMuted, fontSize: font.footnote }}>Filled in when you copy:</Text>
               {variables.map((v) => (
                 <View key={v} style={[styles.tag, { backgroundColor: ui.chip }]}>
-                  <Text style={{ color: ui.text, fontSize: font.footnote }}>{v}</Text>
+                  <Text style={{ color: ui.text, fontSize: font.footnote }}>{blankLabel(v)}</Text>
                 </View>
               ))}
             </View>
@@ -554,6 +606,23 @@ function PromptEditor() {
       {/* Copying is what a prompt is for, so it waits under the thumb rather than as a small icon up top. */}
       {prompt && !editing && (
         <View style={[styles.dock, { paddingBottom: insets.bottom + 12, backgroundColor: ui.bg, borderTopColor: paper ? 'transparent' : ui.border }]}>
+          {steps ? (
+            (() => {
+              const restart = run.current === steps.length - 1 && run.copiedAt[run.current] != null;
+              const label = restart ? 'Start again' : `Copy step ${run.current + 1}`;
+              return (
+                <Pressable
+                  onPress={copyStep}
+                  accessibilityRole="button"
+                  accessibilityLabel={restart ? 'Start the chain again' : `Copy step ${run.current + 1} of ${steps.length}`}
+                  style={({ pressed }) => [styles.copyBtn, { backgroundColor: ui.primary, transform: [{ scale: pressed ? 0.98 : 1 }] }]}
+                >
+                  <Ionicons name={restart ? 'refresh' : 'copy-outline'} size={21} color={ui.primaryText} />
+                  <Text style={[styles.copyText, { color: ui.primaryText }]}>{label}</Text>
+                </Pressable>
+              );
+            })()
+          ) : (
           <Pressable
             onPress={() => copy(prompt)}
             accessibilityRole="button"
@@ -563,6 +632,7 @@ function PromptEditor() {
             <Ionicons name={variables.length > 0 ? 'color-wand-outline' : 'copy-outline'} size={21} color={ui.primaryText} />
             <Text style={[styles.copyText, { color: ui.primaryText }]}>{variables.length > 0 ? 'Fill the blanks' : 'Copy prompt'}</Text>
           </Pressable>
+          )}
         </View>
       )}
 
@@ -597,11 +667,46 @@ function PromptEditor() {
         }
         actions={[
           ...(canShare && prompt ? [{ label: 'Share', icon: 'share-social-outline' as const, onPress: () => share(prompt) }] : []),
+          ...(prompt && access !== 'hidden'
+            ? [
+                { label: access === 'locked' ? 'Share as a link (Premium)' : 'Share as a link', icon: 'link-outline' as const, onPress: () => (access === 'open' ? setLinking(true) : openPremium()) },
+                {
+                  label: access === 'locked' ? 'Make a card (Premium)' : 'Make a card',
+                  icon: 'image-outline' as const,
+                  onPress: () => (access === 'open' ? router.push({ pathname: '/card/[id]', params: { id: prompt.id } }) : openPremium()),
+                },
+              ]
+            : []),
           {
             icon: 'time-outline',
             label: `Version history${id && history.versionsFor(id).length ? ` (${history.versionsFor(id).length})` : ''}`,
             onPress: () => id && router.push({ pathname: '/history/[id]', params: { id } }),
           },
+          ...(access === 'hidden' || !prompt || !id
+            ? []
+            : steps
+              ? access === 'open'
+                ? [
+                    { label: 'Change the steps', icon: 'git-commit-outline' as const, onPress: () => router.push({ pathname: '/chain/[id]', params: { id } }) },
+                    {
+                      label: 'Turn back into one prompt',
+                      icon: 'reader-outline' as const,
+                      onPress: () => {
+                        history.snapshot(id);
+                        store.updatePrompt(id, { steps: null });
+                        restartChain(id);
+                        toast('It’s one prompt again, with every step in it');
+                      },
+                    },
+                  ]
+                : []
+              : [
+                  {
+                    label: access === 'locked' ? 'Make it a chain (Premium)' : 'Make it a chain',
+                    icon: 'git-commit-outline' as const,
+                    onPress: () => (access === 'open' ? router.push({ pathname: '/chain/[id]', params: { id, make: '1' } }) : openPremium()),
+                  },
+                ]),
           {
             label: 'Duplicate',
             icon: 'duplicate-outline',
@@ -625,6 +730,18 @@ function PromptEditor() {
           },
         ]}
       />
+      {linking && prompt && (
+        <ShareLinkSheet
+          theme={theme}
+          kind="prompt"
+          sourceId={prompt.id}
+          title={prompt.title}
+          prompts={[prompt]}
+          color={store.folders.find((f) => f.id === prompt.folderId)?.color}
+          onClose={() => setLinking(false)}
+        />
+      )}
+      {maker && <BlankMakerSheet theme={theme} selected={maker.selected} onAdd={insertBlank} onClose={() => setMaker(null)} />}
     </KeyboardSafe>
   );
 }

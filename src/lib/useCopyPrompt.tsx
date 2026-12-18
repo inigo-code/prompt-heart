@@ -8,8 +8,8 @@ import { AppState, Platform, Share } from 'react-native';
 import { FillTemplateSheet } from '@/components/FillTemplateSheet';
 import { useToast } from '@/components/Toast';
 import type { AiApp } from '@/lib/ai';
-import { forgetBlanks, parseBlankMemory, rememberBlanks } from '@/lib/blankValues';
-import type { BlankMemory } from '@/lib/blankValues';
+import { forgetBlanks, parseBlankMemory, rememberBlanks, removeAnswerSet, saveAnswerSet } from '@/lib/blankValues';
+import type { AnswerSet, BlankMemory } from '@/lib/blankValues';
 import { openAiApp } from '@/lib/launch';
 import { readWithRetries } from '@/lib/readRetry';
 import { BLANKS_STORAGE_KEY } from '@/lib/storageKeys';
@@ -21,7 +21,8 @@ import { useSettings } from '@/settings/SettingsProvider';
 import { usePromptStore } from '@/store/PromptStore';
 import type { Prompt } from '@/store/types';
 
-type CopyOptions = { openIn?: AiApp };
+/** `onCopied`: called once the text is really on the clipboard (a chain moves on to its next step then). */
+type CopyOptions = { openIn?: AiApp; onCopied?: () => void };
 type CopyFn = (prompt: Prompt, options?: CopyOptions) => Promise<boolean>;
 type ShareFn = (prompt: Prompt) => void;
 
@@ -31,7 +32,7 @@ const ExtrasCtx = createContext<{ share: ShareFn; forgetAllBlanks: () => void } 
 /** The web preview can only share where the browser offers it; the phone always can. */
 export const canShare = Platform.OS !== 'web' || (typeof navigator !== 'undefined' && typeof navigator.share === 'function');
 
-type Pending = { prompt: Prompt; variables: string[]; initialValues: Record<string, string>; options?: CopyOptions; share?: boolean };
+type Pending = { prompt: Prompt; variables: string[]; initialValues: Record<string, string>; sets?: AnswerSet[]; options?: CopyOptions; share?: boolean };
 
 // Copies only the prompt text (never attached images). Plain prompts copy straight away;
 // prompts with {{placeholders}} open a fill-in sheet first. Sharing works the same way.
@@ -123,6 +124,7 @@ export function CopyPromptProvider({ children }: { children: ReactNode }) {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       }
       recordCopy(prompt.id);
+      options?.onCopied?.();
       const app = options?.openIn;
       logCopy(app?.key);
       if (app) {
@@ -164,7 +166,7 @@ export function CopyPromptProvider({ children }: { children: ReactNode }) {
         return;
       }
       const initialValues = { ...extractDefaults(prompt.body), ...blanks.current[prompt.id]?.values };
-      setPending({ prompt, variables, initialValues, ...extra });
+      setPending({ prompt, variables, initialValues, sets: blanks.current[prompt.id]?.sets, ...extra });
     },
     [],
   );
@@ -195,6 +197,9 @@ export function CopyPromptProvider({ children }: { children: ReactNode }) {
             verb={pending.share ? 'Share' : 'Copy'}
             actionLabel={pending.options?.openIn ? `Copy & open in ${pending.options.openIn.label}` : undefined}
             onClose={() => setPending(null)}
+            sets={pending.sets}
+            onSaveSet={(set) => setBlanks(saveAnswerSet(blanks.current, pending.prompt.id, set, Date.now()))}
+            onRemoveSet={(name) => setBlanks(removeAnswerSet(blanks.current, pending.prompt.id, name))}
             onCopy={(text, values) => {
               setBlanks(rememberBlanks(blanks.current, pending.prompt.id, values, Date.now()));
               if (pending.share) shareText(pending.prompt, text);

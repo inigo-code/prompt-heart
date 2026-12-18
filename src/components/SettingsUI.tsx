@@ -61,6 +61,23 @@ export function Row({ theme, icon, leading, label, value, onPress, busy, destruc
   );
 }
 
+/** The app's one switch: ink-on-accent when on, a warm grey when off, the same in Settings and every sheet. */
+export function AppSwitch({ theme, value, onChange, label, disabled }: { theme: Theme; value: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
+  return (
+    <Switch
+      value={value}
+      onValueChange={onChange}
+      disabled={disabled}
+      trackColor={{ true: theme.accentInk, false: theme.dark ? '#3A3733' : '#CFC9BF' }}
+      thumbColor="#ffffff"
+      // React Native for Web colours the "on" knob with its own prop (it would otherwise be teal).
+      {...(Platform.OS === 'web' ? ({ activeThumbColor: '#ffffff' } as object) : {})}
+      ios_backgroundColor={theme.dark ? '#3A3733' : '#CFC9BF'}
+      accessibilityLabel={label}
+    />
+  );
+}
+
 export function ToggleRow({ theme, icon, leading, label, value, onChange, last }: {
   theme: Theme;
   icon?: keyof typeof Ionicons.glyphMap;
@@ -78,16 +95,7 @@ export function ToggleRow({ theme, icon, leading, label, value, onChange, last }
       label={label}
       last={last}
       right={
-        <Switch
-          value={value}
-          onValueChange={onChange}
-          trackColor={{ true: theme.accentInk, false: theme.dark ? '#3A3733' : '#CFC9BF' }}
-          thumbColor="#ffffff"
-          // React Native for Web colours the "on" knob with its own prop (it would otherwise be teal).
-          {...(Platform.OS === 'web' ? ({ activeThumbColor: '#ffffff' } as object) : {})}
-          ios_backgroundColor={theme.dark ? '#3A3733' : '#CFC9BF'}
-          accessibilityLabel={label}
-        />
+        <AppSwitch theme={theme} value={value} onChange={onChange} label={label} />
       }
     />
   );

@@ -1,5 +1,9 @@
 import { useColorScheme } from 'react-native';
 
+import { setPaperSet } from '@/lib/paper';
+import type { PaperSet } from '@/lib/paper';
+import { usePremiumState } from '@/lib/premium/usePremium';
+import { premiumPreview } from '@/lib/premiumPreview';
 import { useSettings } from '@/settings/SettingsProvider';
 import type { AccentKey } from '@/settings/SettingsProvider';
 
@@ -138,9 +142,12 @@ const INK_ON_LIGHT: Record<AccentKey, string> = { mint: '#18714F', amber: '#8F5E
 
 const built = new Map<string, Theme>();
 
-/** The same look always gives the same object, so a memoised card can tell that nothing changed. */
-export function buildTheme(isDark: boolean, accent: AccentKey): Theme {
-  const key = `${isDark}:${accent}`;
+/**
+ * The same look always gives the same object, so a memoised card can tell that nothing changed. The paper set is part
+ * of the look: another set gives another object, so cards drawn on paper draw again.
+ */
+export function buildTheme(isDark: boolean, accent: AccentKey, papers: PaperSet = 'playful'): Theme {
+  const key = `${isDark}:${accent}:${papers}`;
   const known = built.get(key);
   if (known) return known;
   const made = makeTheme(isDark, accent);
@@ -194,5 +201,9 @@ export function useTheme(): Theme {
   const system = useColorScheme();
   const { settings } = useSettings();
   const isDark = settings.themeMode === 'system' ? system === 'dark' : settings.themeMode === 'dark';
-  return buildTheme(isDark, settings.accent);
+  const { premium } = usePremiumState();
+  // Papers are Premium. Without it the choice is kept, and Playful is used until Premium is back.
+  const papers = premium || premiumPreview() === 'open' ? settings.papers : 'playful';
+  setPaperSet(papers);
+  return buildTheme(isDark, settings.accent, papers);
 }

@@ -187,9 +187,10 @@ const key = (title: string, body: string) => `${norm(title)}\u0000${body.trim()}
  * Plans an import: which prompts are new (not already saved with the same title and text), and which
  * categories they need. Categories match yours by name, ignoring case; the rest are created.
  */
-export function planImport(files: ParsedFile[], existing: { title: string; body: string }[], folders: { id: string; name: string }[]) {
+export function planImport(files: ParsedFile[], existing: { title: string; body: string }[], folders: { id: string; name: string; rules?: unknown }[]) {
   const seen = new Set(existing.map((p) => key(p.title, p.body)));
-  const byName = new Map(folders.map((f) => [norm(f.name), f.id]));
+  // Smart categories fill themselves, so an imported prompt is never filed in one.
+  const byName = new Map(folders.filter((f) => !f.rules).map((f) => [norm(f.name), f.id]));
   const fresh: ImportedPrompt[] = [];
   let duplicates = 0;
   for (const f of files) {

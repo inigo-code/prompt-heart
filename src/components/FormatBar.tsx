@@ -24,10 +24,14 @@ type Props = {
   onUndo: () => void;
   onRedo: () => void;
   onFormat: (kind: FormatKind) => void;
+  /** Premium's smart blanks; left out where nothing can be bought (other builds). */
+  onSmartBlank?: () => void;
+  /** Without Premium the tool still shows, with a small gold dot, and opens the Premium screen. */
+  smartLocked?: boolean;
 };
 
 /** The editing toolbar: undo/redo, then Markdown formatting for the prompt text. */
-export function FormatBar({ theme, canUndo, canRedo, onUndo, onRedo, onFormat }: Props) {
+export function FormatBar({ theme, canUndo, canRedo, onUndo, onRedo, onFormat, onSmartBlank, smartLocked }: Props) {
   const tool = (key: string, icon: Icon, label: string, onPress: () => void, disabled = false) => (
     <Pressable
       key={key}
@@ -49,6 +53,17 @@ export function FormatBar({ theme, canUndo, canRedo, onUndo, onRedo, onFormat }:
         {tool('redo', 'redo', 'Redo', onRedo, !canRedo)}
         <View style={[styles.divider, { backgroundColor: theme.border }]} />
         {TOOLS.map((t) => tool(t.kind, t.icon, t.label, () => onFormat(t.kind)))}
+        {onSmartBlank && (
+          <Pressable
+            onPress={onSmartBlank}
+            accessibilityRole="button"
+            accessibilityLabel={smartLocked ? 'Smart blank: choices, a number, a date or a line to switch off. Premium' : 'Smart blank: choices, a number, a date or a line to switch off'}
+            style={({ pressed }) => [styles.tool, pressed && { backgroundColor: theme.chip }]}
+          >
+            <MaterialCommunityIcons name="form-dropdown" size={22} color={theme.text} />
+            {smartLocked && <View style={[styles.dot, { backgroundColor: theme.premium, borderColor: theme.card }]} />}
+          </Pressable>
+        )}
       </ScrollView>
     </View>
   );
@@ -58,5 +73,6 @@ const styles = StyleSheet.create({
   bar: { borderBottomWidth: StyleSheet.hairlineWidth, borderTopWidth: StyleSheet.hairlineWidth },
   row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, gap: 2 },
   tool: { width: 44, height: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  dot: { position: 'absolute', top: 9, right: 8, width: 9, height: 9, borderRadius: 5, borderWidth: 1.5 },
   divider: { width: StyleSheet.hairlineWidth, height: 24, marginHorizontal: 6 },
 });

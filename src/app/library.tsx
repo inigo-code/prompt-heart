@@ -17,6 +17,8 @@ import { extractVariables } from '@/lib/templates';
 import { font, fonts, paperFor, paperTheme, shadow, useTheme, visibleOn } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useCopyPrompt } from '@/lib/useCopyPrompt';
+import { PacksShelf } from '@/components/PacksShelf';
+import { useExtraAccess } from '@/components/PremiumGate';
 import { usePromptStore } from '@/store/PromptStore';
 import type { Prompt } from '@/store/types';
 
@@ -47,6 +49,7 @@ export default function LibraryScreen() {
   const toast = useToast();
   const copy = useCopyPrompt();
   const { prompts, createPrompt } = usePromptStore();
+  const access = useExtraAccess();
   const [query, setQuery] = useState('');
   const search = useDeferredValue(query);
   const [category, setCategory] = useState<string | null>(null);
@@ -153,6 +156,12 @@ export default function LibraryScreen() {
             {/* Browsing from the top: each kind as a block of its paper, the same colours your own cards use. */}
             {!category && !query.trim() && (
               <>
+                <PacksShelf theme={theme} access={access} />
+                {access !== 'hidden' && (
+                  <Text accessibilityRole="header" style={[styles.section, { color: theme.text }]}>
+                    The library
+                  </Text>
+                )}
                 <View style={styles.bento}>
                   {LIBRARY_CATEGORIES.map((c, i) => (
                     <Tile key={c.key} category={c} theme={theme} arrive={arrived ? null : i} onPress={setCategory} />

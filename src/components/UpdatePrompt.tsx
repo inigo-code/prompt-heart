@@ -5,6 +5,7 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { Text } from '@/components/AppText';
 import { AppMark } from '@/components/BrandTitle';
+import { useExtraAccess } from '@/components/PremiumGate';
 import { APP_NAME, WHATS_NEW } from '@/lib/app';
 import { useAppLock } from '@/lock/AppLockProvider';
 import { font, fonts, useTheme } from '@/lib/theme';
@@ -104,6 +105,8 @@ function UpdatePromptInner() {
 /** The card shown once after an update: what changed, in a few lines. */
 export function WhatsNew({ onClose }: { onClose: () => void }) {
   const theme = useTheme();
+  const access = useExtraAccess();
+  const items = access === 'hidden' ? WHATS_NEW.items : [...WHATS_NEW.items, ...WHATS_NEW.premiumItems];
   return (
     <Modal visible transparent animationType="fade" statusBarTranslucent navigationBarTranslucent onRequestClose={onClose}>
       <View style={[styles.backdrop, { backgroundColor: theme.overlay }]}>
@@ -113,7 +116,7 @@ export function WhatsNew({ onClose }: { onClose: () => void }) {
             What’s new in {APP_NAME}
           </Text>
           <View style={styles.list}>
-            {WHATS_NEW.items.map((item, i) => (
+            {items.map((item, i) => (
               <Text key={item} style={[styles.itemText, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.border }, { color: theme.text }]}>
                 {item}
               </Text>

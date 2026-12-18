@@ -5,6 +5,8 @@ import type { ReactNode } from 'react';
 import { defaultAiApps } from '@/lib/ai';
 import { readWithRetries } from '@/lib/readRetry';
 import { SETTINGS_STORAGE_KEY } from '@/lib/storageKeys';
+import { isPaperSet } from '@/lib/paper';
+import type { PaperSet } from '@/lib/paper';
 import { withMintAccent } from '@/settings/accent';
 import type { AccentKey } from '@/settings/accent';
 
@@ -46,6 +48,8 @@ export type Settings = {
    * have no value here, and an amber accent in them was almost always the old default, so it becomes mint once.
    */
   accentVersion: number;
+  /** Premium: the set of card papers (Playful, Chalk, Riso or Midnight). Without Premium, Playful is used. */
+  papers: PaperSet;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -65,6 +69,7 @@ export const DEFAULT_SETTINGS: Settings = {
   onboarded: false,
   widgetWhileLocked: false,
   accentVersion: 3,
+  papers: 'playful',
 };
 
 
@@ -103,7 +108,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
             const saved = withMintAccent(JSON.parse(raw) as Partial<Settings>);
             // Merge per app so apps added in later versions get their default.
             // Anyone with saved settings from before the welcome existed has already started; don't show it to them.
-            setSettings({ ...DEFAULT_SETTINGS, onboarded: true, ...saved, aiApps: { ...DEFAULT_SETTINGS.aiApps, ...saved.aiApps } });
+            setSettings({
+              ...DEFAULT_SETTINGS,
+              onboarded: true,
+              ...saved,
+              aiApps: { ...DEFAULT_SETTINGS.aiApps, ...saved.aiApps },
+              papers: isPaperSet(saved.papers) ? saved.papers : 'playful',
+            });
           } catch {
             // Unreadable: start from the defaults.
           }

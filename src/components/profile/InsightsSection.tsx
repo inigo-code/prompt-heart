@@ -6,7 +6,8 @@ import { Text } from '@/components/AppText';
 import { AppBadge } from '@/components/AppBadge';
 import { Row, Section } from '@/components/SettingsUI';
 import { aiApp } from '@/lib/ai';
-import { PAPER, font, fonts, paperTheme } from '@/lib/theme';
+import { paper } from '@/lib/paper';
+import { font, fonts, paperTheme } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 import { useInsights } from '@/profile/useInsights';
 
@@ -29,11 +30,11 @@ export function InsightsSection({ theme }: { theme: Theme }) {
             <Text style={[styles.tileSide, { color: theme.accentText }]}>{`${plural(data.prompts, 'prompt')}, ${data.templates.toLocaleString()} with blanks`}</Text>
           </View>
         </View>
-        <Tile theme={theme} paper={PAPER.butter} value={data.activeDays} label={data.activeDays === 1 ? 'active day in the last year' : 'active days in the last year'} />
+        <Tile theme={theme} paper={paper('butter')} value={data.activeDays} label={data.activeDays === 1 ? 'active day in the last year' : 'active days in the last year'} />
         {data.longestStreak >= 2 ? (
-          <Tile theme={theme} paper={PAPER.coral} value={data.longestStreak} label="most days in a row" />
+          <Tile theme={theme} paper={paper('coral')} value={data.longestStreak} label="most days in a row" />
         ) : (
-          <Tile theme={theme} paper={PAPER.coral} value={data.templates} label={data.templates === 1 ? 'prompt with blanks' : 'prompts with blanks'} />
+          <Tile theme={theme} paper={paper('coral')} value={data.templates} label={data.templates === 1 ? 'prompt with blanks' : 'prompts with blanks'} />
         )}
       </View>
 

@@ -31,6 +31,8 @@ type SyncContext = {
   status: SyncStatus;
   error: string | null;
   lastSyncedAt: number | null;
+  /** True once the saved sign-in has been looked for (at once when sync isn't set up), so `user` can be trusted. */
+  authChecked: boolean;
   email: string | null;
   pendingCount: number;
   /** Changes queued for the next sync, not counting images held back by the cloud image limit. */
@@ -208,6 +210,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const { ready, sync: store } = usePromptStore();
   const { meta, localRevision, resetForUser, forgetAccount } = store;
   const [session, setSession] = useState<Session | null>(null);
+  const [authChecked, setAuthChecked] = useState(!supabase);
   const [state, setState] = useState<{ status: 'idle' | 'syncing' | 'synced' | 'error'; error: string | null; lastSyncedAt: number | null }>({
     status: 'idle',
     error: null,
@@ -235,7 +238,11 @@ export function SyncProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!supabase) return;
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    supabase.auth
+      .getSession()
+      .then(({ data }) => setSession(data.session))
+      .catch(() => {})
+      .finally(() => setAuthChecked(true));
     const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
     return () => data.subscription.unsubscribe();
   }, []);
@@ -450,6 +457,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
             : state.status,
       error: state.error,
       lastSyncedAt: state.lastSyncedAt,
+      authChecked,
       email: session?.user.email ?? null,
       user: session ? { id: session.user.id, email: session.user.email ?? null, meta: session.user.user_metadata ?? {} } : null,
       updateProfile,
@@ -471,7 +479,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       resetPassword,
       signOut,
     }),
-    [userId, session, state, pendingCount, unsentCount, nextSyncAt, imagesVersion, progress, imageUsage, syncNow, signIn, signUp, confirmSignUp, resendSignUpCode, sendPasswordReset, resetPassword, signOut, updateProfile, updateEmail, updatePassword, deleteAccount],
+    [userId, session, authChecked, state, pendingCount, unsentCount, nextSyncAt, imagesVersion, progress, imageUsage, syncNow, signIn, signUp, confirmSignUp, resendSignUpCode, sendPasswordReset, resetPassword, signOut, updateProfile, updateEmail, updatePassword, deleteAccount],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

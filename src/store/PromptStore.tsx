@@ -107,8 +107,9 @@ type PromptStore = {
   togglePin: (id: string) => void;
   /** `at` is when the copy happened, for copies made from the widget while the app was closed. */
   recordCopy: (id: string, at?: number) => void;
-  createFolder: (name: string, color?: string) => Folder;
-  updateFolder: (id: string, patch: Partial<Pick<Folder, 'name' | 'color'>>) => void;
+  /** `extra`: a smart category's rules, or the category it sits inside (Premium). */
+  createFolder: (name: string, color?: string, extra?: Pick<Folder, 'rules' | 'parentId'>) => Folder;
+  updateFolder: (id: string, patch: Partial<Pick<Folder, 'name' | 'color' | 'rules' | 'parentId'>>) => void;
   deleteFolder: (id: string) => void;
   /** Creates folders with fixed ids if this device has never had them (deleted ones stay deleted). */
   ensureFolders: (folders: Pick<Folder, 'id' | 'name' | 'color'>[]) => void;
@@ -376,7 +377,7 @@ export function PromptStoreProvider({ children }: { children: ReactNode }) {
   );
 
   const createFolder = useCallback(
-    (name: string, color?: string) => {
+    (name: string, color?: string, extra?: Pick<Folder, 'rules' | 'parentId'>) => {
       const now = Date.now();
       const folder: Folder = {
         id: newId(),
@@ -385,6 +386,8 @@ export function PromptStoreProvider({ children }: { children: ReactNode }) {
         createdAt: now,
         modifiedAt: now,
         deletedAt: null,
+        ...(extra?.rules ? { rules: extra.rules } : {}),
+        ...(extra?.parentId ? { parentId: extra.parentId } : {}),
       };
       commitLocal((d) => local(d, { prompts: d.prompts, folders: [...d.folders, folder] }, [], [folder.id]));
       return folder;
@@ -393,7 +396,7 @@ export function PromptStoreProvider({ children }: { children: ReactNode }) {
   );
 
   const updateFolder = useCallback(
-    (id: string, patch: Partial<Pick<Folder, 'name' | 'color'>>) => {
+    (id: string, patch: Partial<Pick<Folder, 'name' | 'color' | 'rules' | 'parentId'>>) => {
       commitLocal((d) =>
         local(d, { prompts: d.prompts, folders: d.folders.map((f) => (f.id === id ? { ...f, ...patch, modifiedAt: Date.now() } : f)) }, [], [id]),
       );
@@ -565,7 +568,14 @@ export function PromptStoreProvider({ children }: { children: ReactNode }) {
         if (!src) return undefined;
         // Image files are shared by id; a file is only deleted once no prompt uses it.
         // An untitled prompt's copy stays untitled, rather than being called " (copy)".
-        return createPrompt({ title: src.title ? `${src.title} (copy)` : '', body: src.body, folderId: src.folderId, tags: src.tags, images: src.images });
+        return createPrompt({
+          title: src.title ? `${src.title} (copy)` : '',
+          body: src.body,
+          folderId: src.folderId,
+          tags: src.tags,
+          images: src.images,
+          ...(src.steps ? { steps: src.steps } : {}),
+        });
       },
       togglePin,
       recordCopy,

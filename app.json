@@ -106,11 +106,39 @@
               "resizeMode": "horizontal|vertical",
               "updatePeriodMillis": 3600000,
               "previewImage": "./assets/widget-preview.png"
+            },
+            {
+              "name": "Category",
+              "label": "Category",
+              "description": "One category's prompts on its paper. Tap one to copy it. Premium.",
+              "minWidth": "180dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 3,
+              "targetCellHeight": 2,
+              "maxResizeHeight": "650dp",
+              "resizeMode": "horizontal|vertical",
+              "widgetFeatures": "reconfigurable",
+              "updatePeriodMillis": 3600000,
+              "previewImage": "./assets/widget-category-preview.png"
+            },
+            {
+              "name": "QuickCopy",
+              "label": "Quick copy",
+              "description": "Your favourite prompts as small cards. One tap copies. Premium.",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 3,
+              "targetCellHeight": 2,
+              "maxResizeHeight": "400dp",
+              "resizeMode": "horizontal|vertical",
+              "updatePeriodMillis": 3600000,
+              "previewImage": "./assets/widget-quick-preview.png"
             }
           ]
         }
       ],
-      "./plugins/withOptionalHardware"
+      "./plugins/withOptionalHardware",
+      "./plugins/withAppIcons"
     ],
     "scheme": "promptnotes",
     "experiments": {

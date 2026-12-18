@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { readWithRetries } from '@/lib/readRetry';
 
 import { usePromptStore } from './PromptStore';
-import { MAX_VERSIONS, capHistory, mergeHistory, parseHistory, pruneHistory } from './versions';
+import { MAX_VERSIONS, capHistory, mergeHistory, nameVersion, parseHistory, pruneHistory } from './versions';
 import type { History, Version } from './versions';
 
 export type { Version };
@@ -23,6 +23,8 @@ type HistoryContext = {
   /** Saves the current text as a version, then puts the old version back. */
   restore: (promptId: string, version: Version) => void;
   forget: (promptId: string) => void;
+  /** Names a version (Premium, Compare versions); an empty name takes it away. */
+  rename: (promptId: string, at: number, name: string) => void;
   /** Removes all history on this device (used when signing out and erasing). */
   clearAll: () => void;
 };
@@ -104,6 +106,8 @@ export function HistoryProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const rename = useCallback((promptId: string, at: number, name: string) => setHistory((h) => nameVersion(h, promptId, at, name)), []);
+
   // Erasing saves the empty history even if the saved one couldn't be read, since removing it is the point.
   const clearAll = useCallback(() => {
     loaded.current = true;
@@ -112,8 +116,8 @@ export function HistoryProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<HistoryContext>(
-    () => ({ all: history, versionsFor: (id) => history[id] ?? [], snapshot, restore, forget, clearAll }),
-    [history, snapshot, restore, forget, clearAll],
+    () => ({ all: history, versionsFor: (id) => history[id] ?? [], snapshot, restore, forget, rename, clearAll }),
+    [history, snapshot, restore, forget, rename, clearAll],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/AppText';
+import { parseBlank } from '@/lib/templates';
 import { font, fonts } from '@/lib/theme';
 import type { Theme } from '@/lib/theme';
 
@@ -53,16 +54,25 @@ function inline(text: string, theme: Theme): ReactNode[] {
     else if (part.startsWith('{{')) {
       // A blank with a default sits on a marker stroke showing that default; one still to fill is underlined
       // (DESIGN.md, "the marker swipe").
-      const [name, def] = part.slice(2, -2).split('|');
-      const label = def?.trim() ? `${name.trim()}: ${def.trim()}` : name.trim();
+      const cut = part.slice(2, -2);
+      const bar = cut.indexOf('|');
+      const blank = parseBlank(cut.slice(0, bar < 0 ? undefined : bar).trim(), bar < 0 ? undefined : cut.slice(bar + 1));
+      const label =
+        blank.kind === 'choice'
+          ? `${blank.label}, a choice of ${blank.options.join(', ')}`
+          : blank.kind === 'optional'
+            ? `${blank.label}, a line you can leave out: ${blank.fallback}`
+            : blank.fallback
+              ? `${blank.label}: ${blank.fallback}`
+              : blank.label;
       out.push(
-        def?.trim() ? (
+        blank.fallback ? (
           <Text key={key} accessibilityLabel={`Blank: ${label}`} style={[styles.variable, { color: theme.markInk, backgroundColor: theme.mark }]}>
-            {`\u00A0${def.trim()}\u00A0`}
+            {`\u00A0${blank.fallback}\u00A0`}
           </Text>
         ) : (
           <Text key={key} accessibilityLabel={`Blank: ${label}`} style={[styles.variable, styles.empty, { color: theme.text }]}>
-            {name.trim()}
+            {blank.label.toLowerCase()}
           </Text>
         ),
       );
@@ -75,11 +85,12 @@ function inline(text: string, theme: Theme): ReactNode[] {
 }
 
 /** A prompt's text, read-only, with its Markdown shown as formatting. Text stays selectable. */
-export const PromptText = memo(function PromptText({ body, theme }: { body: string; theme: Theme }) {
+/** `compact`: no reading-sheet height or padding, for text inside a card (a chain's open step). */
+export const PromptText = memo(function PromptText({ body, theme, compact }: { body: string; theme: Theme; compact?: boolean }) {
   const blocks = useMemo(() => parse(body), [body]);
   const text = { color: theme.text };
   return (
-    <View style={styles.wrap}>
+    <View style={compact ? undefined : styles.wrap}>
       {blocks.map((b, i) => (
         <Fragment key={i}>
           {b.kind === 'gap' && <View style={styles.gap} />}

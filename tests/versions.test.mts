@@ -38,3 +38,19 @@ console.log('version history: all cases pass');
 const big = { a: [v(9, 'x'.repeat(500)), v(1, 'x'.repeat(500))], b: [v(2, 'x'.repeat(500)), v(0, 'x'.repeat(500))] };
 assert.equal(capHistory(big), big, 'small enough: untouched');
 assert.deepEqual(Object.values(capHistory(big, 1200)).map((l) => l.map((x) => x.at)), [[9], [2]]);
+
+// Naming a version (Compare versions): kept through a read back, taken away by an empty name, and let go last.
+{
+  const { nameVersion } = await import('@/store/versions');
+  const h = { p: [v(3), v(2), v(1)] };
+  const named = nameVersion(h, 'p', 2, '  Before the   client call ');
+  assert.equal(named.p[1].name, 'Before the client call');
+  assert.equal(nameVersion(named, 'p', 2, 'Before the client call'), named, 'same name, same object');
+  assert.equal(nameVersion(h, 'p', 99, 'x'), h, 'no such version');
+  assert.equal(nameVersion(named, 'p', 2, ' ').p[1].name, undefined);
+  assert.equal(parseHistory(JSON.stringify(named)).p[1].name, 'Before the client call');
+  assert.deepEqual(parseHistory(JSON.stringify({ p: [{ at: 1, title: '', body: '', name: 5 }] })), { p: [] }, 'a bad name is skipped');
+  const big = { p: [v(5, 'x'.repeat(300)), v(4, 'x'.repeat(300)), { ...v(3, 'x'.repeat(300)), name: 'keep me' }, v(2, 'x'.repeat(300))] };
+  const capped = capHistory(big, 800);
+  assert.ok(capped.p.some((x) => x.name === 'keep me'), 'the named version stays while unnamed older ones go');
+}

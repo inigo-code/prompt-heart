@@ -14,6 +14,7 @@ import { shownError } from '@/lib/errors';
 import { deleteLocalImage, saveImage } from '@/lib/images';
 import { font, fonts, useTheme } from '@/lib/theme';
 import { useVisibleFolders } from '@/lib/useAiApps';
+import { plainFolders } from '@/lib/smart';
 import { usePromptStore } from '@/store/PromptStore';
 
 /** A short title from shared text: page title, else the first line. */
@@ -119,7 +120,7 @@ export default function ShareScreen() {
 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
           <Chip label="No category" theme={theme} active={folderId === null} onPress={() => setFolderId(null)} />
-          {folders.map((f) => (
+          {plainFolders(folders).map((f) => (
             <Chip key={f.id} label={f.name} theme={theme} active={folderId === f.id} onPress={() => setFolderId(f.id)} />
           ))}
         </ScrollView>

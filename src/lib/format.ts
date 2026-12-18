@@ -1,4 +1,4 @@
-import { PLACEHOLDER, plainBlanks } from '@/lib/templates';
+import { PLACEHOLDER, parseBlank, plainBlanks } from '@/lib/templates';
 
 // Markdown formatting for the prompt editor. Prompts stay plain text (that's what gets copied, and AI
 // apps read Markdown), so formatting just inserts or removes the markers around the selection.
@@ -121,7 +121,10 @@ const MARK = /\u0001([fe])([^\u0002]*)\u0002/;
 export function previewParts(text: string): PreviewPart[] {
   const body = text.replace(/^#{1,6} .*$/gm, '');
   const flat = stripMarkdown(body.trim() ? body : text)
-    .replace(PLACEHOLDER, (_, name: string, fallback?: string) => `\u0001${fallback ? 'f' : 'e'}${(fallback || name).trim()}\u0002`)
+    .replace(PLACEHOLDER, (_, name: string, rest?: string) => {
+      const blank = parseBlank(name, rest);
+      return `\u0001${blank.fallback ? 'f' : 'e'}${blank.fallback || blank.label.toLowerCase()}\u0002`;
+    })
     .replace(/\[([^\]\n]+)\]\([^)\n]+\)/g, '$1')
     .replace(/^\s*(?:[-*]|\d+\.) /gm, '')
     .replace(/\s+/g, ' ')
@@ -145,4 +148,13 @@ export function formatStamp(ms: number, now: Date = new Date()): string {
   const year = d.getFullYear() === now.getFullYear() ? '' : ` ${d.getFullYear()}`;
   const minutes = String(d.getMinutes()).padStart(2, '0');
   return `${d.getDate()} ${MONTHS[d.getMonth()]}${year}, ${d.getHours() % 12 || 12}:${minutes} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+}
+
+/** "just now", "4 min ago", "2 hours ago", then the date and time. */
+export function timeAgo(ms: number, now = Date.now()): string {
+  const s = Math.max(0, now - ms) / 1000;
+  if (s < 60) return 'just now';
+  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
+  if (s < 6 * 3600) return Math.floor(s / 3600) === 1 ? 'an hour ago' : `${Math.floor(s / 3600)} hours ago`;
+  return formatStamp(ms);
 }

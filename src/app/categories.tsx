@@ -1,11 +1,16 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useLocalSearchParams } from 'expo-router';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text, TextInput } from '@/components/AppText';
 import { ActionSheet } from '@/components/ActionSheet';
+import { PremiumBadge } from '@/components/Premium';
+import { ShareLinkSheet } from '@/components/ShareLinkSheet';
+import { openPremium, useExtraAccess } from '@/components/PremiumGate';
+import { describeRules, fitsRules, nested, parentChoices, parentOf, withChildren } from '@/lib/smart';
 import { font, useTheme } from '@/lib/theme';
 import { useVisibleFolders } from '@/lib/useAiApps';
 import { FOLDER_COLORS, usePromptStore } from '@/store/PromptStore';
@@ -27,6 +32,11 @@ export default function CategoriesScreen() {
   const [menuFor, setMenuFor] = useState<Folder | null>(null);
   // Deleting a category has no undo, so it asks first.
   const [deleting, setDeleting] = useState<Folder | null>(null);
+  const [moving, setMoving] = useState<Folder | null>(null);
+  const [linking, setLinking] = useState<Folder | null>(null);
+  const access = useExtraAccess();
+  const rows = useMemo(() => nested(folders), [folders]);
+  const newSmart = () => (access === 'open' ? router.push('/smart') : openPremium());
 
   const startRename = (f: Folder) => {
     setRenameText(f.name);
@@ -47,12 +57,30 @@ export default function CategoriesScreen() {
     setName('');
   };
 
+  // An ordinary category counts its own prompts and those inside it; a smart one counts the prompts that fit now.
   const counts = useMemo(() => {
     const n = new Map<string, number>();
-    for (const p of prompts) if (p.folderId) n.set(p.folderId, (n.get(p.folderId) ?? 0) + 1);
+    for (const f of folders) {
+      if (f.rules) {
+        const rules = f.rules;
+        n.set(f.id, prompts.filter((p) => fitsRules(p, rules, undefined, folders)).length);
+        continue;
+      }
+      const ids = withChildren(folders, f.id);
+      n.set(f.id, prompts.filter((p) => p.folderId && ids.has(p.folderId)).length);
+    }
     return n;
-  }, [prompts]);
+  }, [prompts, folders]);
   const countFor = (id: string) => counts.get(id) ?? 0;
+  // What a category's page shows: its prompts (and those inside it), or for a smart one, those that fit now.
+  const promptsIn = (f: Folder) => {
+    if (f.rules) {
+      const rules = f.rules;
+      return prompts.filter((p) => fitsRules(p, rules, undefined, folders));
+    }
+    const ids = withChildren(folders, f.id);
+    return prompts.filter((p) => p.folderId && ids.has(p.folderId));
+  };
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.bg }]}>
@@ -73,21 +101,37 @@ export default function CategoriesScreen() {
         >
           <Text style={[styles.addText, { color: name.trim() ? theme.primaryText : theme.textMuted }]}>Add category</Text>
         </Pressable>
+        {access !== 'hidden' && (
+          <Pressable
+            onPress={newSmart}
+            accessibilityRole="button"
+            accessibilityLabel={access === 'locked' ? 'New smart category. Premium' : 'New smart category'}
+            style={({ pressed }) => [styles.smartBtn, { borderColor: `${theme.textMuted}66` }, pressed && { backgroundColor: theme.chip }]}
+          >
+            <MaterialCommunityIcons name="folder-star-outline" size={19} color={theme.text} />
+            <Text style={[styles.addText, { color: theme.text }]}>New smart category</Text>
+            {access === 'locked' && <PremiumBadge theme={theme} />}
+          </Pressable>
+        )}
       </View>
 
       <FlatList
-        data={folders}
-        keyExtractor={(f) => f.id}
+        data={rows}
+        keyExtractor={(r) => r.folder.id}
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
-        renderItem={({ item, index }) => (
+        renderItem={({ item: { folder: item, depth }, index }) => (
           <View
             style={[
               styles.row,
               { backgroundColor: theme.card, borderColor: theme.border },
+              (item.rules || depth === 1) && styles.tall,
+              depth === 1 && styles.child,
               index === 0 && styles.first,
-              index === folders.length - 1 ? styles.last : { borderBottomWidth: StyleSheet.hairlineWidth },
+              index === rows.length - 1 ? styles.last : { borderBottomWidth: StyleSheet.hairlineWidth },
             ]}
           >
+            {depth === 1 && <MaterialCommunityIcons name="subdirectory-arrow-right" size={18} color={theme.textMuted} />}
+            {item.rules && <MaterialCommunityIcons name="folder-star-outline" size={20} color={theme.accentInk} />}
             {editing === item.id ? (
               <TextInput
                 value={renameText}
@@ -98,6 +142,15 @@ export default function CategoriesScreen() {
                 onBlur={finishRename}
                 style={[styles.rowName, { color: theme.text }]}
               />
+            ) : item.rules ? (
+              <Pressable style={styles.rowText} onPress={() => (access === 'open' ? router.push({ pathname: '/smart', params: { id: item.id } }) : startRename(item))}>
+                <Text style={[styles.rowName, { color: theme.text }]} numberOfLines={1}>
+                  {item.name}
+                </Text>
+                <Text style={[styles.rule, { color: theme.textMuted }]} numberOfLines={2}>
+                  {describeRules(item.rules, folders)}
+                </Text>
+              </Pressable>
             ) : (
               <Text style={[styles.rowName, { color: theme.text }]} onPress={() => startRename(item)}>
                 {item.name}
@@ -127,8 +180,56 @@ export default function CategoriesScreen() {
           menuFor
             ? [
                 { label: 'Rename', icon: 'create-outline', onPress: () => startRename(menuFor) },
+                ...(menuFor.rules && access === 'open'
+                  ? [{ label: 'Change the rules', icon: 'options-outline' as const, onPress: () => router.push({ pathname: '/smart', params: { id: menuFor.id } }) }]
+                  : []),
+                ...(access === 'hidden' || menuFor.rules
+                  ? []
+                  : parentOf(menuFor, folders)
+                    ? [{ label: 'Move to the top', icon: 'arrow-up-outline' as const, onPress: () => updateFolder(menuFor.id, { parentId: null }) }]
+                    : parentChoices(menuFor, folders).length > 0
+                      ? [
+                          {
+                            label: access === 'locked' ? 'Put inside another category (Premium)' : 'Put inside another category',
+                            icon: 'return-down-forward-outline' as const,
+                            onPress: () => (access === 'open' ? setMoving(menuFor) : openPremium()),
+                          },
+                        ]
+                      : []),
+                ...(access !== 'hidden' && countFor(menuFor.id) > 0
+                  ? [
+                      {
+                        label: access === 'locked' ? 'Share as a link (Premium)' : 'Share as a link',
+                        icon: 'link-outline' as const,
+                        onPress: () => (access === 'open' ? setLinking(menuFor) : openPremium()),
+                      },
+                    ]
+                  : []),
                 { label: 'Delete category', icon: 'trash-outline', destructive: true, onPress: () => setDeleting(menuFor) },
               ]
+            : []
+        }
+      />
+
+      {linking && (
+        <ShareLinkSheet
+          theme={theme}
+          kind="folder"
+          sourceId={linking.id}
+          title={linking.name}
+          color={linking.color}
+          prompts={promptsIn(linking)}
+          onClose={() => setLinking(null)}
+        />
+      )}
+
+      <ActionSheet
+        visible={moving !== null}
+        title={moving ? `Put “${moving.name}” inside` : undefined}
+        onClose={() => setMoving(null)}
+        actions={
+          moving
+            ? parentChoices(moving, folders).map((f) => ({ label: f.name, icon: 'folder-outline' as const, onPress: () => updateFolder(moving.id, { parentId: f.id }) }))
             : []
         }
       />
@@ -138,7 +239,9 @@ export default function CategoriesScreen() {
         title={
           deleting
             ? `Delete the category “${deleting.name}”? ${
-                countFor(deleting.id) === 0
+                deleting.rules
+                  ? 'It only gathers prompts, so they all stay where they are.'
+                  : countFor(deleting.id) === 0
                   ? 'It has no prompts.'
                   : `Its ${countFor(deleting.id) === 1 ? 'prompt stays' : `${countFor(deleting.id)} prompts stay`}, uncategorised.`
               } This can't be undone.`
@@ -172,6 +275,11 @@ const styles = StyleSheet.create({
   countText: { fontSize: font.body, fontVariant: ['tabular-nums'] },
   more: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -10 },
   rowName: { flex: 1, fontSize: font.headline, fontWeight: '600' },
+  rowText: { flex: 1, gap: 2, paddingVertical: 10 },
+  rule: { fontSize: font.footnote },
+  tall: { height: undefined, minHeight: 56 },
+  child: { paddingLeft: 20 },
+  smartBtn: { flexDirection: 'row', gap: 8, height: 48, borderRadius: 24, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   empty: { textAlign: 'center', paddingTop: 40 },
   hint: { textAlign: 'center', fontSize: font.caption, paddingTop: 12 },
 });
