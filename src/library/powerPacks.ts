@@ -1,7 +1,8 @@
 // Power packs (Premium): prompts written for one AI, around what that AI does best and how its makers say to talk to it
 // (Anthropic's, OpenAI's, Google's and Perplexity's own guides; for Grok, its X search). Every prompt is our own writing.
-// Checked against the apps' help pages on 2026-12-18. These apps change fast: when a feature that a prompt or a tip
-// names (Artifacts, Deep research, Study, Canvas, connected apps) is renamed or retired, fix it here.
+// Checked against the apps' help pages on 2026-12-18, and a few prompts from each AI's pack were run in the real websites
+// that day. These apps change fast: when a feature that a prompt or a tip names (Artifacts, Deep research, Study, Canvas,
+// connected apps) is renamed or retired, fix it here.
 import type { Pack } from '@/library/packs';
 
 export const POWER_PACKS: Pack[] = [
@@ -65,7 +66,7 @@ Then write {{what to write}} for {{who will read it}} in that same voice. It goe
       {
         id: 'build-small-app',
         title: 'Build me a small app',
-        tip: 'Claude makes this as an Artifact you can use straight away. Artifacts are on every plan.',
+        tip: 'Claude makes this as an Artifact, on every plan. Use a normal chat: an incognito one can’t publish it.',
         body: `Build a small app as an Artifact: {{what the app does}}.
 
 I’ll use it on my phone, {{when and where I use it}}, so make it work with one thumb and in a hurry. Go beyond the basics: think about what I’d want on the tenth use, not only the first. Design every state, including before anything is entered and when I type something wrong, and make errors say how to fix them. Give it a look that suits the subject, not a generic template.
@@ -194,12 +195,14 @@ Lead with the finished thing. After it, in at most {{lines #|4}} short lines, gi
 
 Judge it on its merits. I’d rather be corrected than pleased.
 
-Give me a verdict in the first line: do it, change it or drop it. Then the strongest reason for that verdict, the assumption most likely to be wrong, and the cheapest way to test it within {{time|a day|a week|a month}}. If I argue back, change your mind only when I bring a new fact or a better reason, and tell me which one it was. No praise and no summary of what I just said.`,
+First line: your verdict in one sentence, either do it, change it or drop it. Then exactly three short paragraphs: the strongest reason for that verdict, the assumption most likely to be wrong, and the cheapest way to test it within {{time|a day|a week|a month}}. At most {{words #|150}} words in all, with no tables, no praise and no summary of what I said.
+
+If I argue back, change your mind only when I bring a new fact or a better reason, and tell me which one it was.`,
       },
       {
         id: 'deep-research',
         title: 'A research report I can check',
-        tip: 'Choose Deep research from the + menu first. It needs a plan that includes it.',
+        tip: 'Choose Deep research from the + menu first. How many reports you get depends on your plan.',
         body: `Research {{question}}. I’ll use the answer to {{what it is for}}.
 
 Scope: {{place or market}}, from {{how far back|the last 12 months|the last 3 years|any time}}. Prefer original sources such as official data, studies and the organisations involved, over articles about them.
@@ -216,7 +219,7 @@ Put comparisons in a table. If a number appears in only one place, say so.`,
       {
         id: 'study-session',
         title: 'Study with me',
-        tip: 'Choose Study from the + menu first. It’s on every plan.',
+        tip: 'Best with Study on: type @study in the message box and choose it, or look in the + menu.',
         body: `I’m studying {{topic}} for {{what it is for|an exam|work|my own interest}} and I have {{minutes #|30}} minutes.
 
 Start by asking me two questions to see what I already know. Then teach me in small steps: one idea, one example, one question for me. Wait for my answer each time. If I’m wrong, give me a hint before the answer. Bring back the things I got wrong later in the session.
@@ -250,7 +253,7 @@ Keep everything else exactly as it is: the composition, the framing, the light, 
       {
         id: 'poster-with-text',
         title: 'A poster with the words spelled right',
-        tip: 'Words in quotes are drawn as written. If a letter is wrong, ask it to fix only that line.',
+        tip: 'Use a normal chat, as temporary chats can’t make pictures. If a letter is wrong, ask it to fix only that line.',
         body: `Create a {{format|portrait poster|square post|wide banner}} for {{what it is for}}.
 
 Scene: {{what it shows}}
@@ -265,7 +268,7 @@ Make the headline readable from across a room, with calm space around it. No oth
       {
         id: 'same-character',
         title: 'One character, many pictures',
-        tip: 'Stay in the same chat, so ChatGPT can keep the character from picture to picture.',
+        tip: 'Use a normal chat, not a temporary one, and stay in it so the character carries over.',
         body: `Design a character: {{who they are}}, in this style: {{style|soft 3D|ink and watercolour|flat and bold|comic}}.
 
 First make one picture of them from head to toe on a plain background, and write down what must never change: face, hair, body shape, clothes, colours, and one small detail that makes them easy to recognise.
@@ -402,7 +405,7 @@ Take {{what to take from the first}} from the first picture and put it in {{the 
       {
         id: 'local-deep-research',
         title: 'Deep research, close to home',
-        tip: 'Choose Deep Research from the menu where you add files. You can edit its plan before it starts.',
+        tip: 'First tap +, then More tools, then Deep Research. You can edit its plan before it starts.',
         body: `Help me choose {{what I am choosing}} near {{place}}. My budget is {{budget}} and it has to {{must have}}.
 
 Look at official sites, local news, forums and recent reviews. Compare the best {{options #|5}} in a table: price, what’s good, what people complain about, distance, and how recent the information is. Tell me which you’d pick and which to avoid. List what I should ask before I pay, and anything you couldn’t confirm.`,
@@ -420,7 +423,7 @@ Use only what’s above. Where something isn’t there, say “not in what you g
       {
         id: 'notes-to-quiz',
         title: 'Turn my notes into a quiz page',
-        tip: 'Choose Canvas from the menu where you add files. You can keep changing the page by asking.',
+        tip: 'First tap +, then More tools, then Canvas. You can keep changing the page by asking.',
         body: `Here are my notes on {{subject}}:
 {{notes}}
 
@@ -466,9 +469,11 @@ Treat a post as what one person said, not as proof, however many times it’s be
         tip: 'Paste the post’s words or its link.',
         body: `Trace this claim: {{claim}}
 
-Search X and the web for the earliest post or article you can find, with its date and link. Then show how it spread: who made it big, and how the words, picture or number changed on the way. Look for the original clip, photo, study or document and compare it with what people say it shows. Check whether the picture is older or from somewhere else.
+Search X and the web. Start with a verdict in one line: true, false, misleading or not proven, and how sure you are.
 
-Give a verdict in one line: true, false, misleading or not proven, and how sure you are. Say if an even earlier source could exist that you can’t see.`,
+Then give me a timeline, from the earliest post or article you can find to today. One line for each step: the date, who said it, how the words, picture or number changed, and a link. Mark the step that made it big. If you can’t link a step, say so.
+
+Then find the original clip, photo, study or document, link it, and tell me what it really shows next to what people say it shows. Check whether any picture is older or from somewhere else. End by saying if an even earlier source could exist that you can’t see.`,
       },
       {
         id: 'both-sides-on-x',
@@ -544,7 +549,7 @@ Start with what officials or the company have said, with the time and a link. Th
       {
         id: 'answer-with-proof',
         title: 'A straight answer with proof',
-        tip: 'Perplexity searches with your words, so ask one full, specific question.',
+        tip: 'Sign in first, as it stops after a question or two without an account. Ask one full, specific question.',
         body: `{{question}}
 
 Answer for {{place}} as of today. Start with the answer in one or two sentences. Then give the {{points #|4}} facts it rests on, each with its own source and the date of that source. Use original sources such as official pages, studies and company statements wherever they exist. Tell me how sure you are, and what would have to be true for the answer to be wrong.`,
@@ -571,7 +576,7 @@ List the changes in date order: what it was, what it is now, when it started, an
         id: 'official-rules',
         title: 'Official rules only',
         tip: 'For visas, tax, benefits and permits. Open the official page yourself before you act.',
-        body: `What are the current official rules for {{what I want to do}} in {{country}}? My situation: {{my situation}}
+        body: `What are the current official rules if I want to {{what I want to do}} in {{country}}? My situation: {{my situation}}
 
 Use only government or official sources. Name each page, link it and give the date it was last updated. Tell me: whether I qualify, the documents, the cost, how long it takes, the steps in order and the deadlines. If a blog or forum says something different, trust the official page and tell me about the difference. If the official page is unclear, say so and tell me which office to ask.`,
       },
