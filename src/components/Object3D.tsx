@@ -17,6 +17,8 @@ const OBJECTS = {
 };
 
 export type ObjectName = keyof typeof OBJECTS;
+/** The objects' files, for places that need the picture itself (the prompt book embeds them). */
+export const OBJECT_FILES: Record<ObjectName, number> = OBJECTS;
 export const hasObject = (name: string): name is ObjectName => Object.hasOwn(OBJECTS, name);
 
 /**

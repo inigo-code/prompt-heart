@@ -30,6 +30,163 @@ export const PACK_ID_PREFIX = 'pack:';
 
 export const PACKS: Pack[] = [
   {
+    id: 'ai-power',
+    title: 'AI power prompts',
+    blurb: 'Make any AI think harder, check itself and argue back',
+    month: '2026-12',
+    paper: 'aqua',
+    object: 'prompting',
+    tag: 'power',
+    prompts: [
+      {
+        id: 'ask-first',
+        title: 'Ask me before you answer',
+        body: 'I want help with: {{what I want}}\n\nBefore you answer, ask me the {{questions #|5}} questions whose answers would change your response the most. Ask them all at once, numbered, each with your best guess in brackets so I can just say “yes” to the ones you got right. After I reply, give me the full answer, and start it with one line on what you understood.',
+      },
+      {
+        id: 'draft-critique-rewrite',
+        title: 'Draft, critique, rewrite',
+        body: 'Task: {{task}}\nWho it’s for: {{audience}}\n\nWork in three passes and show all three:\n1. Draft: your best first version.\n2. Critique: as a demanding {{critic|editor|expert in this field|busy reader with no patience}}, list the {{points #|5}} biggest weaknesses, quoting the exact words that cause each one.\n3. Rewrite: a new version that fixes every point.\n\nEnd with one line on what still isn’t good enough.',
+      },
+      {
+        id: 'check-your-facts',
+        title: 'Check your own facts',
+        body: '{{question}}\n\nAnswer it, then check yourself:\n1. List every factual claim in your answer, one per line.\n2. For each claim, write a question that would test it.\n3. Answer each question fresh, without looking back at your first answer.\n4. Mark each claim Confirmed, Unsure or Wrong.\n5. Give me a corrected final answer. Keep only what’s confirmed, and say plainly what I should look up myself and where.',
+      },
+      {
+        id: 'pre-mortem',
+        title: 'Pre-mortem',
+        body: 'Here’s my plan:\n{{plan}}\n\nIt is now {{timeframe|six months|one year|three years}} later and the plan has failed badly. Write the story of how it happened, in the past tense, with the moment it started to go wrong. Then list the five most likely causes, ranked by how likely and how damaging, with the earliest warning sign of each and one thing I can do this week to prevent it.',
+      },
+      {
+        id: 'devils-advocate',
+        title: 'Devil’s advocate, then a verdict',
+        body: 'I believe: {{belief or decision}}\n\nArgue against me as strongly and fairly as you can: the best evidence, the assumption I’m least likely to notice, and the strongest thing a smart opponent would say. Don’t soften it or add praise. Then step out of that role and give your honest verdict: where I’m right, where I’m wrong, how sure you are, and what would change your mind.',
+      },
+      {
+        id: 'first-principles',
+        title: 'Back to first principles',
+        body: 'Help me think about {{problem}} from first principles.\n\n1. List the assumptions people usually make about it, including mine.\n2. Mark each one as a fact, a habit or a guess.\n3. Keep only the facts, and build a solution up from those as if nobody had solved it before.\n4. Compare it with the usual approach: what’s better, what’s worse, and what it would take to try it on a small scale.',
+      },
+      {
+        id: 'expert-panel',
+        title: 'A panel that disagrees',
+        body: 'Question: {{question}}\n\nGather a panel of {{experts #|4}} experts who would see this differently, and name each one’s field and what they care about most. Let each give their view in a short paragraph. Then let them argue: each one challenges the point they disagree with most. Finish with what they all agree on, what’s still disputed and why, and the answer you’d give if you had to choose.',
+      },
+      {
+        id: 'decision-scorecard',
+        title: 'Score my options',
+        body: 'I’m choosing between:\n{{options}}\n\nWhat matters to me:\n{{what matters}}\n\nTurn what matters into 5 to 7 criteria and suggest a weight for each out of 100, then ask me to adjust the weights before you score anything. After that, score each option from 1 to 10 on each criterion in a table, with a few words on why, and give the weighted totals. Then tell me which result would change if one weight moved a little, because that’s the one to think about.',
+      },
+      {
+        id: 'blind-spots',
+        title: 'What am I missing?',
+        body: 'Here’s what I know about {{topic}} and what I’m planning:\n{{what I know}}\n\nTell me what I’m missing. Cover the questions I haven’t asked, the people affected that I left out, the numbers I should know but haven’t given, the laws or rules that could matter, and the one thing an expert would notice in the first minute. Put the most important first, and tell me how to find out each one.',
+      },
+      {
+        id: 'steelman',
+        title: 'Both sides at their best',
+        body: 'Topic: {{topic}}\n\nMake the strongest honest case for each side, good enough that people on that side would say “yes, that’s what we mean”. Use real reasons and evidence, not slogans. Then list where the two sides agree, which disagreements are about facts and which are about values, and the one piece of evidence that would settle the most. Don’t tell me which side to take unless I ask.',
+      },
+      {
+        id: 'teach-by-asking',
+        title: 'Teach me by asking',
+        body: 'Be my tutor for {{topic}}. I’m at {{level|beginner|some basics|fairly good}} level. Teach by asking, not telling: one question at a time, starting easy, and each next question built on my answer. If I’m wrong, don’t give the answer; give a hint or a simpler question. Every {{every #|4}} questions, sum up what I’ve got right and what’s still shaky. When I say “done”, test me with three mixed questions and tell me what to practise next.',
+      },
+      {
+        id: 'five-levels',
+        title: 'Explain it at five levels',
+        body: 'Explain {{concept}} five times: to a curious 8-year-old, to a teenager, to a university student, to a graduate student, and to an expert in the field. Keep each one short, and make each level add something the one before left out. Finish with the single sentence someone should remember, and the most common misunderstanding about it.',
+      },
+      {
+        id: 'research-brief',
+        title: 'Deep research brief',
+        body: 'Research this for me: {{question}}\nWhy I need it: {{purpose}}\n\nUse current sources, prefer original ones (studies, official data, company filings, the people involved) over articles about them, and look for at least {{sources #|8}} that don’t all repeat each other. Report back with:\n- The short answer in three sentences\n- The key findings, each with its source and how sure you are (high, medium, low)\n- Where sources disagree and why\n- What nobody seems to know\n- A short list of what to read next\n\nIf something can’t be confirmed, say so. Don’t fill gaps with guesses.',
+      },
+      {
+        id: 'decision-memo',
+        title: 'Turn a long document into a decision',
+        body: 'Read the document below. I have to decide {{decision}} and I have five minutes.\n\nGive me one page:\n- What it says in three sentences\n- The points that matter for my decision, each with a short quote so I can find it\n- What it leaves out or glosses over\n- The questions to ask its author\n- Your recommendation, and what would change it\n\nDocument:\n{{document}}',
+      },
+      {
+        id: 'next-step-only',
+        title: 'Get me moving',
+        body: 'I’m stuck on {{task}} and I keep putting it off. I have about {{minutes #|30}} minutes right now.\n\nAsk me one short question to find out what’s really in the way. Then give me only the very first step, small enough to finish in ten minutes, with exactly what to open and what to write first. When I say “done”, give me the next one. Don’t show me the whole plan unless I ask.',
+      },
+    ],
+  },
+  {
+    id: 'prompt-workshop',
+    title: 'Prompt workshop',
+    blurb: 'Have AI write, test and fix your prompts',
+    month: '2026-12',
+    paper: 'lime',
+    object: 'coding',
+    tag: 'prompting',
+    prompts: [
+      {
+        id: 'improve-prompt',
+        title: 'Make my prompt stronger',
+        body: 'Improve this prompt. Keep what I’m asking for; make it clearer and harder to misread.\n\nMy prompt:\n{{prompt}}\n\nWhat I want the answer to look like: {{goal}}\n\nFirst list what’s vague, missing or contradictory in it. Then write the improved version with a clear task, the context the AI needs, any rules, and the exact format of the answer. Finish with two lines on what you changed and why.',
+      },
+      {
+        id: 'interview-then-prompt',
+        title: 'Interview me, then write the prompt',
+        body: 'I want a prompt that gets an AI to {{what it should do}}. Interview me first: ask one question at a time about the goal, who it’s for, what good looks like, what to avoid, the format and the length. Stop as soon as you have enough, after {{questions #|7}} questions at most. Then write the prompt, and a one-paragraph note on how to adapt it later.',
+      },
+      {
+        id: 'custom-instructions',
+        title: 'Write my custom instructions',
+        body: 'Write custom instructions I can paste into my AI app’s settings so it always answers the way I like.\n\nAbout me: {{about me}}\nWhat I mostly use it for: {{uses}}\nHow I like answers: {{style|short and direct|detailed with reasons|step by step|friendly and casual}}\nThings that annoy me: {{pet peeves}}\n\nWrite them as plain rules, at most {{words #|250}} words, each specific enough that you could tell when it’s broken. Then show one question answered twice: the usual way, and following my rules.',
+      },
+      {
+        id: 'assistant-setup',
+        title: 'Set up a custom assistant',
+        body: 'Write the full instructions for a custom assistant (a GPT, a Claude Project or a Gemini Gem) that {{job}}.\n\nInclude: who it is and who it helps, what it should always do, what it must never do, how it handles missing information, the format of its answers, and two example exchanges that show the tone. {{knowledge ?|List the files or facts I should add to its knowledge, and what to take out of them first.}} Keep it under {{words #|500}} words, and end with three test messages I can use to check it works.',
+      },
+      {
+        id: 'debug-prompt',
+        title: 'Why isn’t this prompt working?',
+        body: 'This prompt isn’t giving me what I want.\n\nThe prompt:\n{{prompt}}\n\nWhat I got:\n{{answer I got}}\n\nWhat I wanted:\n{{what I wanted}}\n\nTell me the most likely reason, pointing to the exact words in my prompt that led there. Then give me the smallest change that should fix it, and a second, bigger rewrite in case it doesn’t. Say how I’ll know which one worked.',
+      },
+      {
+        id: 'make-template',
+        title: 'Turn a prompt into a template',
+        body: 'Turn this prompt into a template I can reuse:\n\n{{prompt}}\n\nFind every part that would change from one use to the next and replace it with a blank, with its name in double curly brackets. Give each blank a short, clear name, and add a default after a vertical bar where one value is right most of the time. Keep the rest word for word. Then list the blanks with an example value for each.',
+      },
+      {
+        id: 'prompt-from-examples',
+        title: 'Learn the pattern from my examples',
+        body: 'Here are {{examples #|3}} examples of the result I want:\n\n{{examples}}\n\nWork out what they have in common: structure, length, tone, what’s always there and what never is. Tell me the pattern in a short list so I can correct you. Then write a prompt that would make any AI produce more like them, including one of my examples inside the prompt as a model.',
+      },
+      {
+        id: 'split-into-chain',
+        title: 'Split a big job into steps',
+        body: 'I want AI to help me {{big job}}, and it’s too much for one prompt. Split it into a chain of prompts, each doing one thing well and building on the answer before. For each step give: a title, the prompt itself, what I should check before moving on, and what to paste into the next step. Use as few steps as will do it well, and tell me which step matters most.',
+      },
+      {
+        id: 'image-prompt',
+        title: 'Image prompt builder',
+        body: 'Help me write prompts for an AI image tool ({{tool|ChatGPT|Midjourney|Gemini|Firefly}}).\n\nWhat I want to see: {{subject}}\nWhere it’ll be used: {{use}}\n\nWrite three different prompts, each choosing a subject and action, setting, style, light, colours, framing and mood, in the order that tool works best with. Make them clearly different, not small variations. Keep these out of the picture: {{things to avoid|text and logos}}. Say in one line what each one will feel like, and which word to change first if it isn’t right.',
+      },
+      {
+        id: 'video-prompt',
+        title: 'Short video prompt',
+        body: 'Write a prompt for an AI video tool for a {{seconds #|8}}-second clip of {{scene}}. Describe one continuous shot: what happens at the start, middle and end, how the camera moves, the light, the style, and the sound. Keep it physically possible and avoid text on screen. Then write a second version that tells the same moment from a different angle.',
+      },
+      {
+        id: 'stress-test',
+        title: 'Stress-test a prompt',
+        body: 'Here’s a prompt I plan to use often:\n{{prompt}}\n\nInvent {{tests #|6}} realistic inputs for it, including a very short one, a messy one, one that’s missing information, and one that tempts it to do the wrong thing. For each, predict what a typical AI would answer and where it would go wrong. Then give me an improved prompt that handles all of them, with the added lines marked.',
+      },
+      {
+        id: 'shorten-prompt',
+        title: 'Cut a prompt in half',
+        body: 'Cut this prompt to about half its length without losing anything that changes the answer:\n\n{{prompt}}\n\nRemove politeness, repetition and instructions the AI would follow anyway. Keep every rule, format and example that matters. Show the short version, then list what you removed and say if any of it might still be worth keeping.',
+      },
+    ],
+  },
+  {
     id: 'job-hunt',
     title: 'The job hunt',
     blurb: 'From a blank CV to the thank-you note',

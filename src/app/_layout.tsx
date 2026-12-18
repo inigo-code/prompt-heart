@@ -142,6 +142,7 @@ function Navigator() {
         <Stack.Screen name="share" options={{ title: 'Save prompt' }} />
         <Stack.Screen name="premium" options={{ title: '' }} />
         <Stack.Screen name="support" options={{ title: '' }} />
+        <Stack.Screen name="welcome" options={{ headerShown: false, presentation: 'transparentModal', animation: 'fade' }} />
       </Stack>
       {welcome && <Onboarding />}
       {/* Over everything else (but under App lock), so the samples never stand in for your prompts. */}

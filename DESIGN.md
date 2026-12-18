@@ -99,9 +99,18 @@ note come from the icon.
     switches. Opened links show the prompts as cards with Copy, and "Save to my prompts" (free).
   - *Packs:* in the library, one big cover for the newest pack ("New in December", title in Bricolage, its 3D object on
     the right), then tiles, each on its own paper with its object. A pack screen has the cover and its prompts.
-  - *Cards and the book:* the card is tilted 1.6° on the page with a soft shadow, as if it could be picked up; three
-    layouts (headline, whole prompt, title), a row of papers to pick, "Book" and "Share card". The book is A5: a fan
-    of the category papers on the cover, a contents page, then a paper band for each category.
+  - *Cards:* always the whole prompt, never a headline or a clipped part: category pill, title, every word (all the
+    steps of a chain, numbered), tags and "Shared by". The card is tilted 1.2° on a Paper or Ink ground with a soft
+    shadow, with the note in its corner; long prompts set smaller (18, 16, 14) instead of being cut. Under the card,
+    always, the app's strip: the icon, "Prompt Heart", the site address and "Free app".
+  - *The book:* A5, edge to edge. An ink cover with the app's mark, a fan of the category papers as little prompt
+    cards, a gold rule and the title; a page on how to read the blanks; contents; then for each category an opening
+    page on its paper (big number, name, its prompts, its 3D object) and its prompts as cards on a light wash of the
+    paper; an ink back cover with the app's address.
+  - *Packs:* the AI power-prompt packs lead; every prompt is our own writing, with at least one blank.
+  - *Welcome:* when a purchase goes through, a full screen: the gold seal drops in and lands, one gold ring spreads,
+    papers fall; then the thank-you and "Start here" (packs, papers, the book, a smart category). Badges and chais
+    get the same screen with their own words.
   - *Widgets:* the Category widget is the category's paper with ink rows; Quick copy is a grid of small paper cards on
     the widget's card colour. A Premium widget without Premium is a quiet paper card that opens Premium.
   - *Papers and icons:* each set is a row with a fan of five tilted leaves; app icons are the note on ink, butter,
@@ -117,7 +126,8 @@ screen, and it is the only thing in the app with a face.
 ## 3D objects
 
 - One small solid object for each library category (picture, tick, briefcase, megaphone, pencil, terminal, magnifier,
-  graduation cap, badge, sparkle), plus a bin for the empty Trash. They sit on the category's paper, never in a box.
+  graduation cap, badge, sparkle), plus a bin for the empty Trash and the gold seal on the Premium welcome (the only
+  gold object). They sit on the category's paper, never in a box.
 - They are all shot in one studio (`Heart Apps/Tools/expo/prompt-heart-3d`): soft matte material, rounded edges, one key
   light from the upper left, a soft shadow falling to the lower right. Their colours come from the papers, ink and mint.
 - They mark a place or an empty screen. They never replace a button's icon, never repeat down a list, and never carry
@@ -133,6 +143,8 @@ screen, and it is the only thing in the app with a face.
 - **The note:** swings round once when it appears, and turns under your finger.
 - **The objects:** settle in one after another the first time the library opens, and lift a little while their tile is
   pressed. Nothing loops and nothing moves on its own after it has arrived.
+- **The welcome:** the seal falls in on a spring with a little give, the ring spreads once as it lands (with a
+  success haptic), and papers in the app's colours are thrown up and fall with a flutter. It plays once.
 - With reduced motion on, all of these become a plain fade, and the note doesn't turn.
 
 ## Voice

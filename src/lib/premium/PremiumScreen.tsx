@@ -28,7 +28,20 @@ function dateOf(ms: number | null): string | null {
   return ms === null ? null : new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-export function PremiumScreen({ ui, appName, extras, copy = PREMIUM_COPY_EN }: { ui: PremiumUi; appName: string; extras: PremiumExtra[]; copy?: PremiumCopy }) {
+/** onBought: called once a purchase goes through (not when it's pending), so the app can mark the moment. */
+export function PremiumScreen({
+  ui,
+  appName,
+  extras,
+  copy = PREMIUM_COPY_EN,
+  onBought,
+}: {
+  ui: PremiumUi;
+  appName: string;
+  extras: PremiumExtra[];
+  copy?: PremiumCopy;
+  onBought?: (plan: PremiumOption['plan']) => void;
+}) {
   const s = usePremiumState();
   const options = usePremiumOptions();
   const [chosen, setChosen] = useState<PremiumOption['plan']>('yearly');
@@ -49,8 +62,10 @@ export function PremiumScreen({ ui, appName, extras, copy = PREMIUM_COPY_EN }: {
     setNote(null);
     const r = await buyPremium(pick);
     setBusy(null);
-    if (r.kind === 'done') setNote({ text: copy.thanks, tone: 'good' });
-    else if (r.kind === 'pending') setNote({ text: copy.pending, tone: 'plain' });
+    if (r.kind === 'done') {
+      setNote({ text: copy.thanks, tone: 'good' });
+      onBought?.(pick.plan);
+    } else if (r.kind === 'pending') setNote({ text: copy.pending, tone: 'plain' });
     else if (r.kind === 'error') setNote({ text: r.message, tone: 'bad' });
   };
 

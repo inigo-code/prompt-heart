@@ -107,6 +107,8 @@ export function WhatsNew({ onClose }: { onClose: () => void }) {
   const theme = useTheme();
   const access = useExtraAccess();
   const items = access === 'hidden' ? WHATS_NEW.items : [...WHATS_NEW.items, ...WHATS_NEW.premiumItems];
+  // An update that's all Premium has nothing to say where Premium isn't sold, so the sheet stays closed there.
+  if (items.length === 0) return null;
   return (
     <Modal visible transparent animationType="fade" statusBarTranslucent navigationBarTranslucent onRequestClose={onClose}>
       <View style={[styles.backdrop, { backgroundColor: theme.overlay }]}>

@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -12,7 +13,7 @@ export default function PremiumPage() {
   const insets = useSafeAreaInsets();
   return (
     <ScrollView style={{ backgroundColor: theme.bg }} contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
-      <PremiumScreen ui={premiumUi(theme)} appName={APP_NAME} extras={PREMIUM_EXTRAS} />
+      <PremiumScreen ui={premiumUi(theme)} appName={APP_NAME} extras={PREMIUM_EXTRAS} onBought={(plan) => router.push({ pathname: '/welcome', params: { kind: plan } })} />
     </ScrollView>
   );
 }

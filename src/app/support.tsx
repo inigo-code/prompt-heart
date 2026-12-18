@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -21,6 +22,7 @@ export default function SupportPage() {
         appName={APP_NAME}
         badgePlaces={BADGE_PLACES}
         countsChais
+        onBought={(level) => router.push({ pathname: '/welcome', params: { kind: level } })}
         onShowBadge={(show) => {
           if (supabase && user) saveShowBadge(supabase, show).catch(() => {});
         }}

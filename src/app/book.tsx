@@ -10,7 +10,7 @@ import { Tap } from '@/components/Tap';
 import { useToast } from '@/components/Toast';
 import { shownError } from '@/lib/errors';
 import { shareBook } from '@/lib/makeFiles';
-import { bookHtml, bookSections } from '@/lib/promptBook';
+import { bookHtml, bookSections, objectFor } from '@/lib/promptBook';
 import { font, fonts, useTheme } from '@/lib/theme';
 import { useProfile } from '@/profile/ProfileProvider';
 import { usePromptStore } from '@/store/PromptStore';
@@ -49,7 +49,12 @@ export default function BookScreen() {
     setBusy(true);
     try {
       const sections = bookSections(prompts, folders, new Set(chosen.map((s) => s.key)));
-      await shareBook((fontCss) => bookHtml({ title: title.trim() || 'My prompts', author: showName && name ? name : null, sections, fontCss }), title.trim() || 'My prompts');
+      const objects = sections.map((s) => objectFor(s.name)).filter((o): o is string => !!o);
+      await shareBook(
+        (fontCss, images) => bookHtml({ title: title.trim() || 'My prompts', author: showName && name ? name : null, sections, fontCss, images }),
+        title.trim() || 'My prompts',
+        objects,
+      );
     } catch (e) {
       toast(shownError(e, "Couldn't make the book. Try again."));
     } finally {

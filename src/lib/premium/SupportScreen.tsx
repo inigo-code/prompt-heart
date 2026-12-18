@@ -26,6 +26,7 @@ export function SupportScreen({
   countsChais,
   onShowBadge,
   copy = PREMIUM_COPY_EN,
+  onBought,
 }: {
   ui: PremiumUi;
   appName: string;
@@ -36,6 +37,8 @@ export function SupportScreen({
   /** Apps with accounts: save the switch to the account too, so friends' phones and the web stop showing the badge. */
   onShowBadge?: (show: boolean) => void;
   copy?: PremiumCopy;
+  /** Called once a purchase goes through (not when it's pending), so the app can mark the moment. */
+  onBought?: (level: SupportProduct['level']) => void;
 }) {
   const s = usePremiumState();
   const patron = usePatron();
@@ -50,8 +53,10 @@ export function SupportScreen({
     setNote(null);
     const r = await buySupport(item);
     setBusy(null);
-    if (r.kind === 'done') setNote({ text: item.level === 'chai' ? `${copy.chaiName}: ${copy.chais(1)}. Thank you.` : 'Thank you.', tone: 'good' });
-    else if (r.kind === 'pending') setNote({ text: copy.pending, tone: 'plain' });
+    if (r.kind === 'done') {
+      setNote({ text: item.level === 'chai' ? `${copy.chaiName}: ${copy.chais(1)}. Thank you.` : 'Thank you.', tone: 'good' });
+      onBought?.(item.level);
+    } else if (r.kind === 'pending') setNote({ text: copy.pending, tone: 'plain' });
     else if (r.kind === 'error') setNote({ text: r.message, tone: 'bad' });
   };
 

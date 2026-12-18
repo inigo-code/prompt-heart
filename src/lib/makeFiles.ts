@@ -9,9 +9,11 @@ import { captureRef } from 'react-native-view-shot';
 import type { ComponentRef, RefObject } from 'react';
 import type { View } from 'react-native';
 
+import { OBJECT_FILES, hasObject } from '@/components/Object3D';
 import { APP_NAME, APP_SLUG } from '@/lib/app';
 import { FONT_FACES } from '@/lib/fontFiles';
 import { dropTemp } from '@/lib/images';
+import type { BookImages } from '@/lib/promptBook';
 import { stepOut } from '@/lock/trips';
 
 const stamp = () => new Date().toISOString().slice(0, 10);
@@ -54,10 +56,33 @@ async function bookFontCss(): Promise<string> {
   }
 }
 
-/** The book as a PDF. On the web, the browser's print window (where "Save as PDF" lives). */
-export async function shareBook(makeHtml: (fontCss: string) => string, title: string) {
-  if (Platform.OS === 'web') return Print.printAsync({ html: makeHtml('') });
-  const html = makeHtml(await bookFontCss());
+/** A bundled picture as a data: URI, or undefined if it can't be read. */
+async function dataUri(module: number, mime: string): Promise<string | undefined> {
+  try {
+    const asset = await Asset.fromModule(module).downloadAsync();
+    return `data:${mime};base64,${await new File(asset.localUri ?? asset.uri).base64()}`;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The app icon and the named 3D objects, for the book's covers and category pages. */
+async function bookImages(objects: string[]): Promise<BookImages> {
+  const names = [...new Set(objects)].filter(hasObject);
+  const [icon, ...pics] = await Promise.all([dataUri(ICON, 'image/png'), ...names.map((n) => dataUri(OBJECT_FILES[n], 'image/webp'))]);
+  return { icon, objects: Object.fromEntries(names.map((n, i) => [n, pics[i]]).filter(([, uri]) => uri)) };
+}
+
+const ICON = require('../../assets/brand/app-icon.png');
+
+/**
+ * The book as a PDF. `objects`: the 3D objects its categories use. On the web, the browser's print window (where
+ * "Save as PDF" lives), without pictures.
+ */
+export async function shareBook(makeHtml: (fontCss: string, images: BookImages) => string, title: string, objects: string[] = []) {
+  if (Platform.OS === 'web') return Print.printAsync({ html: makeHtml('', {}) });
+  const [fontCss, images] = await Promise.all([bookFontCss(), bookImages(objects)]);
+  const html = makeHtml(fontCss, images);
   // A5 at 72 points to the inch.
   const { uri } = await Print.printToFileAsync({ html, width: 420, height: 595 });
   await shareMade(uri, `${slug(title)}-${stamp()}.pdf`, 'application/pdf', `Share ${APP_NAME} book`);

@@ -85,26 +85,30 @@ function inline(text: string, theme: Theme): ReactNode[] {
 }
 
 /** A prompt's text, read-only, with its Markdown shown as formatting. Text stays selectable. */
-/** `compact`: no reading-sheet height or padding, for text inside a card (a chain's open step). */
-export const PromptText = memo(function PromptText({ body, theme, compact }: { body: string; theme: Theme; compact?: boolean }) {
+/**
+ * `compact`: no reading-sheet height or padding, for text inside a card (a chain's open step). `textSize`: the
+ * paragraph size, for a prompt card that sets a long prompt smaller rather than cutting it.
+ */
+export const PromptText = memo(function PromptText({ body, theme, compact, textSize }: { body: string; theme: Theme; compact?: boolean; textSize?: number }) {
   const blocks = useMemo(() => parse(body), [body]);
   const text = { color: theme.text };
+  const sized = textSize ? { fontSize: textSize, lineHeight: Math.round(textSize * 1.5) } : null;
   return (
     <View style={compact ? undefined : styles.wrap}>
       {blocks.map((b, i) => (
         <Fragment key={i}>
-          {b.kind === 'gap' && <View style={styles.gap} />}
-          {b.kind === 'p' && <Text selectable style={[styles.p, text]}>{inline(b.text, theme)}</Text>}
+          {b.kind === 'gap' && <View style={[styles.gap, textSize ? { height: Math.round(textSize * 0.6) } : null]} />}
+          {b.kind === 'p' && <Text selectable style={[styles.p, sized, text]}>{inline(b.text, theme)}</Text>}
           {b.kind === 'h' && <Text selectable accessibilityRole="header" style={[styles.h, text]}>{inline(b.text, theme)}</Text>}
           {(b.kind === 'bullet' || b.kind === 'numbered') && (
             <View style={styles.item}>
-              <Text style={[styles.p, styles.marker, { color: theme.textMuted }]}>{b.kind === 'bullet' ? '•' : `${b.n}.`}</Text>
-              <Text selectable style={[styles.p, text, { flex: 1 }]}>{inline(b.text, theme)}</Text>
+              <Text style={[styles.p, sized, styles.marker, { color: theme.textMuted }]}>{b.kind === 'bullet' ? '•' : `${b.n}.`}</Text>
+              <Text selectable style={[styles.p, sized, text, { flex: 1 }]}>{inline(b.text, theme)}</Text>
             </View>
           )}
           {b.kind === 'quote' && (
             <View style={[styles.quote, { borderColor: theme.accentInk }]}>
-              <Text selectable style={[styles.p, { color: theme.textMuted }]}>{inline(b.text, theme)}</Text>
+              <Text selectable style={[styles.p, sized, { color: theme.textMuted }]}>{inline(b.text, theme)}</Text>
             </View>
           )}
           {b.kind === 'code' && (

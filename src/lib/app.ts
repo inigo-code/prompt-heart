@@ -28,17 +28,14 @@ export const SUPPORT_EMAIL = 'inigo@tosstheworld.org';
  * new id and its own lines, so people always see what changed. A fresh install never shows it.
  */
 export const WHATS_NEW = {
-  id: '2026-12-18-premium-on',
+  id: '2026-12-18-power-prompts',
   /** Shown to everyone. */
-  items: [
-    'Blanks now show their name or their default in your prompts, without the marks you typed',
-    'Someone sent you a Prompt Heart link? It opens in the app, where one tap saves the prompts. Saving is free',
-  ],
+  items: [] as string[],
   /** Shown only where Premium is sold (the Google Play version). */
   premiumItems: [
-    'Prompt Heart Premium is here. Everything that was free stays free',
-    'Smarter blanks with lists, numbers and dates, chains of prompts copied one step at a time, and smart categories that fill themselves',
-    'Compare any two versions of a prompt, share prompts as a link, monthly prompt packs, prompt cards and a PDF prompt book',
-    'Two new widgets, and new papers and app icons',
+    'AI power prompts: 27 new prompts in two packs. Make any AI ask first, check its own facts, argue back, or write better prompts for you',
+    'Prompt cards now carry the whole prompt, every step of a chain included, on a Paper or Ink ground',
+    'A new look for the prompt book: a proper cover, a page for each category, and your prompts as cards',
+    'A proper welcome when you join Premium or leave a thank-you',
   ],
 };
