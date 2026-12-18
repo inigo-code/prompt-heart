@@ -9,7 +9,7 @@ import { Text } from '@/components/AppText';
 import { identifyPremium, setServerEntitlements, startPremium } from '@/lib/premium';
 import type { PremiumExtra, PremiumIcon, PremiumUi } from '@/lib/premium';
 import { fetchMyEntitlements } from '@/lib/premiumAccount';
-import { fonts } from '@/lib/theme';
+import { faceName, fonts } from '@/lib/fonts';
 import type { Theme } from '@/lib/theme';
 import { supabase } from '@/sync/supabase';
 import { useSync } from '@/sync/SyncProvider';
@@ -45,7 +45,8 @@ export function premiumUi(theme: Theme): PremiumUi {
       premiumSoft: theme.premiumSoft,
       danger: theme.danger,
     },
-    fonts: { title: fonts.head, body: fonts.body, bodyStrong: fonts.body },
+    // The shared screens name a face and no weight, so strong text is the bold cut by its own name.
+    fonts: { title: fonts.head, body: fonts.body, bodyStrong: faceName(fonts.body, 700) },
     radius: 22,
     icon: (name, color, size) => <Ionicons name={ICONS[name]} color={color} size={size} />,
   };

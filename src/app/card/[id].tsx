@@ -14,9 +14,12 @@ import { shownError } from '@/lib/errors';
 import { shareCard } from '@/lib/makeFiles';
 import { paper as paperOf, paperChoices, paperFor } from '@/lib/paper';
 import type { PaperKey } from '@/lib/paper';
-import { font, fonts, paperTheme, useTheme } from '@/lib/theme';
+import { PatronBadge, usePatron } from '@/lib/premium';
+import { premiumUi } from '@/lib/premiumSetup';
+import { buildTheme, font, fonts, paperTheme, useTheme } from '@/lib/theme';
 import { useProfile } from '@/profile/ProfileProvider';
 import { usePromptStore } from '@/store/PromptStore';
+import { useSettings } from '@/settings/SettingsProvider';
 
 const NOTE = require('../../../assets/3d/note-small.webp');
 const ICON = require('../../../assets/brand/app-icon.png');
@@ -51,6 +54,10 @@ export default function CardScreen() {
   const [paper, setPaper] = useState<string>(() => (folder ? paperFor(folder.color) : paperOf('lilac')));
   const [ground, setGround] = useState<Ground>('paper');
   const [showName, setShowName] = useState(true);
+  // The patron badge goes on a picture only when asked, as it leaves the phone with it.
+  const [showBadge, setShowBadge] = useState(false);
+  const patron = usePatron().visible;
+  const { settings } = useSettings();
   const [busy, setBusy] = useState(false);
   const shot = useRef<ComponentRef<typeof View>>(null);
 
@@ -65,6 +72,8 @@ export default function CardScreen() {
   const ink = paperTheme(theme, paper);
   const g = GROUNDS[ground];
   const name = profile.name.trim();
+  const signed = showName && !!name;
+  const badge = showBadge ? patron : null;
   const title = prompt.title.trim() || 'Untitled';
   const steps = prompt.steps?.length ? prompt.steps : null;
   const length = steps ? steps.reduce((n, s) => n + s.title.length + s.body.length, 0) : prompt.body.length;
@@ -119,10 +128,17 @@ export default function CardScreen() {
             {prompt.tags.length > 0 && (
               <Text style={[styles.tags, { color: ink.textMuted }]}>{prompt.tags.map((t) => `#${t}`).join('   ')}</Text>
             )}
-            {showName && name ? (
-              <Text style={[styles.by, { color: ink.textMuted }]}>
-                Shared by <Text style={[styles.byName, { color: ink.text }]}>{name}</Text>
-              </Text>
+            {signed || badge ? (
+              <View style={styles.byRow}>
+                {signed ? (
+                  <Text style={[styles.by, { color: ink.textMuted }]}>
+                    Shared by <Text style={[styles.byName, { color: ink.text }]}>{name}</Text>
+                  </Text>
+                ) : null}
+                {/* Drawn as by day whatever the app's look, and on its own white (a white edge for the gold one), so it
+                    reads on every paper, butter included. */}
+                <PatronBadge ui={premiumUi(buildTheme(false, settings.accent))} level={badge} style={badge === 'grand_patron' ? styles.goldBadge : styles.badge} />
+              </View>
             ) : null}
           </View>
 
@@ -177,6 +193,16 @@ export default function CardScreen() {
               <AppSwitch theme={theme} value={showName} onChange={setShowName} label="Show my name" />
             </View>
           ) : null}
+
+          {patron ? (
+            <View style={[styles.row, { backgroundColor: theme.card }]}>
+              <View style={styles.flex}>
+                <Text style={[styles.rowLabel, { color: theme.text }]}>Show my badge</Text>
+                <Text style={[styles.rowNote, { color: theme.textMuted }]}>{signed ? 'Beside your name' : 'At the foot of the card'}</Text>
+              </View>
+              <AppSwitch theme={theme} value={showBadge} onChange={setShowBadge} label="Show my badge" />
+            </View>
+          ) : null}
         </View>
       </ScrollView>
 
@@ -220,7 +246,10 @@ const styles = StyleSheet.create({
   stepNumText: { color: '#F7F5EF', fontSize: 12.5, fontWeight: '800' },
   stepTitle: { flex: 1, fontSize: font.body, fontWeight: '800' },
   tags: { fontSize: 13, lineHeight: 18, fontWeight: '600', marginTop: 14 },
-  by: { fontSize: 13, lineHeight: 18, marginTop: 12 },
+  byRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 6, marginTop: 12 },
+  by: { fontSize: 13, lineHeight: 18, flexShrink: 1 },
+  badge: { backgroundColor: '#FFFFFF' },
+  goldBadge: { borderColor: '#FFFFFF', borderWidth: 1.5 },
   byName: { fontWeight: '800' },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 11, marginTop: 24, paddingTop: 14, borderTopWidth: StyleSheet.hairlineWidth },
   icon: { width: 38, height: 38, borderRadius: 10 },

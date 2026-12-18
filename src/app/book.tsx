@@ -11,9 +11,12 @@ import { useToast } from '@/components/Toast';
 import { shownError } from '@/lib/errors';
 import { shareBook } from '@/lib/makeFiles';
 import { bookHtml, bookSections, objectFor } from '@/lib/promptBook';
-import { font, fonts, useTheme } from '@/lib/theme';
+import { PREMIUM_COPY_EN, PatronBadge, patronColor, usePatron } from '@/lib/premium';
+import { premiumUi } from '@/lib/premiumSetup';
+import { buildTheme, font, fonts, useTheme } from '@/lib/theme';
 import { useProfile } from '@/profile/ProfileProvider';
 import { usePromptStore } from '@/store/PromptStore';
+import { useSettings } from '@/settings/SettingsProvider';
 
 /**
  * Premium: your prompts as a PDF book (the board's G). A cover, a contents page and a section for each category on
@@ -29,8 +32,13 @@ export default function BookScreen() {
   const [title, setTitle] = useState('My prompts');
   const [left, setLeft] = useState<Set<string | null>>(() => new Set());
   const [showName, setShowName] = useState(true);
+  const [showBadge, setShowBadge] = useState(false);
+  const patron = usePatron().visible;
+  const { settings } = useSettings();
   const [busy, setBusy] = useState(false);
   const name = profile.name.trim();
+  const signed = showName && !!name;
+  const level = showBadge ? patron : null;
 
   const keyed = bookSections(prompts, folders);
   const chosen = keyed.filter((s) => !left.has(s.key));
@@ -50,8 +58,18 @@ export default function BookScreen() {
     try {
       const sections = bookSections(prompts, folders, new Set(chosen.map((s) => s.key)));
       const objects = sections.map((s) => objectFor(s.name)).filter((o): o is string => !!o);
+      // The cover is ink, so the badge takes its night colours whatever the app's look.
+      const ui = premiumUi(buildTheme(true, settings.accent));
+      const badge = level
+        ? {
+            name: PREMIUM_COPY_EN.levels[level].name,
+            color: patronColor(ui, level),
+            ink: level === 'grand_patron' ? ui.colors.premiumInk : patronColor(ui, level),
+            filled: level === 'grand_patron',
+          }
+        : null;
       await shareBook(
-        (fontCss, images) => bookHtml({ title: title.trim() || 'My prompts', author: showName && name ? name : null, sections, fontCss, images }),
+        (fontCss, images) => bookHtml({ title: title.trim() || 'My prompts', author: signed ? name : null, badge, sections, fontCss, images }),
         title.trim() || 'My prompts',
         objects,
       );
@@ -80,8 +98,14 @@ export default function BookScreen() {
             accessibilityLabel="Book title"
             style={[styles.title, { color: theme.text }]}
           />
+          {level ? (
+            <View style={styles.signed}>
+              {signed ? <Text style={[styles.meta, styles.shrink, { color: theme.text }]}>{name}</Text> : null}
+              <PatronBadge ui={premiumUi(theme)} level={level} />
+            </View>
+          ) : null}
           <Text style={[styles.meta, { color: theme.textMuted }]}>
-            {showName && name ? `${name} · ` : ''}
+            {signed && !level ? `${name} · ` : ''}
             {count === 1 ? '1 prompt' : `${count} prompts`} · a contents page and a section for each category
           </Text>
         </View>
@@ -121,6 +145,16 @@ export default function BookScreen() {
             <AppSwitch theme={theme} value={showName} onChange={setShowName} label="Show my name" />
           </View>
         ) : null}
+
+        {patron ? (
+          <View style={[styles.group, styles.nameRow, name ? styles.follows : null, { backgroundColor: theme.card }]}>
+            <View style={styles.flex}>
+              <Text style={[styles.itemName, { color: theme.text }]}>Show my badge</Text>
+              <Text style={[styles.note, { color: theme.textMuted }]}>{signed ? 'On the cover, beside your name' : 'On the cover'}</Text>
+            </View>
+            <AppSwitch theme={theme} value={showBadge} onChange={setShowBadge} label="Show my badge" />
+          </View>
+        ) : null}
       </ScrollView>
 
       <View style={[styles.bar, { paddingBottom: insets.bottom + 12, backgroundColor: theme.bg }]}>
@@ -156,6 +190,10 @@ const styles = StyleSheet.create({
   itemCount: { fontSize: font.footnote, fontWeight: '600' },
   empty: { padding: 16, fontSize: font.footnote },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 12, marginTop: 6 },
+  // The group's own gap is enough between the two switches.
+  follows: { marginTop: 0 },
+  signed: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 4 },
+  shrink: { flexShrink: 1 },
   flex: { flex: 1 },
   note: { fontSize: font.footnote },
   bar: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 12 },

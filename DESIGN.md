@@ -100,11 +100,11 @@ note come from the icon.
   - *Packs:* in the library, one big cover for the newest pack ("New in December", title in Bricolage, its 3D object on
     the right), then tiles, each on its own paper with its object. A pack screen has the cover and its prompts.
   - *Cards:* always the whole prompt, never a headline or a clipped part: category pill, title, every word (all the
-    steps of a chain, numbered), tags and "Shared by". The card is tilted 1.2° on a Paper or Ink ground with a soft
+    steps of a chain, numbered), tags and "Shared by", with the patron badge beside the name when "Show my badge" is on (off until asked). The card is tilted 1.2° on a Paper or Ink ground with a soft
     shadow, with the note in its corner; long prompts set smaller (18, 16, 14) instead of being cut. Under the card,
     always, the app's strip: the icon, "Prompt Heart", the site address and "Free app".
   - *The book:* A5, edge to edge. An ink cover with the app's mark, a fan of the category papers as little prompt
-    cards, a gold rule and the title; a page on how to read the blanks; contents; then for each category an opening
+    cards, a gold rule and the title (with the author and, when asked, their patron badge); a page on how to read the blanks; contents; then for each category an opening
     page on its paper (big number, name, its prompts, its 3D object) and its prompts as cards on a light wash of the
     paper; an ink back cover with the app's address.
   - *Packs:* the power packs lead, a row to swipe with one for each AI (its badge, a 3D object, its name) and one for

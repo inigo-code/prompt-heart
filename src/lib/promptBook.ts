@@ -72,6 +72,9 @@ function wash(hex: string, keep = 0.32): string {
 /** Pictures for the book, as data: URIs: the app icon and the category objects by name. All optional. */
 export type BookImages = { icon?: string; objects?: Partial<Record<string, string>> };
 
+/** The author's patron badge for the cover: its word and colours, as the app draws it on ink. */
+export type BookBadge = { name: string; color: string; ink: string; filled: boolean };
+
 const SITE = 'heartapps.github.io/prompt-heart';
 
 /**
@@ -83,6 +86,7 @@ const SITE = 'heartapps.github.io/prompt-heart';
 export function bookHtml({
   title,
   author,
+  badge,
   sections,
   date = new Date(),
   fontCss = '',
@@ -90,6 +94,7 @@ export function bookHtml({
 }: {
   title: string;
   author?: string | null;
+  badge?: BookBadge | null;
   sections: BookSection[];
   date?: Date;
   fontCss?: string;
@@ -101,6 +106,12 @@ export function bookHtml({
   const num = (i: number) => String(i + 1).padStart(2, '0');
   const icon = images.icon ? `<img class="icon" src="${images.icon}" alt="">` : '';
   const brand = (cls: string) => `<div class="${cls}">${icon}<span>Prompt Heart</span></div>`;
+
+  // Who made it: the name, then the badge beside it. With a badge they get a line of their own above the count.
+  const tag = badge
+    ? `<span class="badge" style="color:${badge.ink};border-color:${badge.color};background:${badge.filled ? badge.color : 'transparent'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>${esc(badge.name)}</span>`
+    : '';
+  const by = badge ? `<div class="by">${author ? `<span>${esc(author)}</span>` : ''}${tag}</div>` : '';
 
   // The cover's fan: up to six papers as little prompt cards, tilted out from the middle.
   const fan = (sections.length ? sections : [{ paper: '#F7D774' } as BookSection]).slice(0, 6);
@@ -170,6 +181,9 @@ export function bookHtml({
   .leaf i.short { width: 56%; }
   .cover h1 { font-size: 34pt; line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 4mm; }
   .cover .meta { margin: 0; color: rgba(247,245,239,.68); font-weight: 600; font-size: 10pt; }
+  .by { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4mm 2.6mm; margin: 0 0 1.8mm; font-weight: 700; font-size: 11pt; }
+  .badge { display: inline-flex; align-items: center; gap: 1.1mm; border: 0.3mm solid; border-radius: 1.4mm; padding: 0.5mm 2mm; font-weight: 700; font-size: 8.5pt; line-height: 1.4; }
+  .badge svg { width: 3mm; height: 3mm; }
   .cover .rule { height: 0.4mm; width: 16mm; background: #C9A24A; border-radius: 1mm; margin: 0 0 5mm; }
 
   /* How to use */
@@ -226,7 +240,7 @@ export function bookHtml({
   <div class="cover full">
     ${brand('brand')}
     <div class="fanbox">${fanHtml}</div>
-    <div><div class="rule"></div><h1>${esc(title)}</h1><p class="meta">${author ? `${esc(author)} · ` : ''}${count(total)} · ${esc(when)}</p></div>
+    <div><div class="rule"></div><h1>${esc(title)}</h1>${by}<p class="meta">${author && !badge ? `${esc(author)} · ` : ''}${count(total)} · ${esc(when)}</p></div>
   </div>
   <div class="how">
     <h2>How to use this book</h2>
